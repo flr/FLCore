@@ -48,3 +48,22 @@ save(simplify, file = "setup.rda")
 
 # }}}
 
+# -- ple4 with 10 iters {{{
+
+# propagate() copies ple4 across iters, lognormal noise makes iters differ
+set.seed(1234)
+ple4_iters <- propagate(ple4, 10)
+fn <- rlnorm(10, 0, 0.1)
+fw <- rlnorm(10, 0, 0.05)
+nel <- prod(dim(ple4)[1:5])
+for (s in c("stock.n", "catch.n", "landings.n", "discards.n", "harvest"))
+  slot(ple4_iters, s)[] <- slot(ple4_iters, s) * rep(fn, each = nel)
+for (s in c("stock.wt", "catch.wt", "landings.wt", "discards.wt"))
+  slot(ple4_iters, s)[] <- slot(ple4_iters, s) * rep(fw, each = nel)
+landings(ple4_iters) <- computeLandings(ple4_iters)
+discards(ple4_iters) <- computeDiscards(ple4_iters)
+catch(ple4_iters) <- computeCatch(ple4_iters)
+stock(ple4_iters) <- computeStock(ple4_iters)
+
+# }}}
+
