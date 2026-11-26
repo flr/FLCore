@@ -5,6 +5,8 @@
 \alias{ssb,FLStock-method}
 \alias{ssb_end}
 \alias{ssb_start}
+\alias{ssb_time}
+\alias{biomass_time}
 \alias{vb,FLStock,ANY-method}
 \alias{vb,FLStock,missing-method}
 \alias{exb,FLStock-method}
@@ -19,6 +21,10 @@
 ssb_end(object, byage = FALSE, byunit = FALSE, ...)
 
 ssb_start(object, byage = FALSE, byunit = FALSE, ...)
+
+ssb_time(object, time, byage = FALSE, byunit = FALSE)
+
+biomass_time(object, time, byage = FALSE, byunit = FALSE)
 
 \S4method{vb}{FLStock,ANY}(x, sel, byage = FALSE, ...)
 
@@ -49,14 +55,14 @@ summing over units. Default \code{FALSE}.}
 \item{...}{Named slot–value pairs to temporarily override slots of
 \code{object} before calculation (e.g. \code{m = 0.2}).}
 
+\item{time}{Fraction of year at which biomass is evaluated in \code{tsb};
+defaults to \code{m.spwn(object)}.}
+
 \item{sel}{Selectivity-at-age as an \linkS4class{FLQuant}. Defaults to
 \code{catch.sel(x)} in \code{vb} and \code{exb}.}
 
 \item{wt}{Weight-at-age as an \linkS4class{FLQuant}. Defaults to
 \code{catch.wt(x)} in \code{exb}.}
-
-\item{time}{Fraction of year at which biomass is evaluated in \code{tsb};
-defaults to \code{m.spwn(object)}.}
 
 \item{fbar}{Assumed mean fishing mortality for the projected extra year in
 \code{ssb_next}. Default \code{0}.}

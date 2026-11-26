@@ -223,7 +223,7 @@ setMethod("metrics", signature(object="FLS", metrics="missing"),
 
     # DROP F if units(harvest)) == 'hr'
     if(tolower(units(harvest(object))) == "hr")
-      res <- res[-7]
+      res <- res[-6]
 
     return(res)
   }

@@ -204,28 +204,30 @@ is.FLStock <- function(x)
 NULL
 
 # .biomass
-.biomass <- function(n, h, ph, m, pm, wt, sel, byage=FALSE, byunit=FALSE) {
+.biomass <- function(n, h, hs, m, ms, wt, sel, time=ms, byage=FALSE, byunit=FALSE) {
 
   # CALCULATE by harvest 'units'
   uns <- units(h)
 
-  # COMPUTE start of harvest if < m.spwn
-  # sh <- ifelse(th < tm, (th * tm) / (1 - th), 1 - th)
-  # CALCULATE proportion of harvest to time
-  # ph <- ifelse(time < sh, 0, sh + time * (1 - th))
- 
-  # SET tm to time
-  # tm <- time
+  # FRACTIONS of F and M applied by 'time' (0-1 of the year). F is uniform from
+  # start 'sh' to end 'eh', chosen so that the F fraction at m.spwn equals hs
+  late <- hs <= ms
+  sh <- ifelse(late, (ms - hs) / (1 - hs), 0)
+  eh <- ifelse(late, 1, ms / hs)
+  ph <- ifelse(time <= sh, 0, ifelse(time >= eh, 1, (time - sh) / (eh - sh)))
+  pm <- ms * 0 + time
 
   # F
   if(uns == 'f') {
     # SET f to 0 if ph = 0
-    f <- ifelse(ph == 0, 0, h * ph)
+    f <- h * ph
+    f[is.na(f) & ph == 0] <- 0
     res <- n * exp(-(f + m * pm)) * wt * sel
   # HR
 	} else if(uns == 'hr') {
     # SET h mult to 1 if ph = 0
-    hm <- ifelse(ph == 0, 1, 1 - h * ph)
+    hm <- 1 - h * ph
+    hm[is.na(hm) & ph == 0] <- 1
     res <- n * hm * exp(-m * pm) * wt * sel
   # else NA
   } else {
@@ -255,7 +257,7 @@ setMethod("ssb", signature(object="FLStock"),
       slot(object, i)[] <- c(args[[i]])
     
     res <- .biomass(n=stock.n(object), h=harvest(object),
-      ph=harvest.spwn(object), m=m(object), pm=m.spwn(object),
+      hs=harvest.spwn(object), m=m(object), ms=m.spwn(object),
       wt=stock.wt(object), sel=mat(object), byage=byage, byunit=byunit)
 
     return(res)
@@ -273,8 +275,8 @@ ssb_end <- function(object, byage=FALSE, byunit=FALSE, ...) {
     slot(object, i)[] <- c(args[[i]])
 
   res <- .biomass(n=stock.n(object), h=harvest(object),
-    ph=1, m=m(object), pm=1, wt=stock.wt(object),
-    sel=mat(object), byage=byage, byunit=byunit)
+    hs=harvest.spwn(object), m=m(object), ms=m.spwn(object), time=1,
+    wt=stock.wt(object), sel=mat(object), byage=byage, byunit=byunit)
 
   return(res)
 }
@@ -290,10 +292,34 @@ ssb_start <- function(object, byage=FALSE, byunit=FALSE, ...) {
     slot(object, i)[] <- c(args[[i]])
 
   res <- .biomass(n=stock.n(object), h=harvest(object),
-    ph=0, m=m(object), pm=0, wt=stock.wt(object),
-    sel=mat(object), byage=byage, byunit=byunit)
+    hs=harvest.spwn(object), m=m(object), ms=m.spwn(object), time=0,
+    wt=stock.wt(object), sel=mat(object), byage=byage, byunit=byunit)
 
   return(res)
+}
+
+# ssb_time
+#' @rdname biomass_metrics
+#' @export
+
+ssb_time <- function(object, time, byage=FALSE, byunit=FALSE) {
+  stopifnot(is.numeric(time), length(time) == 1, time >= 0, time <= 1)
+
+  .biomass(n=stock.n(object), h=harvest(object),
+    hs=harvest.spwn(object), m=m(object), ms=m.spwn(object), time=time,
+    wt=stock.wt(object), sel=mat(object), byage=byage, byunit=byunit)
+}
+
+# biomass_time
+#' @rdname biomass_metrics
+#' @export
+
+biomass_time <- function(object, time, byage=FALSE, byunit=FALSE) {
+  stopifnot(is.numeric(time), length(time) == 1, time >= 0, time <= 1)
+
+  .biomass(n=stock.n(object), h=harvest(object),
+    hs=harvest.spwn(object), m=m(object), ms=m.spwn(object), time=time,
+    wt=stock.wt(object), sel=1, byage=byage, byunit=byunit)
 }
 
 # vb
@@ -309,7 +335,7 @@ setMethod("vb", signature(x="FLStock", sel="ANY"),
 
     # CALL .biomass with sel = catch.sel
     .biomass(n=stock.n(x), wt=stock.wt(x), h=harvest(x),
-      ph=0, m=m(x), pm=0, sel=sel, byage=byage)
+      hs=harvest.spwn(x), m=m(x), ms=m.spwn(x), time=0, sel=sel, byage=byage)
   }
 )
 
@@ -326,7 +352,7 @@ setMethod("vb", signature(x="FLStock", sel="missing"),
 
     # CALL .biomass with sel = catch.sel
     .biomass(n=stock.n(x), wt=stock.wt(x), h=harvest(x),
-      m=m(x), ph=0, pm=0, sel=catch.sel(x), byage=byage)
+      hs=harvest.spwn(x), m=m(x), ms=m.spwn(x), time=0, sel=catch.sel(x), byage=byage)
   }
 )
 
@@ -343,25 +369,9 @@ setMethod("exb", signature(x="FLStock"),
 
     # CALL .biomass with sel = catch.sel
     .biomass(n=stock.n(x), wt=wt, h=harvest(x),
-      m=m(x), ph=0, pm=0, sel=sel, byage=byage)
+      hs=harvest.spwn(x), m=m(x), ms=m.spwn(x), time=0, sel=sel, byage=byage)
   }
 )
-
-# biomass_end
-#' @rdname biomass_metrics
-
-biomass_end <- function(object, byage=TRUE, ...) {
-
-  # PARSE extra arguments
-  args <- list(...)
-  for(i in names(args))
-    slot(object, i)[] <- c(args[[i]])
-
-  # CALL .biomass with mat as sel
-  .biomass(n=stock.n(object), wt=stock.wt(object), h=harvest(object),
-    m=m(object), ph=1, pm=1, time=1, sel=1, byage=byage)
-  }
-
 
 # tsb
 #' @rdname biomass_metrics
@@ -376,8 +386,8 @@ setMethod("tsb", signature(object="FLStock"),
 
     # CALL .biomass with sel = 1
     .biomass(n=stock.n(object), wt=stock.wt(object), h=harvest(object),
-      m=m(object), ph=harvest.spwn(object), pm=m.spwn(object), 
-      sel=1, byage=byage, byunit=byunit)
+      hs=harvest.spwn(object), m=m(object), ms=m.spwn(object), sel=1,
+      byage=byage, byunit=byunit)
   }
 )
 
@@ -502,7 +512,7 @@ expandAgeFLStock<-function(object,maxage,keepPlusGroup=TRUE,...) {
 
     res <-object
     if (maxage<=range(res,"max")) stop('maxage not valid')
-    if (keepPlusGroup) range(res,c("max","plusgroup"))<-maxage else range(res,c("max","plusgroup"))<-c(maxage,NA)
+    range(res,c("max","plusgroup"))<-c(maxage,NA)
 
     dmns     <-dimnames(m(res))
     oldMaxage<-dims(res)$max
@@ -559,6 +569,7 @@ expandAgeFLStock<-function(object,maxage,keepPlusGroup=TRUE,...) {
 	    if (any(i==names(slots)))
         if (class(list(...)[[i]])==slots[i]) slot(res,i)<-list(...)[[i]]
 
+     if (keepPlusGroup) range(res,"plusgroup")<-maxage
      if (!validObject(res)) stop("Not valid")
 
     return(res)
@@ -2094,8 +2105,8 @@ setMethod("production", signature(object="FLStock"),
       e = {
         biomass <- apply(catch.wt(object) * stock.n(object) * 
           catch.sel(object) %/% apply(catch.sel(object), 1, max), seq(6)[-1], sum)
-        computeCatch(object) + window(biomass(object), start=miny+1, end=maxy+1) -
-          biomass(object)
+        computeCatch(object) + window(stock(object), start=miny+1, end=maxy+1) -
+          stock(object)
       })
   }
 )
@@ -2190,8 +2201,11 @@ setMethod("fwdWindow", signature(x="FLStock", y="missing"),
     funs <- lapply(funs, function(f) switch(f,
       "mean"=yearMeans,
       "geomean"=function(g) exp(yearMeans(log(g))),
-      "sample"=function(g)
-        return(c(aperm(g[, ysamp,,,,1]@.Data, c(1,3,4,5,6,2))))))
+      "sample"=function(g) {
+        ys <- split(ysamp, rep(seq_len(dx[6]), each=length(wyrs)))
+        unlist(lapply(seq_len(dx[6]), function(j)
+          c(aperm(g[, ys[[j]],,,, j]@.Data, c(1,3,4,5,6,2)))))
+      }))
 
     # wt
     stock.wt(res)[, wyrs] <- funs$wt(stock.wt(res)[, pyears$wt])
