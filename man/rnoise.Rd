@@ -43,7 +43,7 @@
 
 \item{sd}{standard error for simulated series}
 
-\item{b}{autocorrelation parameter a real number in \link{0,1}}
+\item{b}{autocorrelation parameter a real number in \[0,1\]}
 
 \item{burn}{gets rid of 1st values i series}
 
@@ -51,7 +51,7 @@
 
 \item{what}{returns time series for year, cohort or age"}
 
-\item{...}{any}
+\item{seed}{Integer or \code{NA}; random seed passed to \code{set.seed}; if \code{NA} (default) the seed is not set.}
 }
 \value{
 A \code{FLQuant} with autocorrelation equal to B.

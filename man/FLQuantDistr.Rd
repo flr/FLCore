@@ -6,6 +6,19 @@
 \alias{FLQuantDistr}
 \alias{FLQuantDistr-methods}
 \alias{FLQuantDistr-class}
+\alias{var,FLQuantDistr-method}
+\alias{var<-,FLQuantDistr,FLArray-method}
+\alias{distr,FLQuantDistr-method}
+\alias{distr<-,FLQuantDistr,character-method}
+\alias{units,FLQuantDistr-method}
+\alias{units<-,FLQuantDistr,character-method}
+\alias{+,FLQuantDistr,FLArray-method}
+\alias{-,FLQuantDistr,FLArray-method}
+\alias{*,FLQuantDistr,FLArray-method}
+\alias{/,FLQuantDistr,FLArray-method}
+\alias{+,FLQuantDistr,FLQuantDistr-method}
+\alias{-,FLQuantDistr,FLQuantDistr-method}
+\alias{*,FLQuantDistr,FLQuantDistr-method}
 \alias{FLQuantDistr,FLQuant,FLQuant-method}
 \title{A class for samples of a probability distribution}
 \usage{
@@ -16,7 +29,13 @@ FLQuantDistr(object, var, ...)
 \arguments{
 \item{object}{Input numeric object}
 
+\item{var}{Variance, or other measure of dispersion, as an \code{FLQuant} or object coercible to one.}
+
 \item{...}{Additonal arguments}
+
+\item{units}{Units of measurement of the mean.}
+
+\item{distr}{Name of the probability distribution, e.g. \code{"norm"}.}
 }
 \description{
 This extended FLQuant class holds both a measure of central tendendy (mean,

@@ -345,14 +345,12 @@ hyperstability <- function(object, omega=1, ref=yearMeans(object)) {
 #'   weight-at-age.
 #' @param fit An \code{FLQuants} or \code{FLQuant} of fitted index values from
 #'   the stock assessment model.
-#' @param ... Additional arguments (unused).
-#'
 #' @return An \code{FLQuants} or \code{FLQuant} of estimated catchability
 #'   coefficients, one per index (or age for biomass indices).
 #'
 #' @name computeQ
 #' @rdname computeQ
-#' @aliases computeQ computeQ-methods
+#' @aliases computeQ computeQ-methods computeQ,FLIndices,FLStock,FLQuants-method
 #' @docType methods
 #' @section Generic function: computeQ(indices, stock, fit, ...)
 #'
@@ -492,11 +490,11 @@ biased <- function(object, bias=0.02){
 #' @param n number of iterations
 #' @param len an \code{FLQuant}
 #' @param sd standard error for simulated series
-#' @param b autocorrelation parameter a real number in [0,1] 
+#' @param b autocorrelation parameter a real number in \\[0,1\\] 
 #' @param burn gets rid of 1st values i series
 #' @param trunc get rid of values > abs(trunc)
 #' @param what returns time series for year, cohort or age"
-#' @param ... any
+#' @param seed Integer or `NA`; random seed passed to `set.seed`; if `NA` (default) the seed is not set.
 #' @aliases rnoise rnoise-method rnoise,numeric,FLQuant-method rnoise,numeric,missing-method
 #' @aliases rlnoise rlnoise-method rlnoise,numeric,FLQuant-method rlnoise,numeric,missing-method
 #' 
@@ -724,7 +722,7 @@ ar1rlnorm <- function(rho, years, iters=1, meanlog=0, sdlog=1,
 #'   innovations. Recycled to length `n` if necessary.
 #' @param sdlog Numeric. Standard deviation(s) of the normal (log)
 #'   distribution for the innovations. Recycled to length `n` if necessary.
-#' @param rho Numeric. AR(1) autocorrelation parameter(s) in [-1, 1].
+#' @param rho Numeric. AR(1) autocorrelation parameter(s) in \\[-1, 1\\].
 #'   Recycled to length `n` if necessary.
 #' @param years Integer or character vector. Years (time dimension) for the
 #'   returned FLQuant (length determines number of time steps).
@@ -757,7 +755,7 @@ ar1rlnorm <- function(rho, years, iters=1, meanlog=0, sdlog=1,
 #' # varying sdlog per iteration
 #' rlnormar1(n = 3, sdlog = c(0.5, 1, 1.5), rho = 0.3, years = 1990:1994)
 #'
-#' @seealso \link{rlnorm}
+#' @seealso \link[stats]{rlnorm}
 #' @keywords statistics
 #' @references  Thorson, J. T. Predicting recruitment density dependence and intrinsic growth rate for all fishes worldwide using a data-integrated life-history model. Fish Fish. 2020; 21: 237– 251. https://doi-org.ezproxy.library.wur.nl/10.1111/faf.12427
 
@@ -1172,7 +1170,7 @@ setMethod("runstest", signature(fit="numeric", obs="missing"),
 #' @param mixing Character; alternative hypothesis for the runs test.  One
 #'   of \code{"two.sided"}, \code{"less"} (default, tests for trend), or
 #'   \code{"greater"}.
-#' @param type Character; reserved for future use; currently ignored.
+#' @param alpha Numeric; significance level used by the exact runs test; defaults to 0.05.
 #'
 #' @return A named list with elements:
 #'   \describe{

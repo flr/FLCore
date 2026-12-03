@@ -47,7 +47,7 @@ be calculated over (\code{numeric}).} }
 
 \seealso{
 \link[base]{[}, \link[base]{[<-}, \link[base]{as.data.frame},
-\link{iter}, \link{propagate}, \link{qapply}, \link[base]{summary},
+\link{iter}, \link{propagate}, \code{qapply}, \link[base]{summary},
 \link[base]{transform}, \link{trim}, \link{units,FLComp-method},
 \link{units<-,FLComp,list-method}, \link[stats]{window}
 }

@@ -8,6 +8,8 @@
 \alias{FLSRs,ANY-method}
 \alias{FLSRs,missing-method}
 \alias{FLSRs,list-method}
+\alias{names,FLSRs-method}
+\alias{lock,FLSRs-method}
 \alias{FLSRs,FLSR-method}
 \title{\code{FLSRS} is a class that extends \code{list} through \code{FLlst} but
 implements a set of features that give a little bit more structure to list
@@ -22,6 +24,11 @@ FLSRs(object, ...)
 \S4method{FLSRs}{missing}(object, ...)
 
 \S4method{FLSRs}{list}(object, ...)
+}
+\arguments{
+\item{object}{An object from which the FLSRs is built, or missing for an empty object.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \description{
 \code{FLSRS} is a class that extends \code{list} through \code{FLlst} but

@@ -6,6 +6,9 @@
 \usage{
 iav(object)
 }
+\arguments{
+\item{object}{An \code{FLQuant} with a year dimension.}
+}
 \value{
 An object of the same class as object.
 }

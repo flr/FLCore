@@ -84,21 +84,15 @@ bevholtsig()
 mixedsrr()
 }
 \arguments{
-\item{rho}{Autoregression}
+\item{ssf}{Spawning stock input, a numeric vector or matrix; \code{SF0} defaults to its first column.}
 
-\item{sigma2}{Autoregression}
+\item{R0}{Virgin recruitment.}
 
-\item{obs}{Observed values}
+\item{Sfrac}{Fraction defining the maximum survival relative to the unfished level.}
 
-\item{hat}{estimated values}
+\item{beta}{Exponent of the survival curve.}
 
-\item{steepness}{Steepness.}
-
-\item{vbiomass}{Virgin biomass.}
-
-\item{spr0}{Spawners per recruit at F=0, see \code{\link{spr0}}.}
-
-\item{model}{character vector with model name, either 'bevholt' or 'ricker'.}
+\item{SF0}{Reference spawning stock, defaults to the first column of \code{ssf}.}
 }
 \description{
 A range of stock-recruitment (SR) models commonly used in fisheries science
@@ -126,7 +120,7 @@ returning such a list, or the function itself. See the examples below.
 
 Several functions to fit commonly-used SR models are available. They all use
 maximum likelihood to estimate the parameters through the method
-\code{\link{loglAR1}}.
+\code{loglAR1}.
 
 \itemize{
 \item ricker: Ricker stock-recruitment model fit: \deqn{R = a S e^{-b

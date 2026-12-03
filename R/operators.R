@@ -7,7 +7,7 @@
 #' FLQuant arithmetic operators that extend objects
 #'
 #' Arithmetic operations between two \linkS4class{FLQuant} objects using the
-#' standars operators (`+`, `-`, `*`, `/`, `^`, see \link{Arith}) need all
+#' standars operators (`+`, `-`, `*`, `/`, `^`, see \link[methods]{Arith}) need all
 #' dimensions in both objects to match. This requirement is relaxed by using
 #' the percent version of those five operators: `%+%`, `%-%`, `%*%`, `%/%` and
 #' `%^%`.
@@ -17,12 +17,12 @@
 #' then conducted. Dimensions and dimnames of the output will be those of the
 #' larger object. See the examples to observe their behaviour.
 #'
-#' Please note that this behaviour is already present on the \link{Arith}
+#' Please note that this behaviour is already present on the \link[methods]{Arith}
 #' methods for \linkS4class{FLArray}-derived classes but only on the 6th,
 #' `iter`, dimension.
 #'
 #' The original use of the `%*%` operator, as vector product, is not available
-#' for \linkS4class{FLQuant} objects, but can be applied to the \link{array}
+#' for \linkS4class{FLQuant} objects, but can be applied to the \link[base]{array}
 #' inside them, as in the example below.
 #'
 #' Methods for operations between an \linkS4class{FLQuant} and an
@@ -31,6 +31,10 @@
 #'
 #' @name operators
 #' @aliases operators
+#' @param e1 Left-hand operand, an `FLQuant` or `FLPar`, for `%+%` and `%/%`.
+#' @param e2 Right-hand operand, an `FLQuant`, for `%+%` and `%/%`.
+#' @param x Left-hand operand, an `FLQuant` or `FLPar`, for `%*%`, `%-%` and `%^%`.
+#' @param y Right-hand operand, an `FLQuant`, for `%*%`, `%-%` and `%^%`.
 #' @docType methods
 #' @section Generic function: x %+% y, x %-% y, x %*% y, e1 %/% e2, x %^% y
 #' @author The FLR Team
@@ -1008,6 +1012,8 @@ setMethod("-", signature(e1="FLQuants", e2="FLQuants"),
 # }}}
 
 # %=% {{{
+#' @rdname operators
+#' @aliases %=%,FLArray,numeric-method
 setMethod("%=%", signature(object="FLArray", value="numeric"),
   function(object, value) {
 
@@ -1016,6 +1022,8 @@ setMethod("%=%", signature(object="FLArray", value="numeric"),
   }
 )
 
+#' @rdname operators
+#' @aliases %=%,FLArray,FLPar-method
 setMethod("%=%", signature(object="FLArray", value="FLPar"),
   function(object, value) {
 
@@ -1024,6 +1032,8 @@ setMethod("%=%", signature(object="FLArray", value="FLPar"),
   }
 )
 
+#' @rdname operators
+#' @aliases %=%,FLArray,FLArray-method
 setMethod("%=%", signature(object="FLArray", value="FLArray"),
   function(object, value) {
 

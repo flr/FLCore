@@ -13,6 +13,7 @@ invisible(createFLAccesors("FLIndexBiomass", exclude=c('name', 'desc', 'range', 
 
 #' @rdname FLIndexBiomass
 #' @aliases FLIndexBiomass,FLQuant-method
+#' @param plusgroup Age at which the plus group starts. Defaults to the maximum age of `object`.
 setMethod('FLIndexBiomass', signature(object='FLQuant'),
   function(object, plusgroup=dims(object)$max, ...)
   {

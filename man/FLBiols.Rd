@@ -5,6 +5,8 @@
 \alias{FLBiols}
 \alias{FLBiols-methods}
 \alias{FLBiols-class}
+\alias{names,FLBiols-method}
+\alias{lock,FLBiols-method}
 \alias{FLBiols,FLBiol-method}
 \alias{FLBiols,missing-method}
 \alias{FLBiols,list-method}

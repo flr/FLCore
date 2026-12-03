@@ -67,6 +67,7 @@
 \alias{FLStock,FLQuant-method}
 \alias{FLStock,missing-method}
 \alias{FLStock,FLQuants-method}
+\alias{dim,FLStock-method}
 \title{Class FLStock}
 \usage{
 FLStock(object, ...)
@@ -76,6 +77,8 @@ FLStock(object, ...)
 \S4method{FLStock}{missing}(object, ...)
 
 \S4method{FLStock}{FLQuants}(object, ...)
+
+\S4method{dim}{FLStock}(x)
 }
 \arguments{
 \item{object}{FLQuant object used for sizing}
@@ -83,6 +86,8 @@ FLStock(object, ...)
 \item{...}{Other objects to be assigned by name to the class slots}
 
 \item{plusgroup}{Plusgroup age, to be stored in range}
+
+\item{x}{An input object}
 }
 \description{
 A class for modelling a fish stock.
@@ -176,7 +181,7 @@ summary(ple4)
 
 }
 \seealso{
-\link[base]{[}, \link[base]{[<-}, \link{as.FLBiol}, \link{as.FLSR},
+\link[base]{[}, \link[base]{[<-}, \code{as.FLBiol}, \code{as.FLSR},
 \link{catch}, \link{catch<-}, \link{catch.n}, \link{catch.n<-},
 \link{catch.wt}, \link{catch.wt<-}, \link[methods]{coerce},
 \link{computeCatch}, \link{computeDiscards}, \link{computeLandings},
@@ -185,7 +190,7 @@ summary(ple4)
 \link{harvest.spwn}, \link{landings}, \link{landings<-}, \link{landings.n},
 \link{landings.n<-}, \link{landings.wt}, \link{landings.wt<-}, \link{m},
 \link{m<-}, \link{mat}, \link{m.spwn}, \link[graphics]{plot}, \link{ssb},
-\link{ssbpurec}, \link{stock}, \link{stock.n}, \link{stock.wt}, \link{trim},
+\code{ssbpurec}, \link{stock}, \link{stock.n}, \link{stock.wt}, \link{trim},
 \link{FLComp}
 }
 \author{

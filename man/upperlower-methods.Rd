@@ -14,7 +14,7 @@
 \alias{lower<-,FLModel,numeric-method}
 \alias{upper,FLModel-method}
 \alias{upper<-,FLModel,numeric-method}
-\title{Extract and modify the \emph{lower} and \emph{upper} FLModel attibutes.}
+\title{Extract and modify the \emph{lower} and \emph{upper} FLModel attibutes}
 \usage{
 lower(object, ...)
 
@@ -26,8 +26,6 @@ lower(object, ...)
 \item{object}{Object to extract from or modify}
 
 \item{...}{Other arguments}
-
-\item{value}{New value}
 }
 \value{
 RETURN Lorem ipsum dolor sit amet

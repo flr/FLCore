@@ -160,14 +160,6 @@ setMethod('coef', signature(object='FLModel'),
 #'   These are used when \code{method} is \code{"L-BFGS-B"} or \code{"Brent"}.
 #'   If missing and the model provides bounds, \code{lower(object)} or
 #'   \code{upper(object)} will be used.
-#' @param seq.iter Logical; if \code{TRUE} (default) the method will fit across
-#'   iterations (the object's \code{iter} dimension) and return per-iteration
-#'   results. If \code{FALSE}, fitting is performed once.
-#' @param preconvert Logical; if \code{TRUE} the data objects are converted
-#'   (via \code{c}) prior to calling the log-likelihood, which can speed up
-#'   calls for some models. Default is \code{FALSE}.
-#' @param model Optional character or function to reset the model definition
-#'   (i.e. replace \code{object@model}) before fitting.
 #' @param ... Additional arguments passed to internal calls (for example to
 #'   \code{fmle} when invoked programmatically).
 #'
@@ -198,7 +190,7 @@ setMethod('coef', signature(object='FLModel'),
 #'   \code{params}, \code{logLik}, \code{vcov}, \code{hessian}, \code{details},
 #'   \code{fitted} and \code{residuals}.
 #'
-#' @seealso \link[stats]{optim}, \link[stats]{logLik}, \link{predict}, \link{FLPar}
+#' @seealso \link[stats]{optim}, \link[stats]{logLik}, \link[stats]{predict}, \link{FLPar}
 #'
 #' @examples
 #' # Load the NS herring SRR dataset
@@ -655,8 +647,8 @@ setMethod('predict', signature(object='character'),
 #' A method to calculate Akaike's 'An Information Criterion' (AIC) of an
 #' \link{FLModel} object from the value of the obtained log-likelihood stored
 #' in its \code{logLik} slot.
-#' @name AIC
-#' @rdname AIC
+#' @name AIC-methods
+#' @rdname AIC-methods
 #' @aliases AIC,FLModel,numeric-method AIC,FLModel,missing-method
 #' @docType methods
 #' @section Generic function: AIC(object, k)
@@ -686,7 +678,7 @@ setMethod('AIC', signature(object='FLModel', k='missing'),
 #' A method to calculate the Bayesian information criterion (BIC), also known
 #' as Schwarz's Bayesian criterion of an \link{FLModel} object from the value
 #' of the obtained log-likelihood stored in its \code{logLik} slot.
-#' @name BIC
+#' @name BIC-methods
 #' @aliases BIC,FLModel-method
 #' @docType methods
 #' @section Generic function: BIC(object)
@@ -987,6 +979,9 @@ setReplaceMethod("upper", signature(object="FLModel", value="numeric"),
 ) # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,FLModel-method
+#' @param it Iterations to select, as integer indices.
 setMethod("iter", signature(obj="FLModel"),
 	  function(obj, it) {
 
@@ -1023,6 +1018,8 @@ setMethod("iter", signature(obj="FLModel"),
 # 	}
 # )   # }}}
 
+#' @rdname iter
+#' @aliases iter,logLik-method
 setMethod("iter", signature(obj="logLik"),
 	function(obj, iter) {
     if(length(obj)== 1)
@@ -1228,6 +1225,8 @@ setMethod("distribution<-", signature(object="FLModel", value="character"),
 ) # }}}
 
 # computeLogLik {{{
+#' @rdname computeLogLik
+#' @aliases computeLogLik,FLModel-method
 setMethod('computeLogLik', signature(object='FLModel'),
   function(object, ...) {
 
@@ -1252,6 +1251,7 @@ setMethod('computeLogLik', signature(object='FLModel'),
 ) # }}}
 
 # dim {{{
+#' @rdname FLModel
 setMethod("dim", signature(x="FLModel"), 
   function(x) {
     return(dim(fitted(x)))
@@ -1293,6 +1293,8 @@ setMethod('combine', signature(x='FLModel', y='FLModel'),
 ) # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLModel-method
 setMethod("propagate", signature(object="FLModel"),
 	function(object, iter, fill.iter=TRUE) {
 

@@ -221,6 +221,8 @@ setMethod("[<-", signature(x="FLPar", value="ANY"),
 )   # }}}
 
 # iter, iter<-     {{{
+#' @rdname iter
+#' @aliases iter,FLPar-method
 setMethod("iter", signature(obj="FLPar"),
   function(obj, iter) {
     if(dim(obj)[length(dim(obj))] == 1)
@@ -232,6 +234,8 @@ setMethod("iter", signature(obj="FLPar"),
     }
   }
 )
+#' @rdname iter
+#' @aliases iter<-,FLPar,FLPar-method
 setMethod("iter<-", signature(object="FLPar", value="FLPar"),
   function(object, iter, value)
   {
@@ -242,6 +246,8 @@ setMethod("iter<-", signature(object="FLPar", value="FLPar"),
   }
 ) 
 
+#' @rdname iter
+#' @aliases iter<-,FLPar,numeric-method
 setMethod("iter<-", signature(object="FLPar", value="numeric"),
   function(object, iter, value)
   {
@@ -257,6 +263,7 @@ setMethod("iter<-", signature(object="FLPar", value="numeric"),
 # summary   {{{
 #' @rdname summary-methods
 #' @aliases summary,FLPar-method
+#' @param title Logical; if `TRUE` (default), the class name is printed as a title.
 setMethod('summary', signature(object='FLPar'),
   function(object, title=TRUE, ...) {
     if(title)
@@ -269,14 +276,14 @@ setMethod('summary', signature(object='FLPar'),
 )   # }}}
 
 # units        {{{
-#' @rdname units-FLCore
+#' @rdname FLPar
 setMethod("units", signature(x="FLPar"),
   function(x)
     return(x@units)
 ) # }}}
 
 # units<-      {{{
-#' @rdname units-FLCore
+#' @rdname FLPar
 setMethod("units<-", signature(x="FLPar", value="character"),
   function(x, value) {
     x@units <- value
@@ -285,6 +292,8 @@ setMethod("units<-", signature(x="FLPar", value="character"),
 ) # }}}
 
 # as.data.frame     {{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLPar,ANY,ANY-method
 setMethod("as.data.frame", signature(x="FLPar"),
   function(x, row.names='col', optional=FALSE, drop=FALSE) {
     res <- as(x, 'data.frame')
@@ -399,6 +408,8 @@ setAs('FLPar', 'FLQuant',
 # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLPar-method
 setMethod("propagate", signature(object="FLPar"),
   function(object, iter, fill.iter=TRUE) {
 
@@ -430,6 +441,8 @@ setMethod("propagate", signature(object="FLPar"),
 ) # }}}
 
 # dims       {{{
+#' @rdname dims
+#' @aliases dims,FLPar-method
 setMethod("dims", signature(obj="FLPar"),
   # Return a list with different parameters
   function(obj, ...) {
@@ -442,7 +455,7 @@ setMethod("dims", signature(obj="FLPar"),
 )   # }}}
 
 # names         {{{
-#' @rdname names
+#' @rdname names-methods
 #' @aliases names,FLPar-method
 setMethod("names", signature(x="FLPar"),
   function(x)
@@ -451,7 +464,7 @@ setMethod("names", signature(x="FLPar"),
 # }}}
 
 # names<-         {{{
-#' @rdname names
+#' @rdname names-methods
 #' @aliases names<-,FLPar,character-method
 setMethod("names<-", signature(x="FLPar", value="character"),
   function(x, value)
@@ -786,6 +799,8 @@ setMethod('cbind2', signature(x='FLPar', y='FLPar'),
 ) # }}}
 
 # rlnorm {{{
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLPar,FLPar-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLPar", sdlog="FLPar"),
   function(n=1, meanlog, sdlog) {
     if(all(dim(meanlog) != dim(sdlog)))
@@ -801,27 +816,37 @@ setMethod("rlnorm", signature(n='numeric', meanlog="FLPar", sdlog="FLPar"),
   }
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLPar,numeric-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLPar", sdlog="numeric"),
   function(n=1, meanlog, sdlog) {
     rlnorm(n, meanlog, FLPar(sdlog, dimnames=dimnames(meanlog)))
   }
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,numeric,FLPar-method
 setMethod("rlnorm", signature(n='numeric', meanlog="numeric", sdlog="FLPar"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, FLPar(meanlog, dimnames=dimnames(sdlog)), sdlog)
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLPar,missing-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLPar", sdlog="missing"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, meanlog, 1)
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,missing,FLPar-method
 setMethod("rlnorm", signature(n='numeric', meanlog="missing", sdlog="FLPar"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, 0, sdlog)
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,FLPar,ANY,ANY-method
 setMethod("rlnorm", signature(n='FLPar', meanlog="ANY", sdlog="ANY"),
   function(n, meanlog=0, sdlog=1) {
     FLPar(rlnorm(length(n), meanlog, sdlog), dimnames=dimnames(n))
@@ -831,6 +856,8 @@ setMethod("rlnorm", signature(n='FLPar', meanlog="ANY", sdlog="ANY"),
 # }}}
 
 # rnorm {{{
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLPar,FLPar-method
 setMethod("rnorm", signature(n='numeric', mean="FLPar", sd="FLPar"),
   function(n=1, mean, sd) {
     if(all(dim(mean) != dim(sd)))
@@ -846,27 +873,37 @@ setMethod("rnorm", signature(n='numeric', mean="FLPar", sd="FLPar"),
   }
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLPar,numeric-method
 setMethod("rnorm", signature(n='numeric', mean="FLPar", sd="numeric"),
   function(n=1, mean, sd) {
     rnorm(n, mean, FLPar(sd, dimnames=dimnames(mean)))
   }
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,numeric,FLPar-method
 setMethod("rnorm", signature(n='numeric', mean="numeric", sd="FLPar"),
   function(n=1, mean, sd)
     rnorm(n, FLPar(mean, dimnames=dimnames(sd)), sd)
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLPar,missing-method
 setMethod("rnorm", signature(n='numeric', mean="FLPar", sd="missing"),
   function(n=1, mean, sd)
     rnorm(n, mean, 1)
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,missing,FLPar-method
 setMethod("rnorm", signature(n='numeric', mean="missing", sd="FLPar"),
   function(n=1, mean, sd)
     rnorm(n, 0, sd)
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,FLPar,ANY,ANY-method
 setMethod("rnorm", signature(n='FLPar', mean="ANY", sd="ANY"),
   function(n, mean=0, sd=1) {
     FLPar(rnorm(length(n), mean, sd), dimnames=dimnames(n))
@@ -876,6 +913,8 @@ setMethod("rnorm", signature(n='FLPar', mean="ANY", sd="ANY"),
 # }}}
 
 # mvrnorm {{{
+#' @rdname mvrnorm
+#' @aliases mvrnorm,numeric,FLPar,matrix,missing,missing,missing-method
 setMethod("mvrnorm", signature(n="numeric", mu="FLPar", Sigma="matrix",
   tol="missing", empirical="missing", EISPACK="missing"),
   function(n, mu, Sigma) {
@@ -967,6 +1006,8 @@ setReplaceMethod("$", signature(x="FLPar", value="ANY"),
 # }}}
 
 # expand {{{
+#' @rdname expand
+#' @aliases expand,FLPar-method
 setMethod('expand', signature(x='FLPar'),
   function(x, ...) {
 
@@ -1003,6 +1044,8 @@ setMethod('expand', signature(x='FLPar'),
 ) # }}}
 
 # window           {{{
+#' @rdname window-methods
+#' @aliases window,FLPar-method
 setMethod("window", signature(x="FLPar"),
   function(x, start=as.numeric(dimnames(x)$year[1]),
     end=as.numeric(dimnames(x)$year[length(dimnames(x)$year)]), extend=TRUE,
@@ -1046,7 +1089,9 @@ setMethod("window", signature(x="FLPar"),
 
 # divide {{{
 
-#' @example
+#' @rdname divide
+#' @aliases divide,FLPar-method
+#' @examples
 #' divide(FLPar(FMSY=0.21, BMSY=120012), names=c(F="FMSY", B="BMSY"))
 
 setMethod("divide", signature(object="FLPar"),

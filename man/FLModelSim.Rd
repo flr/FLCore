@@ -9,11 +9,24 @@
 \alias{FLModelSim,missing-method}
 \alias{FLModelSim,character-method}
 \alias{FLModelSim,function-method}
+\alias{model,FLModelSim-method}
+\alias{model<-,FLModelSim,formula-method}
+\alias{params,FLModelSim-method}
+\alias{params<-,FLModelSim,FLPar-method}
+\alias{vcov,FLModelSim-method}
+\alias{vcov<-,FLModelSim,array-method}
+\alias{distr,FLModelSim-method}
+\alias{distr<-,FLModelSim,character-method}
 \title{Class FLModelSim}
 \usage{
 FLModelSim(object, ...)
 
 \S4method{FLModelSim}{missing}(object, ...)
+}
+\arguments{
+\item{object}{An object from which the FLModelSim is built, or missing for an empty object.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \description{
 A virtual class for statistical simulation models
@@ -30,7 +43,7 @@ created by a specified class that is based on \code{FLModelSim}. See for example
 
 Various fitting algorithms, similar to those present in the basic R packages,
 are currently available for \code{FLModelSim}, including \code{\link{fmle}},
-\code{\link{nls-FLCore}} and \code{\link[stats]{glm}}.
+\code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 }
 \section{Slots}{
  \describe{

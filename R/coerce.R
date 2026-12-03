@@ -11,8 +11,9 @@
 #' the specifics of the precise calculations carried out for each pair of
 #' classes, see below.
 #'
-#' @param object Object to be converted.
-#' @param Class Name of the class to convert the object to, `character`.
+#' @param from Object to be converted.
+#' @param to Name of the class to convert the object to, `character`.
+#' @param strict Logical; if `TRUE` (default), the result is of exactly class `to`, as in [methods::as()].
 #'
 #' @return An object of the requested class.
 #'
@@ -21,8 +22,37 @@
 #' @docType methods
 #' @md
 #' @author The FLR Team
-#' @seealso [base::as], [base::coerce]
+#' @seealso [methods::as], [methods::coerce]
 #' @keywords methods
+#' @aliases coerce,array,FLQuant-method
+#' @aliases coerce,data.frame,FLI-method
+#' @aliases coerce,data.frame,FLPar-method
+#' @aliases coerce,data.frame,FLPars-method
+#' @aliases coerce,data.frame,FLQuants-method
+#' @aliases coerce,FLArray,data.frame-method
+#' @aliases coerce,FLBiol,FLBiolcpp-method
+#' @aliases coerce,FLBiol,FLIndex-method
+#' @aliases coerce,FLCohort,FLQuant-method
+#' @aliases coerce,FLIndex,FLIndexBiomass-method
+#' @aliases coerce,FLlst,list-method
+#' @aliases coerce,FLPar,data.frame-method
+#' @aliases coerce,FLPar,FLQuant-method
+#' @aliases coerce,FLPar,list-method
+#' @aliases coerce,FLPar,numeric-method
+#' @aliases coerce,FLPars,data.frame-method
+#' @aliases coerce,FLQuant,FLCohort-method
+#' @aliases coerce,FLQuant,FLPar-method
+#' @aliases coerce,FLStock,FLBiol-method
+#' @aliases coerce,FLStock,FLIndex-method
+#' @aliases coerce,FLStockR,FLStock-method
+#' @aliases coerce,matrix,FLQuant-method
+#' @aliases coerce,NULL,FLBiol-method
+#' @aliases coerce,NULL,FLIndex-method
+#' @aliases coerce,NULL,FLQuant-method
+#' @aliases coerce,NULL,FLStock-method
+#' @aliases coerce,predictModel,FLSR-method
+#' @aliases coerce,predictModel,list-method
+#' @aliases coerce,vector,FLQuant-method
 NULL
 
 # TO data.frame {{{
@@ -226,6 +256,8 @@ setAs('data.frame', 'FLStock',
   }
 )
 
+#' @rdname as.FLStock
+#' @aliases as.FLStock,data.frame-method
 setMethod('as.FLStock', signature(object='data.frame'),
   function(object, units=missing, ...) {
 

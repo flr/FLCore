@@ -54,6 +54,13 @@
 
 \S4method{densityplot}{formula,FLPar}(x, data, ...)
 }
+\arguments{
+\item{x}{A formula describing the plot, e.g. \code{age~year}.}
+
+\item{data}{An \code{FLQuant}, \code{FLQuants}, \code{FLCohort} or \code{FLComp} object with the data.}
+
+\item{...}{Further arguments passed to the lattice function.}
+}
 \description{
 Implementation of Trellis graphics in FLR
 }
@@ -67,7 +74,7 @@ of each plot method and all possible arguments.
 
 Plot methods from lattice are called by passing a \link[base]{data.frame}
 obtained by converting the FLR objects using as.data.frame. For details on
-this transformation, see \link{as.data.frame-FLCore}.
+this transformation, see \link[=lattice]{as.data.frame}.
 }
 \section{Generic function}{
 

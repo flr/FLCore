@@ -10,6 +10,19 @@
 
 \S4method{sweep}{FLPar}(x, MARGIN, STATS, FUN = "-", check.margin = TRUE, ...)
 }
+\arguments{
+\item{x}{An \code{FLArray} object.}
+
+\item{MARGIN}{Dimension(s) over which \code{STATS} is swept, as in base \code{\link[=sweep]{sweep()}}.}
+
+\item{STATS}{Summary values to sweep out of \code{x}.}
+
+\item{FUN}{Function used to carry out the sweep; defaults to \code{"-"}.}
+
+\item{check.margin}{Logical; if \code{TRUE} (default), check that \code{STATS} conforms with \code{MARGIN}.}
+
+\item{...}{Further arguments passed to methods.}
+}
 \description{
 Use R's sweep method on FLCore classes
 }

@@ -8,6 +8,8 @@ properties(object, ...)
 }
 \arguments{
 \item{object}{An object from which properties can be extracted.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 The correspodning properties, an FLPar.

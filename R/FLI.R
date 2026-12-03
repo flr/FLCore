@@ -62,6 +62,8 @@ setMethod('[', signature(x='FLI', i='ANY', j='ANY', drop='ANY'),
 )   # }}}
 
 ## dims {{{
+#' @rdname dims
+#' @aliases dims,FLI-method
 setMethod("dims", signature(obj="FLI"),
     # Returns a list with different parameters
     function(obj, ...)
@@ -74,6 +76,7 @@ setMethod("dims", signature(obj="FLI"),
 )    # }}}
 
 # dim {{{
+#' @rdname FLI
 setMethod("dim", signature(x="FLI"),
   function(x) {
     return(dim(x@sel.pattern))
@@ -131,6 +134,10 @@ setReplaceMethod("effort", signature(object="FLI", value="FLQuant"),
 # }}}
 
 # fwdWindow (FLIndex) {{{
+#' @rdname fwdWindow
+#' @aliases fwdWindow,FLI,missing-method
+#' @param end Last year to extend the object to; defaults to the last year of `x`.
+#' @param nsq Number of most recent years used to compute the extended values; defaults to 3.
 setMethod("fwdWindow", signature(x="FLI", y="missing"),
   function(x, end=dims(x)$maxyear, nsq=3) {
 

@@ -21,6 +21,8 @@ fmsy(x, ...)
 }
 \arguments{
 \item{x}{An input object from which to extract or compute a reference point}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 A value for the requested reference point, 'FLPar'

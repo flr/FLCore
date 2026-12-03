@@ -17,6 +17,7 @@
 #' @name FLlst
 #' @aliases FLlst-class FLlst FLlst-methods FLlst,ANY-method
 #' FLlst,missing-method FLlst,list-method
+#' @aliases names,FLlst-method lock,FLlst-method
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{The data. \code{list}.}
@@ -70,6 +71,7 @@ setClass("FLlst", contains="list",
 #' @name FLQuants
 #' @docType class
 #' @aliases FLQuants-class
+#' @aliases names,FLQuants-method lock,FLQuants-method
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
 #' \item{desc}{Description of the object. \code{character}.} \item{lock}{Lock
@@ -183,6 +185,7 @@ setMethod("FLQuants", "FLQuants", function(object, ...){
 #'
 #' @name FLCohorts
 #' @aliases FLCohorts-class FLCohorts FLCohorts-methods FLCohorts,ANY-method
+#' @aliases names,FLCohorts-method lock,FLCohorts-method
 #' FLCohorts,missing-method FLCohorts,list-method FLCohorts,FLCohorts-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}}
@@ -246,6 +249,7 @@ setMethod("FLCohorts", "FLCohorts", function(object){
 #'
 #' @name FLComps
 #' @aliases FLComps FLComps-class
+#' @aliases names,FLComps-method lock,FLComps-method
 #' @docType class
 #' @section Validity: \describe{
 #'     \item{Elements}{All elements must be of a class that inherits from FLComp}
@@ -284,6 +288,7 @@ setClass("FLComps", contains=c("FLlst"),
 #'
 #' @name FLStocks
 #' @aliases FLStocks-class FLStocks FLStocks-methods FLStocks,ANY-method
+#' @aliases names,FLStocks-method lock,FLStocks-method
 #' FLStocks,missing-method FLStocks,list-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
@@ -384,6 +389,7 @@ setMethod("FLStocks", signature(object="list"),
 #'
 #' @name FLIndices
 #' @aliases FLIndices-class
+#' @aliases names,FLIndices-method lock,FLIndices-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
@@ -476,6 +482,7 @@ setMethod("FLIndices", signature(object="list"),
 #'
 #' @name FLPars
 #' @aliases FLPars-class FLPars FLPars-methods
+#' @aliases names,FLPars-method lock,FLPars-method
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{Internal S4 data representation, of class \code{list}.}
@@ -541,6 +548,7 @@ setMethod("FLPars", "FLPars", function(object){
 #'
 #' @name FLModelSims
 #' @aliases FLModelSims-class FLModelSims FLModelSims-methods
+#' @aliases names,FLModelSims-method lock,FLModelSims-method
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{The data. \code{list}.}

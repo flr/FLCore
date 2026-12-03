@@ -11,6 +11,37 @@ globalVariables(c("qname"))
 setGeneric("AIC", useAsDefault = stats::AIC)
 setGeneric("append", useAsDefault = append)
 setGeneric("apply", useAsDefault = apply)
+#' Convert FLR objects to data frames
+#'
+#' Converts FLR objects, such as `FLQuant`, `FLQuants`, `FLPar` or `FLComp`, to
+#' a `data.frame`, one row per value. Optional columns can be added for the
+#' cohort, time step, date and units.
+#'
+#' @name as.data.frame-methods
+#' @rdname as.data.frame-methods
+#' @usage NULL
+#' @param x An FLR object, such as `FLArray`, `FLPar`, `FLQuant`, `FLQuants`,
+#'   `FLQuantPoint`, `FLComp`, `FLCohorts` or `FLComps`.
+#' @param row.names Row names of the data frame, as a character vector or `NULL`
+#'   (default). For `FLPar`, defaults to `"col"`.
+#' @param optional Logical; not used, included for compatibility with
+#'   [as.data.frame()].
+#' @param drop Logical; if `TRUE`, dimensions with a single value are dropped
+#'   from the output. Defaults to `FALSE`.
+#' @param cohort Logical; if `TRUE`, a `cohort` column (year minus age) is added.
+#'   Defaults to `FALSE`.
+#' @param timestep Logical; if `TRUE`, a `timestep` column is added. Defaults to
+#'   `FALSE`.
+#' @param date Logical; if `TRUE`, a `date` column is added. Defaults to `FALSE`.
+#' @param units Logical; if `TRUE`, a `units` column is added. Defaults to
+#'   `FALSE`.
+#' @param qname Name of the column identifying each element of an `FLQuants`
+#'   object; defaults to `"qname"`.
+#' @param ... Further arguments passed to methods.
+#' @author The FLR Team
+#' @seealso [base::as.data.frame()]
+#' @keywords methods
+#' @md
 setGeneric("as.data.frame", useAsDefault = as.data.frame)
 setGeneric("barchart", useAsDefault = lattice::barchart)
 setGeneric("bwplot", useAsDefault = lattice::bwplot)
@@ -20,6 +51,27 @@ setGeneric("cov", useAsDefault = cov)
 setGeneric("densityplot", useAsDefault = densityplot)
 setGeneric("drop", useAsDefault = drop)
 setGeneric("dotplot", useAsDefault = dotplot)
+#' Expand an FLR object along its dimensions
+#'
+#' Expands an object along one or more of its dimensions, by giving the new
+#' dimension names as named arguments, for example `season=1:4`.
+#'
+#' @name expand
+#' @rdname expand
+#' @param x An object of an FLR class, such as `FLArray`, `FLComp`, `FLIndex`,
+#'   `FLPar` or `FLStock`.
+#' @param ... Named arguments giving the new dimension names to expand along,
+#'   each named after a dimension of `x`.
+#' @param fill Logical, for `FLArray` objects; if `TRUE` (default), the existing
+#'   values are kept in the expanded object; if `FALSE`, the new elements are
+#'   left empty.
+#' @return An object of the same class as `x`, with the expanded dimensions.
+#' @author The FLR Team
+#' @keywords methods
+#' @examples
+#' data(ple4)
+#' expand(ple4, season=1:4)
+#' @md
 setGeneric("expand", useAsDefault=Matrix::expand)
 setGeneric("head", useAsDefault = utils::head)
 setGeneric("histogram", useAsDefault = histogram)
@@ -32,6 +84,27 @@ setGeneric("mean", useAsDefault = mean)
 setGeneric("median", useAsDefault = median)
 setGeneric("merge", useAsDefault = merge)
 setGeneric("model.frame", useAsDefault = model.frame)
+#' Multivariate normal random deviates
+#'
+#' Generates samples from a multivariate normal distribution, as
+#' [MASS::mvrnorm()], for numeric vectors and for the FLR classes `FLPar`,
+#' `FLQuant` and `FLModelSim`, whose parameters are sampled from the covariance
+#' matrix given or estimated from the mean.
+#'
+#' @name mvrnorm
+#' @rdname mvrnorm
+#' @param n Number of samples to generate, or for `FLModelSim` the object to
+#'   sample from.
+#' @param mu Mean vector, as a numeric vector, `FLPar`, `FLQuant` or `FLModelSim`.
+#' @param Sigma Covariance matrix. For `FLQuant`, if missing, it is estimated
+#'   from `mu`.
+#' @param tol Argument of [MASS::mvrnorm()]; not used by the FLR methods.
+#' @param empirical Argument of [MASS::mvrnorm()]; not used by the FLR methods.
+#' @param EISPACK Argument of [MASS::mvrnorm()]; not used by the FLR methods.
+#' @return The samples, as a numeric matrix or an object of the class of `mu`.
+#' @author The FLR Team
+#' @keywords distribution
+#' @md
 setGeneric("mvrnorm", useAsDefault = mvrnorm)
 setGeneric("names")
 setGeneric("names<-")
@@ -43,8 +116,67 @@ setGeneric("profile", useAsDefault = profile)
 setGeneric("quantile", useAsDefault = quantile)
 setGeneric('residuals', useAsDefault = stats::residuals)
 setGeneric("rgamma", useAsDefault = rgamma)
+#' Random log-normal deviates
+#'
+#' Generates log-normal random deviates, as [stats::rlnorm()], for numeric
+#' parameters and for the FLR classes `FLQuant`, `FLPar` and `FLQuantPoint`. The
+#' result has the dimensions and dimnames of the `FLQuant` or `FLPar` supplied.
+#'
+#' @name rlnorm-methods
+#' @rdname rlnorm-methods
+#' @usage NULL
+#' @param n Number of samples to draw, or an `FLQuant` or `FLPar` whose
+#'   dimensions and dimnames are used for the result.
+#' @param meanlog Mean of the log-normal distribution, as a numeric value,
+#'   `FLQuant` or `FLPar`. For `FLQuantPoint`, its mean is used. If missing, 0.
+#' @param sdlog Standard deviation of the log-normal distribution, as a numeric
+#'   value, `FLQuant` or `FLPar`. If missing, 1; for `FLQuantPoint`, the square
+#'   root of its variance.
+#' @return An object of the class of the `FLQuant`, `FLPar` or `FLQuantPoint`
+#'   supplied, or a numeric vector.
+#' @author The FLR Team
+#' @seealso [rlnormar1()]
+#' @keywords distribution
+#' @md
 setGeneric("rlnorm", useAsDefault=rlnorm)
+#' Random normal deviates
+#'
+#' Generates normal random deviates, as [stats::rnorm()], for numeric parameters
+#' and for the FLR classes `FLQuant`, `FLPar` and `FLQuantPoint`. The result has
+#' the dimensions and dimnames of the `FLQuant` or `FLPar` supplied.
+#'
+#' @name rnorm-methods
+#' @rdname rnorm-methods
+#' @usage NULL
+#' @param n Number of samples to draw, or an `FLQuant` or `FLPar` whose
+#'   dimensions and dimnames are used for the result.
+#' @param mean Mean of the normal distribution, as a numeric value, `FLQuant` or
+#'   `FLPar`. For `FLQuantPoint`, its mean is used. If missing, 0.
+#' @param sd Standard deviation of the normal distribution, as a numeric value,
+#'   `FLQuant` or `FLPar`. If missing, 1; for `FLQuantPoint`, the square root of
+#'   its variance.
+#' @return An object of the class of the `FLQuant`, `FLPar` or `FLQuantPoint`
+#'   supplied, or a numeric vector.
+#' @author The FLR Team
+#' @keywords distribution
+#' @md
 setGeneric("rnorm", useAsDefault=rnorm)
+#' Random deviates with mean lambda
+#'
+#' Generates random deviates for an `FLQuant` of values `lambda`, with the
+#' dimensions and dimnames of `lambda`. The deviates are drawn with [stats::rnorm()]
+#' using `lambda` as mean and a standard deviation of 1.
+#'
+#' @name rpois-methods
+#' @rdname rpois-methods
+#' @usage NULL
+#' @param n Number of samples to draw, or an `FLQuant` whose dimensions and
+#'   dimnames are used for the result.
+#' @param lambda Mean of the deviates, as an `FLQuant` with a single iteration.
+#' @return An `FLQuant` of random deviates.
+#' @author The FLR Team
+#' @keywords distribution
+#' @md
 setGeneric("rpois", useAsDefault=rpois)
 setGeneric("scale", useAsDefault = scale)
 setGeneric("sd", useAsDefault = sd)
@@ -62,6 +194,29 @@ setGeneric("units<-", useAsDefault = `units<-`)
 setGeneric("update", useAsDefault = update)
 setGeneric("var", useAsDefault = var)
 setGeneric("vcov", useAsDefault = vcov)
+#' Extract or extend a time window of an FLR object
+#'
+#' Subsets an FLR object to a range of years (or cohorts, for `FLCohort`), or
+#' extends it with missing values when the window goes beyond its range.
+#'
+#' @name window-methods
+#' @rdname window-methods
+#' @usage NULL
+#' @param x An object of an FLR class, such as `FLArray`, `FLComp`, `FLPar` or
+#'   `FLQuantJK`.
+#' @param start First year, or first cohort for `FLCohort`, of the window.
+#'   Defaults to the first year (or cohort) of `x`.
+#' @param end Last year, or last cohort for `FLCohort`, of the window. Defaults
+#'   to the last year (or cohort) of `x`.
+#' @param extend Logical or numeric; if `TRUE` (default) the object is extended
+#'   when the window goes beyond its range. If `FALSE`, an error is raised
+#'   instead. If numeric, it is the number of years added after `end`.
+#' @param frequency Step between years (or cohorts) in the window; defaults to 1.
+#' @param ... Further arguments passed to methods.
+#' @author The FLR Team
+#' @seealso [stats::window()]
+#' @keywords methods
+#' @md
 setGeneric("window", useAsDefault = window)
 setGeneric("wireframe", useAsDefault = wireframe)
 setGeneric("xyplot", useAsDefault = xyplot) # }}}
@@ -91,6 +246,8 @@ setGeneric("FLCohorts", function(object, ...) standardGeneric("FLCohorts"))
 # FLIndex
 #' @rdname FLIndex
 #' @aliases FLIndex FLIndex-methods
+#' @param object An object from which the FLIndex is built, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric('FLIndex', function(object, ...) standardGeneric('FLIndex'))
 
 # FLIndexBiomass
@@ -112,17 +269,23 @@ setGeneric("FLlst", function(object, ...) standardGeneric("FLlst"))
 # FLModel
 #' @rdname FLModel
 #' @aliases FLModel FLModel-methods
+#' @param model Model definition: a formula, a function, or the name of a model, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric('FLModel', function(model, ...) standardGeneric('FLModel'))
 
 # FLModelSim
 #' @rdname FLModelSim
 #' @aliases FLModelSim FLModelSim-methods 
+#' @param object An object from which the FLModelSim is built, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric("FLModelSim", function(object, ...)
 	standardGeneric("FLModelSim"))
 
 # FLPar
 #' @rdname FLPar
 #' @aliases FLPar FLPar-methods
+#' @param object An object from which the FLPar is built, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric("FLPar", function(object, ...) standardGeneric("FLPar"))
 
 # FLPars
@@ -155,11 +318,15 @@ setGeneric("FLQuantPoint", function(object, ...)
 # FLSR
 #' @rdname FLSR
 #' @aliases FLSR FLSR-methods
+#' @param model Model definition passed to [FLModel()], or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric("FLSR", function(model, ...) standardGeneric("FLSR"))
 
 # FLSRs
 #' @rdname FLSRs
 #' @aliases FLSRs FLSRs-methods
+#' @param object An object from which the FLSRs is built, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric("FLSRs", function(object, ...) standardGeneric("FLSRs"))
 
 # FLStock
@@ -170,6 +337,8 @@ setGeneric('FLStock', function(object, ...) standardGeneric('FLStock'))
 # FLStockLen
 #' @rdname FLStockLen
 #' @aliases FLStockLen FLStockLen-methods
+#' @param object An object from which the FLStockLen is built, or missing for an empty object.
+#' @param ... Further arguments passed to methods.
 setGeneric('FLStockLen', function(object, ...) standardGeneric('FLStockLen'))
 
 # FLStocks
@@ -211,6 +380,11 @@ setGeneric("FLStocks", function(object, ...) standardGeneric("FLStocks"))
 #'
 #' @param object The object from which a slot is to be extracted or replaced
 #' @param value Object to be inserted into the relevant slot
+#' @param ... Further arguments passed to methods.
+#' @param catch Catch numbers, as an FLQuant, from which the harvest is computed.
+#' @param metier Metier (fishery) identifier. Only methods that do not use it are defined.
+#' @param x An object of class FLComp, or with a `range` slot.
+#' @param i Name or names of the range elements to replace, e.g. `"min"`.
 #'
 #' @return The required slot, for an accessor method, or invisible modifies the
 #'   object, for the replacement one.
@@ -498,16 +672,16 @@ setGeneric('initial<-', function(object, ..., value)
 		standardGeneric('initial<-'))
 
 # logLik
-#' @rdname accessors
-#' @aliases logLik logLik<-
 setGeneric('logLik', function(object, ...)
 		standardGeneric('logLik'))
+#' @rdname accessors
+#' @aliases logLik<-
 setGeneric('logLik<-', function(object, ..., value)
 		standardGeneric('logLik<-'))
 
 # vcov
 #' @rdname accessors
-#' @aliases vcov vcov<-
+#' @aliases vcov<-
 setGeneric('vcov<-', function(object, ..., value)
 		standardGeneric('vcov<-'))
 
@@ -542,10 +716,10 @@ setGeneric('residuals<-', function(object, ..., value)
 		standardGeneric('residuals<-'))
 
 # fitted
-#' @rdname accessors
-#' @aliases fitted fitted<-
 setGeneric('fitted', function(object, ...)
 		standardGeneric('fitted'))
+#' @rdname accessors
+#' @aliases fitted<-
 setGeneric('fitted<-', function(object, ..., value)
 		standardGeneric('fitted<-'))
 
@@ -611,6 +785,9 @@ setGeneric("params<-", function(object, value)
 #' @aliases quant quant-methods
 #' @docType methods
 #' @section Generic function: quant(object) quant<-(object,value)
+#' @param object An object of any FLArray-based class.
+#' @param value New name for the first dimension, as a character string.
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \linkS4class{FLQuant}, \linkS4class{FLCohort}
 #' @keywords methods
@@ -650,9 +827,14 @@ setGeneric("quant<-", function(object, value)
 #' classes \code{FLQuant}, \code{FLCohort} and \code{FLPar}.
 #'
 #' @name iter
-#' @aliases iter iter-methods 
+#' @aliases iter iter-methods iter<-
 #' @docType methods
 #' @section Generic function: iter(object) iter<-(object,value)
+#' @param obj Object from which iterations are selected.
+#' @param object Object in which iterations are replaced, for `iter<-`.
+#' @param value Replacement object or values, for `iter<-`.
+#' @param iter Iteration or iterations to select, as an integer index.
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \linkS4class{FLComp}, \linkS4class{FLQuant}
 #' @keywords methods
@@ -663,6 +845,9 @@ setGeneric("iter", function(obj, ...)
 setGeneric("iter<-", function(object, ..., value)
   standardGeneric("iter<-"))
 
+#' @rdname iter
+#' @aliases iter,ANY-method
+#' @param i Index for a subset call; a numeric `i` raises an error, as no `iter` method is defined for the class.
 setMethod("iter", "ANY", function(obj, i, ...) {
   # if called with a numeric/integer second arg, it's a subset call
   # that missed all FLR methods - return NULL or error informatively  
@@ -686,14 +871,13 @@ setMethod("iter", "ANY", function(obj, i, ...) {
 
 # lower & upper {{{
 
-#' Extract and modify the *lower* and *upper* FLModel attibutes.
+#' Extract and modify the *lower* and *upper* FLModel attibutes
 #'
 #' Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 #'
 #' Details: Aliquam sagittis feugiat felis eget consequat.
 #'
 #' @param object Object to extract from or modify
-#' @param value New value
 #' @param ... Other arguments
 #'
 #' @return RETURN Lorem ipsum dolor sit amet
@@ -731,6 +915,7 @@ setGeneric("upper<-", function(object, ..., value)
 #' method also exists.
 #'
 #' @param object Object on which \code{ssb} is calculated or extracted.
+#' @param ... Further arguments passed to methods.
 #'
 #' @return An object, generally of class \code{\link{FLQuant}}.
 #'
@@ -749,7 +934,7 @@ setGeneric('ssb<-', function(object, ..., value)
 		standardGeneric('ssb<-')) # }}}
 
 setGeneric('ssf', function(object, ...)
-		standardGeneric('ssf')) # }}}
+		standardGeneric('ssf'))
 
 # dims {{{
 
@@ -843,7 +1028,7 @@ setGeneric("dims", function(obj, ...) standardGeneric("dims")) # }}}
 #' catch.n(ple4) <- computeCatch(ple4, slot="n")
 #' catch(ple4) <- computeCatch(ple4, slot="all")
 #'
-
+NULL
 
 #' @rdname compute
 #' @aliases computeLandings computeLandings-methods
@@ -856,7 +1041,7 @@ setGeneric("computeLandings", function(object, ...)
 		standardGeneric("computeDiscards"))
 
 #' @rdname compute
-#' @aliases computeLandings computeCatch-methods
+#' @aliases computeCatch computeCatch-methods
 	setGeneric("computeCatch", function(object, ...)
 		standardGeneric("computeCatch"))
 
@@ -867,6 +1052,7 @@ setGeneric("computeStock", function(object, ...)
 
 #' @rdname compute
 #' @aliases computeHarvest computeHarvest-methods
+#' @param catch Not used by the defined method, which is for an `FLStock` with `catch` missing.
 setGeneric("computeHarvest", function(object, catch, ...)
 		standardGeneric("computeHarvest"))
 
@@ -899,6 +1085,7 @@ setGeneric("computeHarvest", function(object, catch, ...)
 #'   value stored in `range(object, "maxfbar")`; if that value is `NA`, the
 #'   largest age in the object (`range(object, "max")`) is used instead.
 #'
+#' @param ... Further arguments passed to methods.
 #' @return An [FLCore::FLQuant-class] with the `quant` dimension collapsed to
 #'   one, containing the arithmetic mean of [FLCore::harvest()] over ages
 #'   `min` to `max` inclusive, as computed by [FLCore::quantMeans()].
@@ -935,122 +1122,6 @@ setGeneric("computeHarvest", function(object, catch, ...)
 setGeneric("meanLifespan", function(x, ...)
 	standardGeneric("meanLifespan"))
 
-# dims {{{
-
-#' Method dims
-#'
-#' List with information on object dimensions
-#' 
-#' Method \code{dims} returns a named list with information on the dimensions
-#' and dimension names of a given object. The list returned could be
-#' extended in the future and currently contains, depending on the class of the
-#' object, some of the following:
-#' \describe{
-#'   \item{quant}{Length of the first dimension}
-#'   \item{min}{First quant}
-#'   \item{max}{Last quant}
-#'   \item{year}{Number of years}
-#'   \item{minyear}{First year in series}
-#'   \item{maxyear}{Last year in series}
-#'   \item{cohort}{Number of cohorts}
-#'   \item{mincohort}{First cohort in series}
-#'   \item{maxcohort}{Last cohort in series}
-#'   \item{unit}{Length of the third (\code{unit}) dimension}
-#'   \item{season}{Length of the fourth (\code{season}) dimension}
-#'   \item{area}{Length of the fifth (\code{area}) dimension}
-#'   \item{iter}{Length of the sixth (\code{iter}) dimension} }
-#' Values in the returned list are of class \code{numeric}, unless dimnames are
-#' strings with no numeric translation, in which case the result is \code{NA}.
-#' 
-#' Please note that the name of the first element in the returned list changes
-#' with the name of the first dimension in the input object. Use
-#' \code{\link{quant}} to obtain the name and extract the relevant element from
-#' the result list.
-#'
-#' @name dims
-#' @aliases dims dims-methods
-#' @docType methods
-#' @section Generic function: dims(obj)
-#' @author The FLR Team
-#' @seealso \code{\link[base]{dimnames}}, \code{\link{FLQuant}}
-#' @keywords methods
-
-setGeneric("dims", function(obj, ...) standardGeneric("dims")) # }}}
-
-# compute {{{
-
-#' Methods to compute quantities
-#'
-#' Methods to compute total quant-aggregated catch, landings, discards and
-#' stock biomass from age or length-structured numbers and mean weights.
-#' 
-#' These methods compute the total catch, landings, discards and stock biomass
-#' from the quant-structured values in numbers and weight per individual. The
-#' calculation for landings, discards and stock involves the product of the
-#' landings/discards/stock in numbers (\code{landings.n}, \code{discards.n} or
-#' \code{stock.n}) by the individual weight-at-quant (\code{landings.wt},
-#' \code{discards.wt} or \code{stock.wt}), as in
-#' 
-#' \deqn{L=L_n * L_{wt}}{landings = landings.n * landings.wt}
-#' 
-#' By selecting \code{slot="catch"}, \code{computeCatch} can calculate in the
-#' same way the total catch from the catch-at-quant and weight in the catch.
-#' Those two values (in slots \code{catch.n} and \code{catch.wt}) can also be
-#' calculated (from landings and discards) by specifying \code{slot="n"} and
-#' \code{slot="wt"} respectively. Calling \code{computeCatch} with option
-#' \code{slot="all"} will carry out the three calculations. In this case, the
-#' returned object will be of class \code{\link{FLQuants}}, with element names
-#' \code{catch}, \code{catch.n} and \code{catch.wt}, which can then be passed
-#' directly to the \code{\link{catch<-}} replacement method.
-#' 
-#' @name compute
-#' @docType methods
-#' @section Generic function:
-#' computeCatch(object, ...)
-#' 
-#' computeLandings(object, ...)
-#' 
-#' computeDiscards(object, ...)
-#' 
-#' computeStock(object, ...)
-#'
-#' @author The FLR Team
-#' @seealso \link{FLComp}
-#' @keywords methods
-#' @examples
-#' 
-#' data(ple4)
-#' summary(computeLandings(ple4))
-#' summary(computeCatch(ple4, slot="all"))
-#' stock(ple4) <- computeStock(ple4)
-#' landings(ple4) <- computeLandings(ple4)
-#' catch.n(ple4) <- computeCatch(ple4, slot="n")
-#' catch(ple4) <- computeCatch(ple4, slot="all")
-#'
-
-
-#' @rdname compute
-#' @aliases computeLandings computeLandings-methods
-setGeneric("computeLandings", function(object, ...)
-		standardGeneric("computeLandings"))
-
-#' @rdname compute
-#' @aliases computeDiscards computeDiscards-methods
-	setGeneric("computeDiscards", function(object, ...)
-		standardGeneric("computeDiscards"))
-
-#' @rdname compute
-#' @aliases computeLandings computeCatch-methods
-	setGeneric("computeCatch", function(object, ...)
-		standardGeneric("computeCatch"))
-
-#' @rdname compute
-#' @aliases computeStock computeStock-methods
-setGeneric("computeStock", function(object, ...)
-		standardGeneric("computeStock"))
-
-# }}}
-
 # hr
 	setGeneric("hr", function(object, ...)
 		standardGeneric("hr"))
@@ -1067,7 +1138,24 @@ setGeneric("meanLifespan", function(x, ...)
 setGeneric("ssn", function(object, ...)
   standardGeneric("ssn"))
 
-# leslie
+#' Build a Leslie projection matrix
+#'
+#' Constructs a Leslie matrix from survival and fecundity-at-age. The first row
+#' contains the fecundities, the sub-diagonal the survival rates, and the last
+#' element is the plus group.
+#'
+#' @name leslie
+#' @rdname leslie
+#' @param object A numeric vector of survivors, an `FLQuant` of numbers-at-age,
+#'   or an `FLStock` from which the survivors at spawning time are computed.
+#' @param fec Fecundity-at-age, as a numeric vector or `FLQuant`. For `FLStock`
+#'   it defaults to the fecundity of the object.
+#' @param ... Further arguments passed to methods.
+#' @return A Leslie matrix, or for `FLQuant` objects an array with one matrix per
+#'   year and iteration.
+#' @author The FLR Team
+#' @keywords methods
+#' @md
 setGeneric("leslie", function(object, fec, ...)
 	standardGeneric("leslie"))
 
@@ -1086,6 +1174,27 @@ setGeneric('covar<-', function(object, ..., value)
 		standardGeneric('covar<-'))
 
 # spr0
+#' Spawners per recruit at zero fishing mortality
+#'
+#' Calculates `spr0`, the spawners per recruit at F=0, as the intercept of a
+#' linear regression of spawners per recruit (`ssb/rec`) on fishing mortality
+#' (`fbar`), computed separately for each iteration. The `FLStock` and `FLSR`
+#' methods extract the required inputs and call the `FLQuant` method.
+#'
+#' @name spr0
+#' @aliases spr0 spr0-methods
+#' @aliases spr0,FLQuant,FLQuant,FLQuant-method
+#' @aliases spr0,FLStock,missing,missing-method
+#' @aliases spr0,FLSR,missing,FLQuant-method
+#' @param ssb Spawning stock, as an `FLQuant`, `FLStock` or `FLSR` object.
+#' @param rec Recruitment, as an `FLQuant`.
+#' @param fbar Mean fishing mortality, as an `FLQuant`.
+#' @param ... Further arguments passed to methods.
+#' @return An `FLPar` with element `spr0` for each iteration.
+#' @author The FLR Team
+#' @keywords methods
+NULL
+
 setGeneric("spr0", function(ssb, rec, fbar, ...)
 	  standardGeneric("spr0"))
 
@@ -1120,6 +1229,8 @@ setGeneric('ab', function(object, ...)
 #' @aliases trim trim-methods
 #' @docType methods
 #' @section Generic function: trim(x)
+#' @param x An object to trim.
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \linkS4class{FLQuant}, \linkS4class{FLStock},
 #' \linkS4class{FLCohort}, \linkS4class{FLIndex}
@@ -1163,6 +1274,31 @@ setGeneric("surface", function(fitted, ...)
 setGeneric("parscale", function(object, ...)
   standardGeneric("parscale"))
 
+#' Hessian of the log-likelihood of an FLModel
+#'
+#' Computes the numerical Hessian matrix of the log-likelihood of an `FLModel`
+#' with respect to its parameters, using the derivative code adapted from the
+#' numDeriv package.
+#'
+#' @name computeHessian
+#' @rdname computeHessian
+#' @param object An `FLModel` object.
+#' @param eps Step size for the numerical derivatives; not used by the method,
+#'   included for compatibility with numDeriv.
+#' @param d Relative step size for the numerical derivatives; not used by the
+#'   method, included for compatibility with numDeriv.
+#' @param zero.tol Tolerance below which values are treated as zero; not used by
+#'   the method, included for compatibility with numDeriv.
+#' @param r Number of Richardson extrapolation steps; not used by the method,
+#'   included for compatibility with numDeriv.
+#' @param v Reduction factor for the step size; not used by the method, included
+#'   for compatibility with numDeriv.
+#' @param ... Further arguments passed to methods; not used by the method.
+#' @return A square matrix, named by the parameters of the model, with the
+#'   Hessian.
+#' @author The FLR Team
+#' @keywords methods
+#' @md
 # computeHessian
 setGeneric("computeHessian", function(object, ...)
   standardGeneric("computeHessian"))
@@ -1171,7 +1307,23 @@ setGeneric("computeHessian", function(object, ...)
 setGeneric("computeD", function(object, ...)
   standardGeneric("computeD"))
 
-# loglAR1
+#' Log-likelihood of an AR(1) process for stock-recruitment residuals
+#'
+#' Computes the concentrated log-likelihood of the residuals between observed and
+#' predicted values, assumed to follow a first-order autoregressive (AR(1))
+#' process. Used by the stock-recruitment models in [SRModels] to fit parameters
+#' by maximum likelihood.
+#'
+#' @name loglAR1
+#' @rdname loglAR1
+#' @param obs Observed values, as a numeric vector or `FLQuant`, e.g. log recruitment.
+#' @param hat Predicted values on the same scale as `obs`, e.g. log of the model prediction.
+#' @param rho Autoregressive parameter of the AR(1) process; defaults to 0.
+#' @param ... Further arguments passed to methods.
+#' @return The log-likelihood, as a numeric value.
+#' @author The FLR Team
+#' @keywords methods
+#' @md
 setGeneric("loglAR1", function(obs, hat, ...)
   standardGeneric("loglAR1"))
 
@@ -1217,6 +1369,7 @@ setGeneric('sp', function(stock, catch, harvest, ...)
 #' @aliases propagate propagate-methods
 #' @docType methods
 #' @section Generic function: propagate(object, ...)
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \linkS4class{FLQuant}
 #' @keywords methods
@@ -1247,6 +1400,22 @@ setGeneric("readMFCL", function(file, ...)
   standardGeneric("readMFCL"))
 
 # as.FLQuant
+#' Coerce objects to FLQuant
+#'
+#' Creates an `FLQuant` from an array, matrix, vector, `data.frame` or another
+#' `FLQuant`, by calling [FLQuant()].
+#'
+#' @name as.FLQuant
+#' @rdname as.FLQuant
+#' @param x Object to convert: an `array`, `matrix`, `vector`, `data.frame` or
+#'   `FLQuant`.
+#' @param units For `data.frame` objects, the units of measurement, used when
+#'   the data has no `units` column. Defaults to `"NA"`.
+#' @param ... Further arguments passed to [FLQuant()].
+#' @author The FLR Team
+#' @seealso [FLQuant()]
+#' @keywords methods
+#' @md
 	setGeneric("as.FLQuant", function(x, ...)
 		standardGeneric("as.FLQuant"))
 
@@ -1295,6 +1464,36 @@ setGeneric("distribution<-", function(object, ..., value)
 	standardGeneric("distribution<-"))
 
 # combine {{{
+
+#' Combine objects of the same class
+#'
+#' Combines two objects of the same class, or a list of objects, into a single
+#' object. Methods are defined for the FLCore classes and basic R types on this
+#' page. Missing second arguments are handled by the methods where indicated.
+#'
+#' @name combine-methods
+#' @aliases combine combine-methods
+#' @aliases combine,FLBiol,FLBiol-method
+#' @aliases combine,FLComp,FLComp-method
+#' @aliases combine,FLlst,FLlst-method
+#' @aliases combine,FLlst,missing-method
+#' @aliases combine,FLModel,FLModel-method
+#' @aliases combine,FLPar,FLPar-method
+#' @aliases combine,FLQuant,FLQuant-method
+#' @aliases combine,FLQuants,FLQuants-method
+#' @aliases combine,FLQuants,missing-method
+#' @aliases combine,list,list-method
+#' @aliases combine,NULL,NULL-method
+#' @aliases combine,predictModel,predictModel-method
+#' @param x First object to combine.
+#' @param y Second object to combine, or `missing` where the method accepts a
+#'   single argument.
+#' @param ... Further arguments passed to methods.
+#' @return An object of the same class as `x` and `y`, combining both.
+#' @author The FLR Team
+#' @keywords methods
+NULL
+
 setGeneric('combine', function(x, y, ...)
   standardGeneric('combine'))
 
@@ -1321,6 +1520,20 @@ setGeneric("orig", function(object, ...)
 setGeneric("cv", function(x, ...)
 	standardGeneric("cv"))
 
+#' Log-likelihood of an FLModel at its current parameters
+#'
+#' Evaluates the log-likelihood function of an `FLModel` at the parameter values
+#' stored in its `params` slot, and returns it with its degrees of freedom.
+#'
+#' @name computeLogLik
+#' @rdname computeLogLik
+#' @param object An `FLModel` object.
+#' @param ... Further arguments passed to methods; not used by the method.
+#' @return An object of class `logLik`, with the `df` attribute set to the number
+#'   of parameters.
+#' @author The FLR Team
+#' @keywords methods
+#' @md
 # computeLogLik
 setGeneric("computeLogLik", function(object, ...)
   standardGeneric("computeLogLik"))
@@ -1345,6 +1558,8 @@ setGeneric('fmle', function(object, start, ...)
 #' @aliases quantTotals quantTotals-methods yearTotals yearTotals-methods
 #' @docType methods
 #' @section Generic function: quantTotals(x)
+#' @param x An object.
+#' @param ... Further arguments passed to methods.
 #' 
 #' yearTotals(x)
 #' @author The FLR Team
@@ -1412,6 +1627,7 @@ setGeneric("yearTotals", function(x, ...)
 #' dimSums(x), dimMeans(x), dimVars(x)
 #' @param x An object.
 #' @param na.rm Should NAs be removed before calculation? Defaults to TRUE.
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \link{FLQuant}, \link[base]{sum}, \link[base]{mean},
 #' \link[stats]{var}
@@ -1571,7 +1787,22 @@ setGeneric("uppq<-", function(x, value) standardGeneric("uppq<-"))
 setGeneric("lowq", function(x, ...) standardGeneric("lowq"))
 setGeneric("lowq<-", function(x, value) standardGeneric("lowq<-"))
 
-# getPlural
+#' Get the plural name of an FLR class
+#'
+#' Returns the name of the plural class that holds objects of a given class,
+#' for example `FLQuants` for `FLQuant` objects. Used when combining objects
+#' into lists.
+#'
+#' @name getPlural
+#' @rdname getPlural
+#' @param object An object of any class, whose plural class name is required.
+#' @param ... Further arguments passed to methods.
+#' @return A character string with the name of the plural class, or `"list"`
+#'   for classes without one.
+#' @author The FLR Team
+#' @seealso \linkS4class{FLQuants}, \linkS4class{FLStocks}
+#' @keywords methods
+#' @md
 setGeneric("getPlural", function(object, ...) standardGeneric("getPlural"))
 
 # e, e<-
@@ -1589,6 +1820,22 @@ setGeneric("bkey", function(object, ...)
 # COERCION
 
 # as.FLStock
+#' Coerce a data.frame to FLStock
+#'
+#' Creates an `FLStock` from a `data.frame` in long format, with one slot per
+#' value of the `slot` column.
+#'
+#' @name as.FLStock
+#' @rdname as.FLStock
+#' @param object A `data.frame` to convert.
+#' @param units Units of measurement to set on the returned `FLStock`. If
+#'   missing, the units in the data are kept.
+#' @param ... Named arguments, matching `FLStock` slots, used to set those slots
+#'   of the returned object.
+#' @author The FLR Team
+#' @seealso [FLStock()]
+#' @keywords methods
+#' @md
 	setGeneric("as.FLStock", function(object, ...)
 		standardGeneric("as.FLStock"))
 
@@ -1686,7 +1933,7 @@ setGeneric("srparams", function(object, ...)
 setGeneric("srparams<-", function(object, ..., value)
   standardGeneric("srparams<-"))
 
-setGeneric("vb", function(x, sel, ...) standardGeneric("vb"))
+setGeneric("vb", function(x, sel, ...) stadardGeneric("vb"))
 
 setGeneric("bias", function(x) standardGeneric("bias"))
 
@@ -1696,7 +1943,11 @@ setGeneric("FLQuantJK", function(object, orig) standardGeneric("FLQuantJK"))
 
 setGeneric("FLParJK", function(object, orig) standardGeneric("FLParJK"))
 
-setGeneric("%=%", function(object, value,...) standardGeneric("%=%"))
+#' @rdname operators
+#' @aliases %=%
+#' @param object An object whose values are replaced.
+#' @param value The replacement value, a `numeric`, `FLPar` or `FLArray`.
+setGeneric("%=%", function(object, value) standardGeneric("%=%"))
 
 # msy {{{
 
@@ -1714,6 +1965,7 @@ setGeneric("%=%", function(object, value,...) standardGeneric("%=%"))
 #'   * `sbmsy` Spawning biomass that should produce MSY
 #'
 #' @param x An input object from which to extract or compute a reference point
+#' @param ... Further arguments passed to methods.
 #'
 #' @return A value for the requested reference point, 'FLPar'
 #'
@@ -1757,6 +2009,7 @@ setGeneric("rlnoise", function(n, len, ...) standardGeneric("rlnoise"))
 #' of the variance along the 6th dimensions is equal to zero.
 #'
 #' @param object A complex **FLR** object to slim down.
+#' @param ... Further arguments passed to methods.
 #'
 #' @return An object of the same class as the input.
 #'
@@ -1778,6 +2031,9 @@ setGeneric("slim", function(object, ...) standardGeneric("slim")) # }}}
 #' Objects of many FLR classes might be aggregated along the "unit", "season",
 #' and/or "area" dimensions according to the type of data they contain.
 #' @param object A complex **FLR** object to aggregate.
+#' @param dims Dimensions to remove, among `"unit"`, `"season"` and `"area"`.
+#' @param harvest Logical; if `TRUE`, the harvest slot is recomputed from catch and stock numbers.
+#' @param ... Further arguments passed to methods.
 #'
 #' @return An object of the same class as the input.
 #'
@@ -1878,6 +2134,7 @@ setGeneric("ruleset", function(object, ...) standardGeneric("ruleset"))
 #' @rdname fwdWindow
 #' @param x The FLR object to extend.
 #' @param y A second object from which information is taken.
+#' @param ... Further arguments passed to methods.
 #' @return An object of the same class as 'x'.
 #' @seealso [window()]
 #' @author The FLR Team.
@@ -1941,6 +2198,7 @@ setGeneric("dbind", function(x, y, ...)
 #'
 #' @param result First element in comparison, result of method or operation.
 #' @param target Second element, desired output.
+#' @param ... Further arguments passed to methods.
 #'
 #' @return A table of comparisons, of class data.frame.
 #'
@@ -1961,6 +2219,7 @@ setGeneric("compare", function(result, target, ...)
 #' standard adopted by the FLR Team for the supplied class.
 #'
 #' @param object for which the standard *units* are to be returned
+#' @param ... Further arguments passed to methods.
 #' @return A list with the corresponding *units* value for each slot
 #'
 #' @name standardUnits
@@ -1986,6 +2245,25 @@ setMethod("standardUnits", signature(object="character"),
 setGeneric("setPlusGroup", function(x, plusgroup, ...)
 standardGeneric("setPlusGroup"))
 
+#' Divide an object into a list of its parts
+#'
+#' Splits an `FLComp`, `FLPar` or `FLQuant` object into a list of objects, one
+#' per name, along the iterations (`FLComp`), a parameter dimension (`FLPar`) or
+#' the iteration dimension (`FLQuant`).
+#'
+#' @name divide
+#' @rdname divide
+#' @param object An `FLComp`, `FLPar` or `FLQuant` object to divide.
+#' @param dim Dimension along which to divide, by name or index. Defaults to 1
+#'   for `FLPar` and to 6 (the iterations) for `FLQuant`. Not used by `FLComp`.
+#' @param names Names of the parts returned. Defaults to the iterations for
+#'   `FLComp`, and to the dimnames along `dim` for `FLPar` and `FLQuant`.
+#' @param ... Further arguments passed to methods; not used by the methods.
+#' @return A list of objects of the plural class (`FLPars`, `FLQuants`) or of
+#'   the same class as `object`.
+#' @author The FLR Team
+#' @keywords methods
+#' @md
 # divide
 setGeneric("divide", function(object, ...)
 		standardGeneric("divide"))
@@ -1999,6 +2277,7 @@ setGeneric("divide", function(object, ...)
 #'
 #' @param x An object to join
 #' @param y An object to join
+#' @param ... Further arguments passed to methods.
 #' @return A single object
 #' @author Iago Mosqueira (WMR)
 #' @keywords methods
@@ -2014,6 +2293,7 @@ setGeneric("join", function(x, y, ...)
 #' Returns the computed yearly production
 #'
 #' @param object An object with biomass and catch data.
+#' @param ... Further arguments passed to methods.
 #' @return The production by year, of class FLQuant.
 #' @name production
 #' @author Laurie Kell (Sea++), Iago Mosqueira (WMR)
@@ -2029,6 +2309,7 @@ setGeneric("production", function(object, ...)
 #' Returns a series of properties of the fisheries element represented by the class.
 #'
 #' @param object An object from which properties can be extracted.
+#' @param ... Further arguments passed to methods.
 #' @return The correspodning properties, an FLPar.
 #' @name properties
 #' @author Laurie Kell (Sea++), Iago Mosqueira (WMR)
@@ -2078,8 +2359,9 @@ setGeneric("group", function(x, FUN, ...)
 
 #' Catch curve estimates of total mortality at age (Z)
 #'
-#'
+#' @rdname aac
 #' @param object An input object of the right class
+#' @param ... Further arguments passed to methods.
 #' @examples
 #' data(ple4)
 

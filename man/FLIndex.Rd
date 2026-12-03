@@ -45,6 +45,13 @@ FLIndex(object, ...)
 
 \S4method{FLIndex}{missing}(object, ...)
 }
+\arguments{
+\item{object}{An object from which the FLIndex is built, or missing for an empty object.}
+
+\item{...}{Further arguments passed to methods.}
+
+\item{plusgroup}{Age at which the plus group starts. Defaults to the maximum age of \code{object}.}
+}
 \description{
 A class for modelling abundance indices.
 }

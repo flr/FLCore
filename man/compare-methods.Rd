@@ -10,6 +10,8 @@ compare(result, target, ...)
 \item{result}{First element in comparison, result of method or operation.}
 
 \item{target}{Second element, desired output.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 A table of comparisons, of class data.frame.

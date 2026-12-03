@@ -10,9 +10,9 @@
 \alias{vb,FLStock,ANY-method}
 \alias{vb,FLStock,missing-method}
 \alias{exb,FLStock-method}
-\alias{biomass_end}
 \alias{tsb,FLStock-method}
 \alias{ssb_next}
+\alias{biomass_end}
 \alias{biomass_spawn}
 \title{Biomass metrics for FLStock}
 \usage{
@@ -31,8 +31,6 @@ biomass_time(object, time, byage = FALSE, byunit = FALSE)
 \S4method{vb}{FLStock,missing}(x, byage = FALSE, ...)
 
 \S4method{exb}{FLStock}(x, sel = catch.sel(x), wt = catch.wt(x), byage = FALSE, ...)
-
-biomass_end(x)
 
 \S4method{tsb}{FLStock}(object, time = m.spwn(object), byage = FALSE, byunit = FALSE, ...)
 

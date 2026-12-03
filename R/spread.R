@@ -17,7 +17,9 @@
 #' with the same name as any list element, unless FORCE=TRUE
 #'
 #' @param object A named list or vector whose elements are to be loaded into the calling environment.
+#' @param names Names of the elements of `object` to load; if `NULL` (default), all of them are loaded.
 #' @param FORCE Should existing variable with matching names be redefined?
+#' @param verbose Logical; if `TRUE`, a message lists the variables loaded.
 #'
 #' @return Invisibly the names of the variables loaded into the calling environment.
 #'
@@ -25,7 +27,7 @@
 #' @rdname spread
 #'
 #' @author The FLR Team
-#' @seealso \link{sys.nframe}
+#' @seealso \link[base]{sys.nframe}
 #' @keywords list
 #' @examples
 #' 

@@ -21,6 +21,11 @@
 #' 
 #' @name jackknife
 #' @aliases jackknife jackknife-methods jackknife,FLQuant-method
+#' @param object An `FLQuant`, `FLQuants` or `FLModel` object to jackknife.
+#' @param dim Dimension along which an `FLQuant` is jackknifed, by name or index; defaults to `"year"`.
+#' @param na.rm Logical; currently not used by the method.
+#' @param ... Further arguments passed to `jackknife` for each element of an `FLQuants` object.
+#' @param slot Name of the slot of an `FLModel` containing the data to jackknife.
 #' @docType methods
 #' @section Generic function: jackknife(object, ...)
 #' @author The FLR Team
@@ -171,6 +176,7 @@ setMethod("jackknife", signature(object="FLModel"),
 # FLQuantJK {{{
 
 #' @rdname FLQuantJK
+#' @param orig Original object being jackknifed.
 setMethod("FLQuantJK", signature(object="ANY", orig="ANY"),
   function(object, orig) {
     return(new("FLQuantJK", object, orig=orig))
@@ -179,6 +185,8 @@ setMethod("FLQuantJK", signature(object="ANY", orig="ANY"),
 # FLParJK {{{
 
 #' @rdname FLParJK
+#' @param object Input numeric object
+#' @param orig Original object being jackknifed.
 setMethod("FLParJK", signature(object="ANY", orig="ANY"),
   function(object, orig) {
     return(new("FLParJK", object, orig=orig))
@@ -248,6 +256,7 @@ setMethod("apply", signature(X="FLParJK", MARGIN="numeric", FUN="function"),
 #'
 #' @name bias
 #' @rdname bias
+#' @aliases bias,FLQuantJK-method bias,FLParJK-method
 #' @md
 #' @author The FLR Team
 #' @seealso \link{FLComp}
@@ -311,6 +320,8 @@ setMethod("cor", signature(x="FLParJK", y="missing"),
   }) # }}}
 
 # window {{{
+#' @rdname window-methods
+#' @aliases window,FLQuantJK-method
 setMethod("window", signature(x="FLQuantJK"),
   function(x, ...) {
     new("FLQuantJK",

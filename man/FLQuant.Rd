@@ -5,6 +5,8 @@
 \alias{FLQuant}
 \alias{FLQuant-methods}
 \alias{FLQuant-class}
+\alias{units,FLQuant-method}
+\alias{units<-,FLQuant,character-method}
 \alias{FLQuant,FLQuant-method}
 \alias{FLQuant,missing-method}
 \alias{FLQuant,vector-method}

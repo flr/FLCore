@@ -8,6 +8,14 @@
 
 #' Growth models
 #'
+#' @param linf Asymptotic length.
+#' @param k Growth coefficient.
+#' @param t0 Age at which length is zero, the theoretical origin.
+#' @param age Numeric vector of ages.
+#' @param len Numeric vector of lengths, for the inverse von Bertalanffy model.
+#' @param a Parameter `a` of the Gompertz model.
+#' @param b Shape parameter `b` of the Richards model.
+#' @param m Shape parameter `m` of the Richards model.
 #' @rdname growth-models
 #' @examples
 #' data(ple4)
@@ -144,6 +152,24 @@ mlc <- function(samples) {
 } # }}}
 
 #' @rdname length-based-indicators
+#' @param object An FLR object, such as an `FLStock` or `FLIndex`, from which the `metric` is extracted.
+#' @param indicators Character vector of indicator names, or functions, to compute, e.g. `"lbar"`.
+#' @param model Growth model function used to build the age-length key; defaults to `vonbert`.
+#' @param params An `FLPar` with the growth model parameters (e.g. `linf`, `k`, `t0`), passed to the indicators.
+#' @param cv Coefficient of variation of length-at-age in the age-length key; defaults to 0.1.
+#' @param lmax Maximum length in the age-length key, as a multiple of `linf`; defaults to 1.25.
+#' @param bin Length bin width of the age-length key; defaults to 1.
+#' @param n Number of samples passed to `lenSamples()`; defaults to 500.
+#' @param metric Name or function of the quantity extracted from `object`, e.g. `catch.n` (default) or `index`.
+#' @param ... Extra arguments merged into `params` and passed to the indicator functions.
+#' @param x A length composition, with a `len` dimension, as returned by `lenSamples()`.
+#' @param quantile Quantile of the length distribution, between 0 and 1; defaults to 0.5.
+#' @param lenwt An `FLPar` with length-weight parameters `a` and `b`, so that weight = a * length^b.
+#' @param linf Asymptotic length of the growth model.
+#' @param lopt Optimal length; defaults to 2/3 of `linf`.
+#' @param k Growth coefficient of the growth model.
+#' @param t0 Theoretical age at length zero.
+#' @param lc Length at 50 percent selection; defaults to `lc50(x)`.
 #' @references
 #' - Kell, L.T., Minto, C., Gerritsen, H.D. 2022. Evaluation of the skill of length-based indicators to identify stock status and trends. ICES Journal of Marine Science. doiu: 10.1093/icesjms/fsac043.
 #' - ICES. 2015. Report of the Fifth Workshop on the Development of Quantitative Assessment Methodologies based on Life-history Traits, Exploitation Characteristics and other Relevant Parameters for Data-limited Stocks (WKLIFE V), 5–9 October 2015, Lisbon, Portugal. ICES CM 2015/ACOM:56. 157 pp.

@@ -15,6 +15,8 @@
 \item{n}{The number of elements to extract, numeric.}
 
 \item{dim}{Dimension to extract from, defaults to 2, 'year'.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 An FLQuant with the extracted elements.
@@ -39,7 +41,7 @@ head(x, 3)
 head(x, -3)
 }
 \seealso{
-\link[base:tail]{base::tail}
+\link[utils:tail]{utils::tail}
 }
 \author{
 Iago Mosqueira (WMR)

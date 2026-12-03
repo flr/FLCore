@@ -232,6 +232,8 @@ setMethod("names", signature(x="FLlst"),
 # }}}
 
 # as.data.frame	{{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLCohorts,missing,missing-method
 setMethod("as.data.frame", signature(x="FLCohorts", row.names="missing",
 	optional="missing"),
 		function(x) {
@@ -252,6 +254,8 @@ setMethod("as.data.frame", signature(x="FLCohorts", row.names="missing",
 
 })
 
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLComps,missing,missing-method
 setMethod("as.data.frame", signature(x="FLComps", row.names="missing",
 	optional="missing"),
 	function(x) {
@@ -319,6 +323,8 @@ setMethod("combine", signature(x="FLlst", y="FLlst"),
 ) # }}}
 
 # window {{{
+#' @rdname window-methods
+#' @aliases window,FLlst-method
 setMethod("window", signature(x="FLlst"),
   function(x, ... ) {
     lapply(x, function(y) do.call("window", c(list(y), list(...))))
@@ -326,12 +332,16 @@ setMethod("window", signature(x="FLlst"),
 ) # }}}
 
 # fwdWindow {{{
+#' @rdname fwdWindow
+#' @aliases fwdWindow,FLStocks,ANY-method
 setMethod("fwdWindow", signature(x="FLStocks"),
   function(x, ... ) {
     lapply(x, function(y) do.call("fwdWindow", c(list(y), list(...))))
   }
 ) 
 
+#' @rdname fwdWindow
+#' @aliases fwdWindow,FLIndices,ANY-method
 setMethod("fwdWindow", signature(x="FLIndices"),
   function(x, ... ) {
     lapply(x, function(y) do.call("fwdWindow", c(list(y), list(...))))
@@ -340,6 +350,8 @@ setMethod("fwdWindow", signature(x="FLIndices"),
 # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,FLlst-method
 setMethod("iter", signature(obj="FLlst"),
 	  function(obj, iter) {
     return(lapply(obj, "iter", iter=iter))
@@ -462,6 +474,8 @@ setMethod("effort<-", signature(object="FLIndices", value="FLQuants"),
 # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLlst-method
 setMethod("propagate", signature(object="FLlst"),
 	function(object, iter, fill.iter=TRUE) {
 

@@ -9,6 +9,11 @@
 
 \S4method{log}{FLQuant}(x, ...)
 }
+\arguments{
+\item{x}{An \code{FLQuant} object.}
+
+\item{...}{Further arguments passed to \code{\link[base:log]{base::log()}}.}
+}
 \description{
 Compute the exponential and logarithmic functions
 }

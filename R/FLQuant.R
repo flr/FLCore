@@ -285,6 +285,8 @@ setMethod("FLQuant", signature(object="FLQuant"),
 )# }}}
 
 # as.FLQuant(array){{{
+#' @rdname as.FLQuant
+#' @aliases as.FLQuant,array-method
 setMethod("as.FLQuant", signature(x="array"),
   function(x, ...) {
     return(FLQuant(x, ...))
@@ -296,6 +298,8 @@ setAs("array", "FLQuant", function(from)
 # }}}
 
 # as.FLQuant(matrix){{{
+#' @rdname as.FLQuant
+#' @aliases as.FLQuant,matrix-method
 setMethod("as.FLQuant", signature(x="matrix"),
   function(x, ...) {
     return(FLQuant(x, ...))
@@ -306,6 +310,8 @@ setAs("matrix", "FLQuant", function(from)
 # }}}
 
 # as.FLQuant(FLQuant){{{
+#' @rdname as.FLQuant
+#' @aliases as.FLQuant,FLQuant-method
 setMethod("as.FLQuant", signature(x="FLQuant"),
   function(x, ...) {
     return(FLQuant(x, ...))
@@ -313,6 +319,8 @@ setMethod("as.FLQuant", signature(x="FLQuant"),
 )# }}}
 
 # as.FLQuant(vector){{{
+#' @rdname as.FLQuant
+#' @aliases as.FLQuant,vector-method
 setMethod("as.FLQuant", signature(x="vector"),
 function(x, ...) {
 return(FLQuant(x, ...))
@@ -323,6 +331,8 @@ setAs("vector", "FLQuant", function(from)
 # }}}
 
 # as.FLQuant(data.frame){{{
+#' @rdname as.FLQuant
+#' @aliases as.FLQuant,data.frame-method
 setMethod("as.FLQuant", signature(x="data.frame"),
 function(x, units="NA", ...) {
 
@@ -430,8 +440,14 @@ setMethod("dimnames<-", signature(x="FLQuant", value='list'),
 
 # dims       {{{
 
+# A title keeps roxygen from dropping the dims topic description.
+#' Dimensions of an FLQuant object
+#'
 #' @rdname dims
 #' @aliases dims,FLQuant-method
+#' @param obj An `FLQuant` object.
+#' @param element Name of a single element of the dimension list to return; if missing, the full list is returned.
+#' @param ... Further arguments passed to methods.
 #' @examples
 #' 
 #' flq <- FLQuant(rnorm(96), dim=c(3,8,1,4), quant='age')
@@ -760,6 +776,8 @@ cat("\nunits: ", object@units, "\n")
 )   # }}}
 
 # iter<-     {{{
+#' @rdname iter
+#' @aliases iter<-,FLQuant,FLQuant-method
 setMethod("iter<-", signature(object="FLQuant", value="FLQuant"),
   function(object, iter, value) {
     object[,,,,,iter] <- value
@@ -767,6 +785,8 @@ setMethod("iter<-", signature(object="FLQuant", value="FLQuant"),
   }
 ) 
 
+#' @rdname iter
+#' @aliases iter<-,FLQuant,numeric-method
 setMethod("iter<-", signature(object="FLQuant", value="numeric"),
   function(object, iter, value) {
     object[,,,,,iter] <- c(value)
@@ -779,8 +799,8 @@ setMethod("iter<-", signature(object="FLQuant", value="numeric"),
 
 #' @rdname propagate
 #' @param object Object to be propagated.
-#' @param iters No. of iterations in output.
-#' @param fill.iter Should first array be copied to others? Defaults to FALSE.
+#' @param iter No. of iterations in output.
+#' @param fill.iter Should first array be copied to others? Defaults to TRUE.
 #' @examples
 #' 
 #' # An FLQuant with one iter (dim(flq)[6] == 1)
@@ -821,6 +841,8 @@ setMethod("propagate", signature(object="FLQuant"),
 ) # }}}
 
 # rnorm{{{
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLQuant,FLQuant-method
 setMethod("rnorm", signature(n="numeric", mean="FLQuant", sd="FLQuant"),
   function(n=1, mean, sd) {
     if(!dim(mean)[6] %in% c(1, n) | !dim(sd)[6]  %in% c(1, n))
@@ -833,38 +855,52 @@ setMethod("rnorm", signature(n="numeric", mean="FLQuant", sd="FLQuant"),
   }
 )
 
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLQuant,numeric-method
 setMethod("rnorm", signature(n="numeric", mean="FLQuant", sd="numeric"),
   function(n=1, mean, sd) {
     rnorm(n, mean, FLQuant(sd, dimnames=dimnames(mean)))
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,numeric,FLQuant-method
 setMethod("rnorm", signature(n="numeric", mean="numeric", sd="FLQuant"),
   function(n=1, mean, sd) {
     rnorm(n, FLQuant(mean, dimnames=dimnames(sd)), sd)
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLQuant,missing-method
 setMethod("rnorm", signature(n="numeric", mean="FLQuant", sd="missing"),
   function(n=1, mean) {
     rnorm(n, mean, 1)
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,missing,FLQuant-method
 setMethod("rnorm", signature(n="numeric", mean="missing", sd="FLQuant"),
   function(n=1, sd) {
     rnorm(n, 0, sd)
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,missing,FLQuant,numeric-method
 setMethod("rnorm", signature(n="missing", mean="FLQuant", sd="numeric"),
   function(mean, sd=1) {
     mean[] <- rnorm(length(mean), c(mean), sd)
     return(mean)
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,missing,numeric,FLQuant-method
 setMethod("rnorm", signature(n="missing", mean="numeric", sd="FLQuant"),
   function(mean=0, sd) {
     sd[] <- rnorm(length(sd), mean, c(sd))
     return(sd)
   }
 )
+#' @rdname rnorm-methods
+#' @aliases rnorm,missing,FLQuant,FLQuant-method
 setMethod("rnorm", signature(n="missing", mean="FLQuant", sd="FLQuant"),
   function(mean, sd) {
     if(!all(dim(mean) == dim(sd)))
@@ -876,6 +912,8 @@ setMethod("rnorm", signature(n="missing", mean="FLQuant", sd="FLQuant"),
 # }}}
 
 # rlnorm {{{
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLQuant,FLQuant-method
 setMethod("rlnorm", signature(n="numeric", meanlog="FLQuant", sdlog="FLQuant"),
   function(n=1, meanlog, sdlog) {
 
@@ -897,37 +935,51 @@ setMethod("rlnorm", signature(n="numeric", meanlog="FLQuant", sdlog="FLQuant"),
   }
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLQuant,numeric-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLQuant", sdlog="numeric"),
   function(n=1, meanlog, sdlog) {
     rlnorm(n, meanlog, FLQuant(sdlog, dimnames=dimnames(meanlog)))
   }
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,numeric,FLQuant-method
 setMethod("rlnorm", signature(n='numeric', meanlog="numeric", sdlog="FLQuant"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, FLQuant(meanlog, dimnames=dimnames(sdlog)), sdlog)
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLQuant,missing-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLQuant", sdlog="missing"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, meanlog, 1)
 )
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,missing,FLQuant-method
 setMethod("rlnorm", signature(n='numeric', meanlog="missing", sdlog="FLQuant"),
   function(n=1, meanlog, sdlog)
     rlnorm(n, 0, sdlog)
 )
 
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,FLQuant,ANY,ANY-method
 setMethod("rlnorm", signature(n='FLQuant', meanlog="ANY", sdlog="ANY"),
   function(n, meanlog=0, sdlog=1) {
     FLQuant(rlnorm(length(n), meanlog, sdlog), dimnames=dimnames(n), units=units(n))
   }
 )
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,missing,FLQuant,ANY-method
 setMethod("rlnorm", signature(n="missing", meanlog="FLQuant", sdlog="ANY"),
   function(meanlog, sdlog=1) {
     meanlog[] <- rlnorm(length(meanlog), c(meanlog), sdlog)
     return(meanlog)
   }
 )
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,missing,FLQuant,FLQuant-method
 setMethod("rlnorm", signature(n="missing", meanlog="FLQuant", sdlog="FLQuant"),
   function(meanlog, sdlog) {
     if(!all(dim(meanlog)[-6] == dim(sdlog)[-6]))
@@ -939,17 +991,21 @@ setMethod("rlnorm", signature(n="missing", meanlog="FLQuant", sdlog="FLQuant"),
 # }}}
 
 # rpois{{{
+#' @rdname rpois-methods
+#' @aliases rpois,numeric,FLQuant-method
 setMethod("rpois", signature(n='numeric', lambda="FLQuant"),
 function(n=1, lambda) {
     if(dim(lambda)[6] > 1)
       stop("lambda can only have iter=1")
-FLQuant(array(rnorm(prod(dim(lambda)[-6])*n, rep(iter(lambda, 1)[drop=TRUE], n)),
+FLQuant(array(rpois(prod(dim(lambda)[-6])*n, rep(iter(lambda, 1)[drop=TRUE], n)),
       dim=c(dim(lambda)[-6], n)),
 dimnames=c(dimnames(lambda)[-6], list(iter=seq(n))), fill.iter=TRUE, units=units(lambda))
 }
 ) # }}}
 
 # mvrnorm {{{
+#' @rdname mvrnorm
+#' @aliases mvrnorm,numeric,FLQuant,matrix,ANY,ANY,ANY-method
 setMethod("mvrnorm",
   signature(n="numeric", mu="FLQuant", Sigma="matrix"),
   function(n=1, mu, Sigma) {
@@ -984,6 +1040,8 @@ setMethod("mvrnorm",
   }
 )
 
+#' @rdname mvrnorm
+#' @aliases mvrnorm,numeric,FLQuant,missing,ANY,ANY,ANY-method
 setMethod("mvrnorm",
   signature(n="numeric", mu="FLQuant", Sigma="missing"),
   function(n=1, mu) {
@@ -1080,6 +1138,8 @@ return(res)
 )# }}}
 
 # as.data.frame(FLQuant) {{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuant,missing,missing-method
 setMethod("as.data.frame", signature(x="FLQuant", row.names="missing",
   optional="missing"),
     function(x, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE, units=FALSE) {
@@ -1087,6 +1147,8 @@ setMethod("as.data.frame", signature(x="FLQuant", row.names="missing",
             date=date, drop=drop, units=units)
     }
 )
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuant,ANY,missing-method
 setMethod("as.data.frame", signature(x="FLQuant", row.names="ANY",
   optional="missing"),
 function(x, row.names, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE,
@@ -1139,6 +1201,8 @@ function(x, row.names, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE,
 
 # divide {{{
 
+#' @rdname divide
+#' @aliases divide,FLQuant-method
 setMethod("divide", signature(object="FLQuant"),
   function(object, dim=6, names=dimnames(object)[[dim]]) {
     
@@ -1228,6 +1292,7 @@ setMethod('join', signature(x='FLQuant', y='FLQuant'),
 #'
 #' @name split-methods
 #' @rdname split
+#' @aliases split,FLQuant,vector-method
 #'
 #' @author Iago Mosqueira (WMR).
 #' @keywords methods
@@ -1427,7 +1492,7 @@ setMethod("ifelse", signature(test="ANY", yes="FLQuant", no="ANY"),
 #' @rdname tail
 #'
 #' @author Iago Mosqueira (WMR)
-#' @seealso [base::tail]
+#' @seealso [utils::tail]
 #' @keywords methods
 #' @md
 #' @examples
@@ -1465,6 +1530,7 @@ setMethod("tail", signature(x="FLQuant"),
 # head {{{
 
 #' @rdname tail
+#' @param ... Further arguments passed to methods.
 #' @examples
 #'
 #' # Extract the first 3 years
@@ -1573,6 +1639,9 @@ setMethod("$", signature(x="FLQuant"),
 #' \deqn{C = N \cdot F \frac{F}{M+F} \cdot (1 - {\rm e}^(-M-F))}{C = N *F/(M+F) * (1-exp(-M-F))}
 #'
 #' @aliases catch.n,FLQuant-method
+#' @param object An `FLQuant` of abundance-at-age or length.
+#' @param harvest An `FLQuant` of fishing mortality-at-age or length.
+#' @param m An `FLQuant` of natural mortality-at-age or length.
 #' @docType methods
 #' @author The FLR Team
 #' @seealso \linkS4class{FLStock}
@@ -1829,6 +1898,7 @@ return(xnames)
 #'
 #' @name append-FLCore
 #' @rdname append-methods
+#' @aliases append,FLQuant,FLQuant-method
 #' @author The FLR Team
 #' @seealso [base::append]
 #' @keywords methods
@@ -1885,6 +1955,12 @@ setMethod("append", signature(x="FLQuant", values="numeric"),
 #' residuals
 #' @name residuals-FLQuant
 #' @rdname residuals-FLQuant
+#' @aliases residuals,FLQuant-method
+#' @param object An `FLQuant` of observed values.
+#' @param fit An `FLQuant` of fitted values.
+#' @param type Type of residuals: one of `"log"` (default), `"logstandard"`,
+#'   `"standard"`, `"pearson"`, `"student"` or `"raw"`.
+#' @param ... Further arguments passed to methods.
 #'
 #' @examples
 #' data(ple4)
@@ -2050,6 +2126,7 @@ setMethod("fwd", signature(object="FLQuant", fishery="missing", control="missing
 #'
 #' @name iav
 #' @rdname iav
+#' @param object An `FLQuant` with a year dimension.
 #' @author The FLR Team
 #' @keywords methods
 #' @md
@@ -2076,8 +2153,9 @@ iav <- function(object) {
 # aac {{{
 
 #' @rdname aac
+#' @param ages Ages to uise, as number or character string
 #' @examples
-#' data(ple4)
+#' # catch curve from FLQuant
 #' acc(catch.n(ple4), ages=2:9)
 
 setMethod("acc", signature(object="FLQuant"),
@@ -2161,7 +2239,7 @@ rho <- function(x) {
 #' @return An 'FLQuant' object.
 #'
 #' @author Iago Mosqueira, WMR (2023)
-#' @seealso [FLQuant-class] [rnorm]
+#' @seealso [FLQuant-class] [stats::rnorm()]
 #' @keywords classes
 #' @examples
 #' data(ple4)
@@ -2222,6 +2300,8 @@ rwalk <- function(x0, end=1, sd=0.05, delta=0) {
   return(L)
 }
 
+#' @rdname leslie
+#' @aliases leslie,numeric,numeric-method
 #' @examples
 #' survivors <- cumprod(rep(0.5, 10))
 #' fec <- c(0, rep(1, 9))
@@ -2232,6 +2312,8 @@ setMethod("leslie", signature(object="numeric", fec="numeric"),
     .leslie(object, fec)
 })
 
+#' @rdname leslie
+#' @aliases leslie,FLQuant,FLQuant-method
 #' @examples
 #' data(ple4)
 #' leslie(stock.n(ple4), mat(ple4))

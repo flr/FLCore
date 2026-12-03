@@ -2,6 +2,7 @@
 % Please edit documentation in R/FLStock.R
 \name{FUNCTION}
 \alias{FUNCTION}
+\alias{rec,FLStock-method}
 \title{Extract and modify the recruitment time series}
 \usage{
 \S4method{rec}{FLStock}(object, rec.age = as.character(object@range["min"]))
@@ -17,7 +18,7 @@ RETURN Lorem ipsum dolor sit amet
 \description{
 Recruitment in number of fish is the first row of the 'stock.n' slot of
 an age-structured 'FLStock'. These convenience functions allow a clearer
-syntax when retrieving of altering the content of 'stock.n\link{rec.age,}', where
+syntax when retrieving of altering the content of 'stock.n\[rec.age,\]', where
 'rec.age' is usually the first age in the object.
 }
 \examples{

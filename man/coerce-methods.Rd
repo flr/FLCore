@@ -3,6 +3,35 @@
 \docType{methods}
 \name{coerce-methods}
 \alias{coerce-methods}
+\alias{coerce,array,FLQuant-method}
+\alias{coerce,data.frame,FLI-method}
+\alias{coerce,data.frame,FLPar-method}
+\alias{coerce,data.frame,FLPars-method}
+\alias{coerce,data.frame,FLQuants-method}
+\alias{coerce,FLArray,data.frame-method}
+\alias{coerce,FLBiol,FLBiolcpp-method}
+\alias{coerce,FLBiol,FLIndex-method}
+\alias{coerce,FLCohort,FLQuant-method}
+\alias{coerce,FLIndex,FLIndexBiomass-method}
+\alias{coerce,FLlst,list-method}
+\alias{coerce,FLPar,data.frame-method}
+\alias{coerce,FLPar,FLQuant-method}
+\alias{coerce,FLPar,list-method}
+\alias{coerce,FLPar,numeric-method}
+\alias{coerce,FLPars,data.frame-method}
+\alias{coerce,FLQuant,FLCohort-method}
+\alias{coerce,FLQuant,FLPar-method}
+\alias{coerce,FLStock,FLBiol-method}
+\alias{coerce,FLStock,FLIndex-method}
+\alias{coerce,FLStockR,FLStock-method}
+\alias{coerce,matrix,FLQuant-method}
+\alias{coerce,NULL,FLBiol-method}
+\alias{coerce,NULL,FLIndex-method}
+\alias{coerce,NULL,FLQuant-method}
+\alias{coerce,NULL,FLStock-method}
+\alias{coerce,predictModel,FLSR-method}
+\alias{coerce,predictModel,list-method}
+\alias{coerce,vector,FLQuant-method}
 \alias{coerce,data.frame,FLQuant-method}
 \alias{coerce,FLBiol,FLStock-method}
 \alias{coerce,data.frame,FLStock-method}
@@ -32,9 +61,11 @@
 \S4method{coerce}{FLSR,predictModel}(from, to = "predictModel", strict = TRUE)
 }
 \arguments{
-\item{object}{Object to be converted.}
+\item{from}{Object to be converted.}
 
-\item{Class}{Name of the class to convert the object to, \code{character}.}
+\item{to}{Name of the class to convert the object to, \code{character}.}
+
+\item{strict}{Logical; if \code{TRUE} (default), the result is of exactly class \code{to}, as in \code{\link[methods:as]{methods::as()}}.}
 }
 \value{
 An object of the requested class.
@@ -135,7 +166,7 @@ data(nsher)
 as(nsher, 'predictModel')
 }
 \seealso{
-\link[base:as]{base::as}, \link[base:coerce]{base::coerce}
+\link[methods:as]{methods::as}, \link[methods:coerce]{methods::coerce}
 }
 \author{
 The FLR Team

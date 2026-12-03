@@ -17,6 +17,8 @@ standardUnits(object, ...)
 }
 \arguments{
 \item{object}{for which the standard \emph{units} are to be returned}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 A list with the corresponding \emph{units} value for each slot

@@ -10,6 +10,8 @@ evalPredictModel(object, slot, ...)
 \item{object}{The FLR S4 over whicvh the predictModel evaluation should take place}
 
 \item{slot}{The predictModel object to be evaluated}
+
+\item{...}{Additional named values used when evaluating the model expression.}
 }
 \value{
 The result of evaluating the model, usually an \code{FLQuant}

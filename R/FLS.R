@@ -7,8 +7,10 @@
 
 # computeLandings  {{{
 #' @rdname compute
-#' @aliases computeLandings,FLS-method computeLandings,FLStock-method
-#' computeLandings,FLStockLen-method
+#' @aliases computeLandings,FLS-method computeLandings,FLStock-method computeLandings,FLStockLen-method
+#' @param object An object of class `FLS`, such as an `FLStock` or `FLStockLen`.
+#' @param na.rm Should NAs be removed before summing? Defaults to `TRUE`.
+#' @param ... Further arguments passed to methods.
 setMethod("computeLandings", signature(object="FLS"),
   function(object, na.rm=TRUE) {
     res <- quantSums(landings.n(object) * landings.wt(object), na.rm=na.rm)
@@ -28,8 +30,8 @@ setMethod("computeDiscards", signature(object="FLS"),
 
 # computeCatch  {{{
 #' @rdname compute
-#' @aliases computeCatch,FLS-method computeCatch,FLStock-method
-#' computeCatch,FLStockLen-method
+#' @aliases computeCatch,FLS-method computeCatch,FLStock-method computeCatch,FLStockLen-method
+#' @param slot Quantities to compute: `"catch"` (default), `"n"`, `"wt"`, `"both"` or `"all"`.
 setMethod("computeCatch", signature(object="FLS"),
   function(object, slot=c("catch", "n", "wt", "both", "all"), na.rm=TRUE) {
 
@@ -81,8 +83,7 @@ setMethod("computeCatch", signature(object="FLS"),
 
 # computeStock  {{{
 #' @rdname compute
-#' @aliases computeStock,FLS-method computeStock,FLStock-method
-#' computeStock,FLStockLen-method
+#' @aliases computeStock,FLS-method computeStock,FLStock-method computeStock,FLStockLen-method
 setMethod("computeStock", signature(object="FLS"),
   function(object, na.rm=TRUE) {
         res <- quantSums(stock.n(object) * stock.wt(object), na.rm=na.rm)
@@ -314,6 +315,9 @@ setMethod("standardUnits", signature(object="FLS"),
 
 # dbind {{{
 
+#' @rdname dbind-methods
+#' @aliases dbind,FLS,FLS-method
+#' @param names If not `NULL`, the dimnames of the result along `dim` are replaced.
 setMethod("dbind", signature(x="FLS", y="FLS"),
   function(x, y, ..., dim=3, names=NULL) {
 

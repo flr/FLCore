@@ -15,6 +15,23 @@ gompertz(linf, a, k, age)
 
 richards(linf, k, b, m, age)
 }
+\arguments{
+\item{linf}{Asymptotic length.}
+
+\item{k}{Growth coefficient.}
+
+\item{t0}{Age at which length is zero, the theoretical origin.}
+
+\item{age}{Numeric vector of ages.}
+
+\item{len}{Numeric vector of lengths, for the inverse von Bertalanffy model.}
+
+\item{a}{Parameter \code{a} of the Gompertz model.}
+
+\item{b}{Shape parameter \code{b} of the Richards model.}
+
+\item{m}{Shape parameter \code{m} of the Richards model.}
+}
 \description{
 Growth models
 

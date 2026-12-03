@@ -2,6 +2,7 @@
 % Please edit documentation in R/FLQuant.R, R/FLStock.R
 \name{append-FLCore}
 \alias{append-FLCore}
+\alias{append,FLQuant,FLQuant-method}
 \alias{append,FLStock,FLStock-method}
 \title{Append objects along the year dimension}
 \usage{

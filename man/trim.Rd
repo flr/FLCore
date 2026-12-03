@@ -21,6 +21,11 @@ trim(x, ...)
 
 \S4method{trim}{FLBiol}(x, ...)
 }
+\arguments{
+\item{x}{An object to trim.}
+
+\item{...}{Further arguments passed to methods.}
+}
 \description{
 Trim FLR objects using named dimensions
 }

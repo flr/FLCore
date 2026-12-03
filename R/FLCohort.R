@@ -78,6 +78,11 @@ setMethod('FLCohort', signature(object='FLCohort'),
 # FLCohort(array)    {{{
 #' @rdname FLCohort
 #' @aliases FLCohort,array-method
+#' @param dim Integer vector of the six dimension lengths. Defaults to 1 for each dimension.
+#' @param dimnames List of dimension names, or `"missing"` to derive them from `object` or `dim`.
+#' @param units Units of measurement of the object.
+#' @param iter Number of iterations, i.e. length of the sixth dimension.
+#' @param fill.iter Logical; if `FALSE`, iterations after the first are set to `NA`.
 setMethod("FLCohort", signature(object="array"),
   function(object, dim=rep(1,6), dimnames="missing", units="NA",
     iter=1, fill.iter=TRUE) {
@@ -234,6 +239,8 @@ setAs("FLCohort", "FLQuant", function(from){
 })  # }}}
 
 # dims       {{{
+#' @rdname dims
+#' @aliases dims,FLCohort-method
 setMethod("dims", signature(obj="FLCohort"),
   # Return a list with different parameters
   function(obj, ...){
@@ -255,6 +262,8 @@ setMethod("dims", signature(obj="FLCohort"),
 )   # }}}
 
 # iter<-     {{{
+#' @rdname iter
+#' @aliases iter<-,FLCohort,FLCohort-method
 setMethod("iter<-", signature(object="FLCohort", value="FLCohort"),
   function(object, iter, value)
   {
@@ -264,6 +273,8 @@ setMethod("iter<-", signature(object="FLCohort", value="FLCohort"),
 )   # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLCohort-method
 setMethod("propagate", signature(object="FLCohort"),
   function(object, iter, fill.iter=TRUE)
   {
@@ -304,6 +315,8 @@ setMethod("dimnames<-", signature(x="FLCohort", value='list'),
 ) # }}}
 
 # window {{{
+#' @rdname window-methods
+#' @aliases window,FLCohort-method
 setMethod("window", signature(x="FLCohort"),
   function(x, start=dims(x)$mincohort, end=dims(x)$maxcohort, extend=TRUE, frequency=1) {
     callNextMethod(x, start=start, end=end, extend=extend, frequency=frequency)

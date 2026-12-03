@@ -27,8 +27,6 @@
 #' - 100 times kg returns t
 #' - numeric unit * 'kg' returns the product in tonnes (e.g. kg * 1e4 = t * 10)
 #' - units with divisions are parsed (e.g. days/boat * boat = days)
-#' -
-#' -
 #' 
 #' @docType data
 #' @keywords datasets

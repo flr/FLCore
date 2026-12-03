@@ -28,6 +28,8 @@ noarea(stock)
 \arguments{
 \item{object}{A complex \strong{FLR} object to aggregate.}
 
+\item{...}{Further arguments passed to methods.}
+
 \item{stock}{An object of class \link{FLStock}.}
 
 \item{spwn.season}{Integer. Season used to set spawning timing slots
@@ -35,6 +37,10 @@ noarea(stock)
 
 \item{rec.season}{Integer. Season in which age-0 recruits first appear.
 Defaults to \code{spwn.season}.}
+
+\item{dims}{Dimensions to remove, among \code{"unit"}, \code{"season"} and \code{"area"}.}
+
+\item{harvest}{Logical; if \code{TRUE}, the harvest slot is recomputed from catch and stock numbers.}
 }
 \value{
 An object of the same class as the input.

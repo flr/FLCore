@@ -4,6 +4,7 @@
 \name{computeQ}
 \alias{computeQ}
 \alias{computeQ-methods}
+\alias{computeQ,FLIndices,FLStock,FLQuants-method}
 \alias{computeQ,FLI,FLStock,FLQuant-method}
 \title{Compute catchability from model fit and observations}
 \usage{
@@ -21,8 +22,6 @@ weight-at-age.}
 
 \item{fit}{An \code{FLQuants} or \code{FLQuant} of fitted index values from
 the stock assessment model.}
-
-\item{...}{Additional arguments (unused).}
 }
 \value{
 An \code{FLQuants} or \code{FLQuant} of estimated catchability

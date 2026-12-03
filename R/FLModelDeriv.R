@@ -11,6 +11,8 @@
 # http://cran.r-project.org/web/packages/numDeriv/index.html
 
 # computeHessian {{{
+#' @rdname computeHessian
+#' @aliases computeHessian,FLModel-method
 setMethod("computeHessian", signature(object="FLModel"),
   function(object, eps=1e-4, d=0.0001,
     zero.tol=sqrt(.Machine$double.eps/7e-7), r=4, v=2) {

@@ -21,6 +21,11 @@
 
 \S4method{Arith}{FLPar,FLArray}(e1, e2)
 }
+\arguments{
+\item{e1}{Left-hand operand: a numeric, \code{FLArray} or \code{FLPar} object.}
+
+\item{e2}{Right-hand operand: a numeric, \code{FLArray} or \code{FLPar} object.}
+}
 \description{
 Overloaded arithmetic operators for FLCore classes
 }

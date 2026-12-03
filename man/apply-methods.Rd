@@ -15,6 +15,17 @@
 
 \S4method{apply}{FLParJK,numeric,function}(X, MARGIN, FUN, ..., simplify = TRUE)
 }
+\arguments{
+\item{X}{An \code{FLArray}-based object.}
+
+\item{MARGIN}{Dimension(s) over which \code{FUN} is applied, as in base \code{\link[=apply]{apply()}}.}
+
+\item{FUN}{Function to apply, as in base \code{\link[=apply]{apply()}}.}
+
+\item{...}{Further arguments passed to \code{FUN}.}
+
+\item{simplify}{Logical, as in base \code{\link[=apply]{apply()}}; not used by these methods.}
+}
 \description{
 Applies a function over the margins of an array-based FLCore class
 }

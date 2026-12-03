@@ -8,6 +8,8 @@
 
 #' @rdname FLQuantPoint
 #' @aliases FLQuantPoint,missing-method
+#' @param units Units of measurement of the object.
+#' @param n Number of iterations, stored in the `n` slot.
 setMethod("FLQuantPoint", signature(object="missing"),
   function(..., units='NA', n=1) {
 
@@ -40,6 +42,7 @@ setMethod("FLQuantPoint", signature(object="missing"),
 
 #' @rdname FLQuantPoint
 #' @aliases FLQuantPoint,FLQuant-method
+#' @param probs Quantile probabilities for the `lowq` and `uppq` elements.
 setMethod("FLQuantPoint", signature(object="FLQuant"),
   function(object, ..., probs=c(0.25, 0.75)) {
 
@@ -84,11 +87,15 @@ setMethod("show", signature(object="FLQuantPoint"),
 
 # random generators	{{{
 # rnorm(FLQuantPoint, missing)
+#' @rdname rnorm-methods
+#' @aliases rnorm,numeric,FLQuantPoint,missing-method
 setMethod("rnorm", signature(n='numeric', mean="FLQuantPoint", sd="missing"),
 	function(n=1, mean)
 	rnorm(n, mean(mean), sqrt(var(mean)))
 )
 # rlnorm
+#' @rdname rlnorm-methods
+#' @aliases rlnorm,numeric,FLQuantPoint,missing-method
 setMethod("rlnorm", signature(n='numeric', meanlog="FLQuantPoint", sdlog="missing"),
 	function(n=1, meanlog)
 	rlnorm(n, mean(meanlog), sqrt(var(meanlog)))
@@ -223,6 +230,8 @@ setMethod("summary", signature(object="FLQuantPoint"),
 )   # }}}
 
 # as.data.frame {{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuantPoint,missing,missing-method
 setMethod("as.data.frame", signature(x="FLQuantPoint", row.names="missing",
   optional="missing"),
     function(x, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE,
@@ -231,6 +240,8 @@ setMethod("as.data.frame", signature(x="FLQuantPoint", row.names="missing",
         date=date, drop=drop, units=units)
     }
 )
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuantPoint,ANY,missing-method
 setMethod("as.data.frame", signature(x="FLQuantPoint", row.names="ANY",
   optional="missing"),
 function(x, row.names, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE,

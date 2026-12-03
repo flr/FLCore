@@ -13,6 +13,8 @@ ssb(object, ...)
 }
 \arguments{
 \item{object}{Object on which \code{ssb} is calculated or extracted.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 An object, generally of class \code{\link{FLQuant}}.

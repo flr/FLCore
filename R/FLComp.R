@@ -59,6 +59,8 @@ setMethod('print', signature(x='FLComp'),
 ) # }}}
 
 # window    {{{
+#' @rdname window-methods
+#' @aliases window,FLComp-method
 setMethod("window", signature(x="FLComp"),
 	  function(x, start=dims(x)$minyear, end=dims(x)$maxyear, extend=TRUE, 
       frequency=1) {
@@ -74,6 +76,8 @@ setMethod("window", signature(x="FLComp"),
 )	# }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLComp-method
 setMethod("propagate", signature(object="FLComp"),
 	function(object, iter, fill.iter=TRUE) {
 
@@ -101,6 +105,8 @@ setMethod("propagate", signature(object="FLComp"),
 ) # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,FLComp-method
 setMethod("iter", signature(obj="FLComp"),
   function(obj, iter) {
 
@@ -121,6 +127,8 @@ setMethod("iter", signature(obj="FLComp"),
 ) # }}}
 
 # iter<-  {{{
+#' @rdname iter
+#' @aliases iter<-,FLComp,FLComp-method
 setMethod("iter<-", signature(object="FLComp", value="FLComp"),
 	function(object, iter, value)
 	{
@@ -360,6 +368,8 @@ setMethod("[<-", signature(x="FLComp"),
 )   # }}}
 
 # as.data.frame        {{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLComp,missing,missing-method
 setMethod("as.data.frame", signature(x="FLComp", row.names="missing", optional="missing"),
 	function(x, row.names, optional, drop=FALSE, cohort=FALSE, units=FALSE)
 	{
@@ -419,6 +429,8 @@ setMethod('mcf', signature(object='FLComp'),
 )	# }}}
 
 # dims {{{
+#' @rdname dims
+#' @aliases dims,FLComp-method
 setMethod("dims", signature(obj="FLComp"),
   # Returns a list with different parameters
   function(obj, ...) {
@@ -515,6 +527,8 @@ setReplaceMethod("range", signature(x="FLComp", i="ANY", value="numeric"),
 ) # }}}
 
 # expand  {{{
+#' @rdname expand
+#' @aliases expand,FLComp-method
 setMethod('expand', signature(x='FLComp'),
   function(x, ...)
   {
@@ -755,6 +769,8 @@ setMethod("verify", signature(object="FLComp"),
 }) # }}}
 
 # divide {{{
+#' @rdname divide
+#' @aliases divide,FLComp-method
 setMethod("divide", signature(object="FLComp"),
   function(object, names=dimnames(object)$iter) {
 
@@ -906,6 +922,7 @@ setMethod("update", signature(object="FLComp"),
 ) # }}}
 
 # dim {{{
+#' @rdname FLComp
 setMethod("dim", signature(x="FLComp"),
   function(x) {
 

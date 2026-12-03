@@ -9,6 +9,7 @@
 \alias{\%-\%-methods}
 \alias{\%^\%}
 \alias{\%^\%-methods}
+\alias{\%=\%}
 \alias{operators}
 \alias{\%*\%,FLQuant,FLQuant-method}
 \alias{\%/\%,FLQuant,FLQuant-method}
@@ -38,6 +39,9 @@
 \alias{*,FLQuants,FLQuants-method}
 \alias{+,FLQuants,FLQuants-method}
 \alias{-,FLQuants,FLQuants-method}
+\alias{\%=\%,FLArray,numeric-method}
+\alias{\%=\%,FLArray,FLPar-method}
+\alias{\%=\%,FLArray,FLArray-method}
 \title{FLQuant arithmetic operators that extend objects}
 \usage{
 e1 \%+\% e2
@@ -45,6 +49,8 @@ e1 \%+\% e2
 x \%-\% y
 
 x \%^\% y
+
+object \%=\% value
 
 \S4method{\%*\%}{FLQuant,FLQuant}(x, y)
 
@@ -101,10 +107,29 @@ x \%^\% y
 \S4method{+}{FLQuants,FLQuants}(e1, e2)
 
 \S4method{-}{FLQuants,FLQuants}(e1, e2)
+
+\S4method{\%=\%}{FLArray,numeric}(object, value)
+
+\S4method{\%=\%}{FLArray,FLPar}(object, value)
+
+\S4method{\%=\%}{FLArray,FLArray}(object, value)
+}
+\arguments{
+\item{e1}{Left-hand operand, an \code{FLQuant} or \code{FLPar}, for \verb{\%+\%} and \code{\%/\%}.}
+
+\item{e2}{Right-hand operand, an \code{FLQuant}, for \verb{\%+\%} and \code{\%/\%}.}
+
+\item{x}{Left-hand operand, an \code{FLQuant} or \code{FLPar}, for \code{\%*\%}, \verb{\%-\%} and \verb{\%^\%}.}
+
+\item{y}{Right-hand operand, an \code{FLQuant}, for \code{\%*\%}, \verb{\%-\%} and \verb{\%^\%}.}
+
+\item{object}{An object whose values are replaced.}
+
+\item{value}{The replacement value, a \code{numeric}, \code{FLPar} or \code{FLArray}.}
 }
 \description{
 Arithmetic operations between two \linkS4class{FLQuant} objects using the
-standars operators (\code{+}, \code{-}, \code{*}, \code{/}, \code{^}, see \link{Arith}) need all
+standars operators (\code{+}, \code{-}, \code{*}, \code{/}, \code{^}, see \link[methods]{Arith}) need all
 dimensions in both objects to match. This requirement is relaxed by using
 the percent version of those five operators: \verb{\%+\%}, \verb{\%-\%}, \code{\%*\%}, \code{\%/\%} and
 \verb{\%^\%}.
@@ -115,12 +140,12 @@ longer, the dimensions will be extended and the element-by-element operation
 then conducted. Dimensions and dimnames of the output will be those of the
 larger object. See the examples to observe their behaviour.
 
-Please note that this behaviour is already present on the \link{Arith}
+Please note that this behaviour is already present on the \link[methods]{Arith}
 methods for \linkS4class{FLArray}-derived classes but only on the 6th,
 \code{iter}, dimension.
 
 The original use of the \code{\%*\%} operator, as vector product, is not available
-for \linkS4class{FLQuant} objects, but can be applied to the \link{array}
+for \linkS4class{FLQuant} objects, but can be applied to the \link[base]{array}
 inside them, as in the example below.
 
 Methods for operations between an \linkS4class{FLQuant} and an

@@ -2,6 +2,7 @@
 % Please edit documentation in R/jackknife.R, R/oem.R
 \name{bias}
 \alias{bias}
+\alias{bias,FLQuantJK-method}
 \alias{bias,FLParJK-method}
 \title{Bias of estimates through jackknife}
 \usage{

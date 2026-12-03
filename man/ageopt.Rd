@@ -2,6 +2,7 @@
 % Please edit documentation in R/FLStock.R
 \name{ageopt}
 \alias{ageopt}
+\alias{ageopt,FLStock-method}
 \title{Age at which a cohort reaches its maximum biomass, calculated by year}
 \usage{
 \S4method{ageopt}{FLStock}(object)

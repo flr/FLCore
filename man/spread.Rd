@@ -9,7 +9,11 @@ spread(object, names = NULL, FORCE = FALSE, verbose = FALSE)
 \arguments{
 \item{object}{A named list or vector whose elements are to be loaded into the calling environment.}
 
+\item{names}{Names of the elements of \code{object} to load; if \code{NULL} (default), all of them are loaded.}
+
 \item{FORCE}{Should existing variable with matching names be redefined?}
+
+\item{verbose}{Logical; if \code{TRUE}, a message lists the variables loaded.}
 }
 \value{
 Invisibly the names of the variables loaded into the calling environment.
@@ -51,7 +55,7 @@ y <- 45
 foo(params=list(x=4))
 }
 \seealso{
-\link{sys.nframe}
+\link[base]{sys.nframe}
 }
 \author{
 The FLR Team

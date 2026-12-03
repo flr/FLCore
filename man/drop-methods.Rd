@@ -7,6 +7,9 @@
 \usage{
 \S4method{drop}{FLArray}(x)
 }
+\arguments{
+\item{x}{An \code{FLArray} object.}
+}
 \description{
 Delete the dimensions of an array which have only one level.
 }

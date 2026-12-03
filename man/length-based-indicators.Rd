@@ -50,6 +50,43 @@ pmega(x, linf, lopt = linf * 2/3)
 
 bheqz(x, linf, k, t0, lc = lc50(x))
 }
+\arguments{
+\item{object}{An FLR object, such as an \code{FLStock} or \code{FLIndex}, from which the \code{metric} is extracted.}
+
+\item{indicators}{Character vector of indicator names, or functions, to compute, e.g. \code{"lbar"}.}
+
+\item{model}{Growth model function used to build the age-length key; defaults to \code{vonbert}.}
+
+\item{params}{An \code{FLPar} with the growth model parameters (e.g. \code{linf}, \code{k}, \code{t0}), passed to the indicators.}
+
+\item{cv}{Coefficient of variation of length-at-age in the age-length key; defaults to 0.1.}
+
+\item{lmax}{Maximum length in the age-length key, as a multiple of \code{linf}; defaults to 1.25.}
+
+\item{bin}{Length bin width of the age-length key; defaults to 1.}
+
+\item{n}{Number of samples passed to \code{lenSamples()}; defaults to 500.}
+
+\item{metric}{Name or function of the quantity extracted from \code{object}, e.g. \code{catch.n} (default) or \code{index}.}
+
+\item{...}{Extra arguments merged into \code{params} and passed to the indicator functions.}
+
+\item{x}{A length composition, with a \code{len} dimension, as returned by \code{lenSamples()}.}
+
+\item{quantile}{Quantile of the length distribution, between 0 and 1; defaults to 0.5.}
+
+\item{lenwt}{An \code{FLPar} with length-weight parameters \code{a} and \code{b}, so that weight = a * length^b.}
+
+\item{linf}{Asymptotic length of the growth model.}
+
+\item{lopt}{Optimal length; defaults to 2/3 of \code{linf}.}
+
+\item{k}{Growth coefficient of the growth model.}
+
+\item{t0}{Theoretical age at length zero.}
+
+\item{lc}{Length at 50 percent selection; defaults to \code{lc50(x)}.}
+}
 \description{
 z = (k * (linf - lmean)) / (lmean - lc)
 lmean = sum(naa * len) / sum(naa)

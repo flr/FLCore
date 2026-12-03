@@ -5,6 +5,8 @@
 \alias{FLModelSims}
 \alias{FLModelSims-class}
 \alias{FLModelSims-methods}
+\alias{names,FLModelSims-method}
+\alias{lock,FLModelSims-method}
 \alias{FLModelSims,ANY-method}
 \alias{FLModelSims,missing-method}
 \alias{FLModelSims,list-method}

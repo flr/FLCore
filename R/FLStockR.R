@@ -16,9 +16,46 @@
 #'
 #' @name FLStockR
 #' @aliases FLStockR-class
+#' @aliases catch,FLStockR-method catch<-,FLStockR,FLQuant-method catch<-,FLStockR,FLQuants-method catch<-,FLStockR,numeric-method
+#' @aliases catch.n,FLStockR-method catch.n<-,FLStockR,FLQuant-method catch.n<-,FLStockR,numeric-method
+#' @aliases catch.wt,FLStockR-method catch.wt<-,FLStockR,FLQuant-method catch.wt<-,FLStockR,numeric-method
+#' @aliases discards,FLStockR-method discards<-,FLStockR,FLQuant-method discards<-,FLStockR,numeric-method
+#' @aliases discards.n,FLStockR-method discards.n<-,FLStockR,FLQuant-method discards.n<-,FLStockR,numeric-method
+#' @aliases discards.wt,FLStockR-method discards.wt<-,FLStockR,FLQuant-method discards.wt<-,FLStockR,numeric-method
+#' @aliases landings,FLStockR-method landings<-,FLStockR,FLQuant-method landings<-,FLStockR,numeric-method
+#' @aliases landings.n,FLStockR-method landings.n<-,FLStockR,FLQuant-method landings.n<-,FLStockR,numeric-method
+#' @aliases landings.wt,FLStockR-method landings.wt<-,FLStockR,FLQuant-method landings.wt<-,FLStockR,numeric-method
+#' @aliases stock,FLStockR-method stock<-,FLStockR,FLQuant-method stock<-,FLStockR,numeric-method
+#' @aliases stock.n,FLStockR-method stock.n<-,FLStockR,FLQuant-method stock.n<-,FLStockR,numeric-method
+#' @aliases stock.wt,FLStockR-method stock.wt<-,FLStockR,FLQuant-method stock.wt<-,FLStockR,numeric-method
+#' @aliases m,FLStockR-method m<-,FLStockR,FLQuant-method m<-,FLStockR,numeric-method
+#' @aliases mat,FLStockR-method mat<-,FLStockR,FLQuant-method mat<-,FLStockR,numeric-method
+#' @aliases harvest<-,FLStockR,character-method harvest<-,FLStockR,FLQuant-method harvest<-,FLStockR,numeric-method
+#' @aliases harvest.spwn,FLStockR-method harvest.spwn<-,FLStockR,FLQuant-method harvest.spwn<-,FLStockR,numeric-method
+#' @aliases m.spwn,FLStockR-method m.spwn<-,FLStockR,FLQuant-method m.spwn<-,FLStockR,numeric-method
+#' @aliases name,FLStockR-method name<-,FLStockR,character-method desc,FLStockR-method desc<-,FLStockR,character-method range,FLStockR-method
 #' @docType class
 #' @section Slots: \describe{
-#'  \item{.Data}{Inherited from \code{FLStock}.}
+#'  \item{catch}{Inherited from \code{FLStock}.}
+#'  \item{catch.n}{Inherited from \code{FLStock}.}
+#'  \item{catch.wt}{Inherited from \code{FLStock}.}
+#'  \item{desc}{Inherited from \code{FLStock}.}
+#'  \item{discards}{Inherited from \code{FLStock}.}
+#'  \item{discards.n}{Inherited from \code{FLStock}.}
+#'  \item{discards.wt}{Inherited from \code{FLStock}.}
+#'  \item{harvest}{Inherited from \code{FLStock}.}
+#'  \item{harvest.spwn}{Inherited from \code{FLStock}.}
+#'  \item{landings}{Inherited from \code{FLStock}.}
+#'  \item{landings.n}{Inherited from \code{FLStock}.}
+#'  \item{landings.wt}{Inherited from \code{FLStock}.}
+#'  \item{m}{Inherited from \code{FLStock}.}
+#'  \item{m.spwn}{Inherited from \code{FLStock}.}
+#'  \item{mat}{Inherited from \code{FLStock}.}
+#'  \item{name}{Inherited from \code{FLStock}.}
+#'  \item{range}{Inherited from \code{FLStock}.}
+#'  \item{stock}{Inherited from \code{FLStock}.}
+#'  \item{stock.n}{Inherited from \code{FLStock}.}
+#'  \item{stock.wt}{Inherited from \code{FLStock}.}
 #'  \item{refpts}{Biological reference points. \code{FLPar}.}
 #'  \item{sr}{Stock-recruitment relationship. \code{predictModel}.}
 #' }
@@ -38,6 +75,10 @@ setClass("FLStockR", representation(
 
 #' @rdname FLStockR
 #' @aliases FLStockR FLStockR-methods
+#' @param object An object of class `FLStockR`, or an object from which it is built.
+#' @param ... Further arguments passed to methods.
+#' @param slot For `sr()`, name of a slot of the stock-recruitment `predictModel` to return; if missing, the whole `predictModel` is returned.
+#' @param value Replacement value: an `FLPar` of reference points for `refpts<-`, or for `sr<-` a `predictModel`, an `FLPar` of parameters, a model `formula`, or `FLQuants` of values.
 setGeneric('FLStockR', function(object, ...) standardGeneric('FLStockR'))
 
 #' @examples
@@ -45,6 +86,8 @@ setGeneric('FLStockR', function(object, ...) standardGeneric('FLStockR'))
 #' stk <- FLStockR(ple4, refpts=FLPar(FMSY=0.275, SBMSY=7.33e05),
 #'   sr=predictModel(model=rec~a*ssb/(b+ssb), params=FLPar(a=1155334, b=56040)))
 #' refpts(stk)
+#' @rdname FLStockR
+#' @aliases FLStockR,FLStock-method
 
 setMethod("FLStockR", signature(object="FLStock"),
   function(object, ...) {
@@ -62,6 +105,8 @@ setMethod("FLStockR", signature(object="FLStock"),
 #' @examples
 #' # Objects can be constructed from individual slots
 #' stkc <- FLStockR(catch.n(ple4), refpts=FLPar(FMSY=0.275, SBMSY=7.33e05))
+#' @rdname FLStockR
+#' @aliases FLStockR,ANY-method
 
 setMethod("FLStockR", signature(object="ANY"),
   function(object, ...) {
@@ -84,6 +129,8 @@ setMethod("FLStockR", signature(object="ANY"),
 
 #' @examples
 #' FLStockR(catch.n=catch.n(ple4), refpts=FLPar(FMSY=0.21))
+#' @rdname FLStockR
+#' @aliases FLStockR,missing-method
 
 setMethod("FLStockR", signature(object="missing"),
   function(...) {
@@ -105,6 +152,8 @@ setMethod("FLStockR", signature(object="missing"),
 
 # Accessors {{{
 
+#' @rdname FLStockR
+#' @aliases refpts,FLStockR-method
 #' @examples
 #'
 
@@ -114,6 +163,8 @@ setMethod("refpts", signature(object="FLStockR"),
   }
 )
 
+#' @rdname FLStockR
+#' @aliases refpts<-,FLStockR,FLPar-method
 #' @examples
 #'
 
@@ -135,6 +186,8 @@ setReplaceMethod("refpts", signature(object="FLStock", value="FLPar"),
     return(object)
   }
 )
+#' @rdname FLStockR
+#' @aliases sr,FLStockR-method
 #' @examples
 #'
 
@@ -147,6 +200,8 @@ setMethod("sr", signature(object="FLStockR"),
   }
 )
 
+#' @rdname FLStockR
+#' @aliases sr<-,FLStockR,predictModel-method
 #' @examples
 #'
 
@@ -164,6 +219,8 @@ setReplaceMethod("sr", signature(object="FLStock", value="predictModel"),
   }
 )
 
+#' @rdname FLStockR
+#' @aliases sr<-,FLStockR,FLPar-method
 #' @examples
 #'
 
@@ -174,6 +231,8 @@ setReplaceMethod("sr", signature(object="FLStockR", value="FLPar"),
   }
 )
 
+#' @rdname FLStockR
+#' @aliases sr<-,FLStockR,formula-method
 setReplaceMethod("sr", signature(object="FLStockR", value="formula"),
   function(object, value) {
       object@sr@model <- value
@@ -181,6 +240,8 @@ setReplaceMethod("sr", signature(object="FLStockR", value="formula"),
   }
 )
 
+#' @rdname FLStockR
+#' @aliases sr<-,FLStockR,FLQuants-method
 setReplaceMethod("sr", signature(object="FLStockR", value="FLQuants"),
   function(object, value) {
     

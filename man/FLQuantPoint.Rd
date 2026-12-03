@@ -6,6 +6,9 @@
 \alias{FLQuantPoint}
 \alias{FLQuantPoint-methods}
 \alias{FLQuantPoint-class}
+\alias{n<-,FLQuantPoint,ANY-method}
+\alias{units,FLQuantPoint-method}
+\alias{units<-,FLQuantPoint,character-method}
 \alias{FLQuantPoint,FLQuant-method}
 \alias{mean,FLQuantPoint-method}
 \alias{mean<-,FLQuantPoint,FLQuant-method}
@@ -34,6 +37,12 @@ FLQuantPoint(object, ...)
 \item{object}{Input numeric object}
 
 \item{...}{Additonal arguments}
+
+\item{units}{Units of measurement of the object.}
+
+\item{n}{Number of iterations, stored in the \code{n} slot.}
+
+\item{probs}{Quantile probabilities for the \code{lowq} and \code{uppq} elements.}
 }
 \description{
 The \code{FLQuantPoint} class summarizes the contents of an \code{FLQuant}
@@ -55,6 +64,7 @@ original \code{FLQuant} using \code{\link[base]{apply}}.
  \describe{
 \item{.Data}{The main array holding the computed statistics. \code{array}.}
 \item{units}{Units of measurement. \code{character}.}
+\item{n}{Number of iterations of the original \code{FLQuant}. \code{numeric}.}
 }
 }
 

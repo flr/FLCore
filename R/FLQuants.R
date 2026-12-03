@@ -45,6 +45,8 @@ setMethod('summary', signature(object='FLQuants'),
 ) # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,FLQuants-method
 setMethod("iter", signature(obj="FLQuants"),
 	  function(obj, iter) {
 
@@ -121,6 +123,8 @@ setMethod("mcf", signature(object="list"), function(object){
 })  # }}}
 
 # as.data.frame	{{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuants,ANY,missing-method
 setMethod("as.data.frame", signature(x="FLQuants", row.names="ANY", optional="missing"),
   function(x, row.names, drop=FALSE, qname="qname", ...) {
 
@@ -158,6 +162,8 @@ setMethod("as.data.frame", signature(x="FLQuants", row.names="ANY", optional="mi
 		flqs.df
 })
 
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLQuants,missing,missing-method
 setMethod("as.data.frame", signature(x="FLQuants", row.names="missing",
   optional="missing"),
     function(x, ...) {
@@ -242,6 +248,8 @@ setMethod("group", signature(x="FLQuants", FUN="function"),
 # }}}
 
 # dbind {{{
+#' @rdname dbind-methods
+#' @aliases dbind,FLQuants,missing-method
 setMethod("dbind", signature(x="FLQuants", y="missing"),
   function(x, dim=1) {
     res <- Reduce(function(a, b) dbind(a, b, dim=dim), x)
@@ -321,8 +329,8 @@ setMethod("unitSums", signature(x="FLQuants"),
 #'
 #' @return A single `FLQuant` object with the weighted mean across `x`.
 #'
-#' @name weighted.mean
-#' @rdname weighted.mean
+#' @name weighted.mean-methods
+#' @rdname weighted.mean-methods
 #' @aliases weighted.mean,FLQuants,FLQuants-method weighted.mean,FLQuants,numeric-method
 #' @docType methods
 #' @author The FLR Team
@@ -344,7 +352,7 @@ setMethod("unitSums", signature(x="FLQuants"),
 #' }
 NULL
 
-#' @rdname weighted.mean
+#' @rdname weighted.mean-methods
 #' @export
 setMethod("weighted.mean", signature(x="FLQuants", w="FLQuants"),
   function(x, w) {
@@ -378,7 +386,7 @@ setMethod("weighted.mean", signature(x="FLQuants", w="FLQuants"),
   return(res)
 })
 
-#' @rdname weighted.mean
+#' @rdname weighted.mean-methods
 #' @export
 setMethod("weighted.mean", signature(x="FLQuants", w="numeric"),
   function(x, w, na.rm=TRUE, ...) {
@@ -421,6 +429,8 @@ setMethod("merge", signature(x="FLQuants", y="FLQuants"),
 # }}}
 
 # iterMedians {{{
+#' @rdname dimSummaries
+#' @aliases iterMedians,FLQuants-method
 setMethod("iterMedians", signature(x="FLQuants"),
   function(x) {
 

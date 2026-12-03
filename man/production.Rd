@@ -12,6 +12,8 @@ production(object, ...)
 \arguments{
 \item{object}{An object with biomass and catch data.}
 
+\item{...}{Further arguments passed to methods.}
+
 \item{what}{One of the production options: "ssb", "biomass", or "exploitation".}
 }
 \value{

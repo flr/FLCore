@@ -19,6 +19,9 @@ setMethod("FLQuantDistr", signature(object="ANY", var="ANY"),
 
 #' @rdname FLQuantDistr
 #' @aliases FLQuantDistr,FLQuant,FLQuant-method
+#' @param var Variance, or other measure of dispersion, as an `FLQuant` or object coercible to one.
+#' @param units Units of measurement of the mean.
+#' @param distr Name of the probability distribution, e.g. `"norm"`.
 setMethod("FLQuantDistr", signature(object="FLQuant", var="FLQuant"),
   function(object, var, units=object@units, distr='norm') {
 
@@ -355,6 +358,8 @@ setMethod('iterVars', signature(x='FLQuantDistr'), function(x, na.rm=TRUE) {
 }) # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLQuantDistr-method
 setMethod("propagate", signature(object="FLQuantDistr"),
   function(object, iter, fill.iter=TRUE)
   {
@@ -384,6 +389,8 @@ setMethod("propagate", signature(object="FLQuantDistr"),
 ) # }}}
 
 # window           {{{
+#' @rdname window-methods
+#' @aliases window,FLQuantDistr-method
 setMethod("window", signature(x="FLQuantDistr"),
   function(x, ...) {
 

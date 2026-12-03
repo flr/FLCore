@@ -14,6 +14,13 @@ quant(object, ...)
 
 \S4method{quant}{FLArray,character}(object) <- value
 }
+\arguments{
+\item{object}{An object of any FLArray-based class.}
+
+\item{...}{Further arguments passed to methods.}
+
+\item{value}{New name for the first dimension, as a character string.}
+}
 \description{
 Function to get or set the name of the first dimension (quant) in an object
 of any FLArray-based class, like \code{\link{FLQuant}} or \code{\link{FLCohort}}.

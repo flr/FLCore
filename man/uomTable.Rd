@@ -18,8 +18,6 @@ An object of class array
 \item 100 times kg returns t
 \item numeric unit * 'kg' returns the product in tonnes (e.g. kg * 1e4 = t * 10)
 \item units with divisions are parsed (e.g. days/boat * boat = days)
-\item 
-\item 
 }
 }
 \keyword{datasets}

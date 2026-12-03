@@ -48,6 +48,8 @@ FLIndexBiomass(object, ...)
 \item{object}{FLQuant object used for sizing}
 
 \item{...}{Other objects to be assigned by name to the class slots}
+
+\item{plusgroup}{Age at which the plus group starts. Defaults to the maximum age of \code{object}.}
 }
 \description{
 A class for modelling biomass indices.
@@ -93,7 +95,7 @@ for sizing but not stored in any slot.
 \section{Validity}{
  \describe{
 \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-\item{Iters}{The dimname for iter\link{1} should be '1'.}
+\item{Iters}{The dimname for iter\[1\] should be '1'.}
 \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 }
 }

@@ -13,7 +13,7 @@ sigma3(x, mixing = c("less", "two.sided"), alpha = 0.05)
 of \code{"two.sided"}, \code{"less"} (default, tests for trend), or
 \code{"greater"}.}
 
-\item{type}{Character; reserved for future use; currently ignored.}
+\item{alpha}{Numeric; significance level used by the exact runs test; defaults to 0.05.}
 }
 \value{
 A named list with elements:

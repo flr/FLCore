@@ -2,6 +2,7 @@
 % Please edit documentation in R/FLQuant.R, R/FLComp.R
 \name{split-methods}
 \alias{split-methods}
+\alias{split,FLQuant,vector-method}
 \alias{split,FLComp,vector-method}
 \title{splits \emph{x} along the \emph{iter} dimension into the groups defined by \emph{f}.}
 \usage{

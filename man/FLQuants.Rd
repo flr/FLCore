@@ -5,6 +5,8 @@
 \alias{FLQuants}
 \alias{FLQuants-methods}
 \alias{FLQuants-class}
+\alias{names,FLQuants-method}
+\alias{lock,FLQuants-method}
 \alias{FLQuants,ANY-method}
 \alias{FLQuants,FLComp-method}
 \alias{FLQuants,missing-method}

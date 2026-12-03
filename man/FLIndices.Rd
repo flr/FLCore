@@ -5,6 +5,8 @@
 \alias{FLIndices}
 \alias{FLIndices-methods}
 \alias{FLIndices-class}
+\alias{names,FLIndices-method}
+\alias{lock,FLIndices-method}
 \alias{FLIndices,FLI-method}
 \alias{FLIndices,missing-method}
 \alias{FLIndices,list-method}

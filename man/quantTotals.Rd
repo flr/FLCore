@@ -10,6 +10,13 @@
 \usage{
 quantTotals(x, ...)
 }
+\arguments{
+\item{x}{An object.}
+
+\item{...}{Further arguments passed to methods.
+
+yearTotals(x)}
+}
 \description{
 Methods to compute totals over selected dimensions of \code{FLQuant} objects
 These methods return an object of same dimensions as the input but with the
@@ -20,8 +27,6 @@ selected dimension.
 }
 \section{Generic function}{
  quantTotals(x)
-
-yearTotals(x)
 }
 
 \examples{

@@ -4,10 +4,106 @@
 \name{FLStockR}
 \alias{FLStockR}
 \alias{FLStockR-class}
+\alias{catch,FLStockR-method}
+\alias{catch<-,FLStockR,FLQuant-method}
+\alias{catch<-,FLStockR,FLQuants-method}
+\alias{catch<-,FLStockR,numeric-method}
+\alias{catch.n,FLStockR-method}
+\alias{catch.n<-,FLStockR,FLQuant-method}
+\alias{catch.n<-,FLStockR,numeric-method}
+\alias{catch.wt,FLStockR-method}
+\alias{catch.wt<-,FLStockR,FLQuant-method}
+\alias{catch.wt<-,FLStockR,numeric-method}
+\alias{discards,FLStockR-method}
+\alias{discards<-,FLStockR,FLQuant-method}
+\alias{discards<-,FLStockR,numeric-method}
+\alias{discards.n,FLStockR-method}
+\alias{discards.n<-,FLStockR,FLQuant-method}
+\alias{discards.n<-,FLStockR,numeric-method}
+\alias{discards.wt,FLStockR-method}
+\alias{discards.wt<-,FLStockR,FLQuant-method}
+\alias{discards.wt<-,FLStockR,numeric-method}
+\alias{landings,FLStockR-method}
+\alias{landings<-,FLStockR,FLQuant-method}
+\alias{landings<-,FLStockR,numeric-method}
+\alias{landings.n,FLStockR-method}
+\alias{landings.n<-,FLStockR,FLQuant-method}
+\alias{landings.n<-,FLStockR,numeric-method}
+\alias{landings.wt,FLStockR-method}
+\alias{landings.wt<-,FLStockR,FLQuant-method}
+\alias{landings.wt<-,FLStockR,numeric-method}
+\alias{stock,FLStockR-method}
+\alias{stock<-,FLStockR,FLQuant-method}
+\alias{stock<-,FLStockR,numeric-method}
+\alias{stock.n,FLStockR-method}
+\alias{stock.n<-,FLStockR,FLQuant-method}
+\alias{stock.n<-,FLStockR,numeric-method}
+\alias{stock.wt,FLStockR-method}
+\alias{stock.wt<-,FLStockR,FLQuant-method}
+\alias{stock.wt<-,FLStockR,numeric-method}
+\alias{m,FLStockR-method}
+\alias{m<-,FLStockR,FLQuant-method}
+\alias{m<-,FLStockR,numeric-method}
+\alias{mat,FLStockR-method}
+\alias{mat<-,FLStockR,FLQuant-method}
+\alias{mat<-,FLStockR,numeric-method}
+\alias{harvest<-,FLStockR,character-method}
+\alias{harvest<-,FLStockR,FLQuant-method}
+\alias{harvest<-,FLStockR,numeric-method}
+\alias{harvest.spwn,FLStockR-method}
+\alias{harvest.spwn<-,FLStockR,FLQuant-method}
+\alias{harvest.spwn<-,FLStockR,numeric-method}
+\alias{m.spwn,FLStockR-method}
+\alias{m.spwn<-,FLStockR,FLQuant-method}
+\alias{m.spwn<-,FLStockR,numeric-method}
+\alias{name,FLStockR-method}
+\alias{name<-,FLStockR,character-method}
+\alias{desc,FLStockR-method}
+\alias{desc<-,FLStockR,character-method}
+\alias{range,FLStockR-method}
 \alias{FLStockR-methods}
+\alias{FLStockR,FLStock-method}
+\alias{FLStockR,ANY-method}
+\alias{FLStockR,missing-method}
+\alias{refpts,FLStockR-method}
+\alias{refpts<-,FLStockR,FLPar-method}
+\alias{sr,FLStockR-method}
+\alias{sr<-,FLStockR,predictModel-method}
+\alias{sr<-,FLStockR,FLPar-method}
+\alias{sr<-,FLStockR,formula-method}
+\alias{sr<-,FLStockR,FLQuants-method}
 \title{Class FLStockR}
 \usage{
 FLStockR(object, ...)
+
+\S4method{FLStockR}{FLStock}(object, ...)
+
+\S4method{FLStockR}{ANY}(object, ...)
+
+\S4method{FLStockR}{missing}(object, ...)
+
+\S4method{refpts}{FLStockR}(object)
+
+\S4method{refpts}{FLStockR,FLPar}(object) <- value
+
+\S4method{sr}{FLStockR}(object, slot = "missing")
+
+\S4method{sr}{FLStockR,predictModel}(object) <- value
+
+\S4method{sr}{FLStockR,FLPar}(object) <- value
+
+\S4method{sr}{FLStockR,formula}(object) <- value
+
+\S4method{sr}{FLStockR,FLQuants}(object) <- value
+}
+\arguments{
+\item{object}{An object of class \code{FLStockR}, or an object from which it is built.}
+
+\item{...}{Further arguments passed to methods.}
+
+\item{value}{Replacement value: an \code{FLPar} of reference points for \verb{refpts<-}, or for \verb{sr<-} a \code{predictModel}, an \code{FLPar} of parameters, a model \code{formula}, or \code{FLQuants} of values.}
+
+\item{slot}{For \code{sr()}, name of a slot of the stock-recruitment \code{predictModel} to return; if missing, the whole \code{predictModel} is returned.}
 }
 \description{
 An \code{FLStock} extended with reference points and a stock-recruitment
@@ -16,7 +112,26 @@ stock depletion directly from the stock object.
 }
 \section{Slots}{
  \describe{
-\item{.Data}{Inherited from \code{FLStock}.}
+\item{catch}{Inherited from \code{FLStock}.}
+\item{catch.n}{Inherited from \code{FLStock}.}
+\item{catch.wt}{Inherited from \code{FLStock}.}
+\item{desc}{Inherited from \code{FLStock}.}
+\item{discards}{Inherited from \code{FLStock}.}
+\item{discards.n}{Inherited from \code{FLStock}.}
+\item{discards.wt}{Inherited from \code{FLStock}.}
+\item{harvest}{Inherited from \code{FLStock}.}
+\item{harvest.spwn}{Inherited from \code{FLStock}.}
+\item{landings}{Inherited from \code{FLStock}.}
+\item{landings.n}{Inherited from \code{FLStock}.}
+\item{landings.wt}{Inherited from \code{FLStock}.}
+\item{m}{Inherited from \code{FLStock}.}
+\item{m.spwn}{Inherited from \code{FLStock}.}
+\item{mat}{Inherited from \code{FLStock}.}
+\item{name}{Inherited from \code{FLStock}.}
+\item{range}{Inherited from \code{FLStock}.}
+\item{stock}{Inherited from \code{FLStock}.}
+\item{stock.n}{Inherited from \code{FLStock}.}
+\item{stock.wt}{Inherited from \code{FLStock}.}
 \item{refpts}{Biological reference points. \code{FLPar}.}
 \item{sr}{Stock-recruitment relationship. \code{predictModel}.}
 }
@@ -26,6 +141,13 @@ stock depletion directly from the stock object.
 data(ple4)
 object <- FLStockR(ple4, refpts=FLPar(BMSY=150000, SB0=1.74e6),
   sr=predictModel(model=rec~a*ssb/(b+ssb), params=FLPar(a=1155334, b=56040)))
+data(ple4)
+stk <- FLStockR(ple4, refpts=FLPar(FMSY=0.275, SBMSY=7.33e05),
+  sr=predictModel(model=rec~a*ssb/(b+ssb), params=FLPar(a=1155334, b=56040)))
+refpts(stk)
+# Objects can be constructed from individual slots
+stkc <- FLStockR(catch.n(ple4), refpts=FLPar(FMSY=0.275, SBMSY=7.33e05))
+FLStockR(catch.n=catch.n(ple4), refpts=FLPar(FMSY=0.21))
 }
 \seealso{
 \code{\link{FLStock}}, \code{\link{FLPar}}, \code{\link{predictModel}}

@@ -14,7 +14,7 @@
 #'
 #' @section Validity: \describe{
 #'     \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-#'     \item{Iters}{The dimname for iter[1] should be '1'.}
+#'     \item{Iters}{The dimname for iter\\[1\\] should be '1'.}
 #'     \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 #' }
 #'
@@ -29,12 +29,13 @@
 #'    \item{desc}{A textual description of the object contents.}
 #'    \item{range}{A named numeric vector with various values of quant and year ranges, plusgroup, fishing mortality ranges, etc. Elements are specific to each child class.}
 #' }
+#' @param x An input object
 #' @author The FLR Team
 #' @seealso \link[base]{[}, \link[base]{[<-}, \link[base]{as.data.frame},
-#' \link{iter}, \link{propagate}, \link{qapply}, \link[base]{summary},
+#' \link{iter}, \link{propagate}, \code{qapply}, \link[base]{summary},
 #' \link[base]{transform}, \link{trim}, \link{units,FLComp-method},
 #' \link{units<-,FLComp,list-method}, \link[stats]{window}
-#' @keywords classes
+#' @keywords internal
 setClass("FLComp",
   representation(
     name="character",
@@ -132,7 +133,7 @@ invisible(createFLAccesors('FLComp', include=c('name', 'desc')))
 #'   be calculated over (\code{numeric}).} }
 #' @author The FLR Team
 #' @seealso \link[base]{[}, \link[base]{[<-}, \link[base]{as.data.frame},
-#' \link{iter}, \link{propagate}, \link{qapply}, \link[base]{summary},
+#' \link{iter}, \link{propagate}, \code{qapply}, \link[base]{summary},
 #' \link[base]{transform}, \link{trim}, \link{units,FLComp-method},
 #' \link{units<-,FLComp,list-method}, \link[stats]{window}
 #' @keywords classes
@@ -266,9 +267,10 @@ invisible(createFLAccesors("FLS", exclude=c('name', 'desc', 'range', 'harvest'))
 #'   be calculated over (\code{numeric}).} }
 #' @template Accessors
 #' @template Constructors
+#' @param x An input object
 #' @param plusgroup Plusgroup age, to be stored in range
 #' @author The FLR Team
-#' @seealso \link[base]{[}, \link[base]{[<-}, \link{as.FLBiol}, \link{as.FLSR},
+#' @seealso \link[base]{[}, \link[base]{[<-}, \code{as.FLBiol}, \code{as.FLSR},
 #' \link{catch}, \link{catch<-}, \link{catch.n}, \link{catch.n<-},
 #' \link{catch.wt}, \link{catch.wt<-}, \link[methods]{coerce},
 #' \link{computeCatch}, \link{computeDiscards}, \link{computeLandings},
@@ -277,7 +279,7 @@ invisible(createFLAccesors("FLS", exclude=c('name', 'desc', 'range', 'harvest'))
 #' \link{harvest.spwn}, \link{landings}, \link{landings<-}, \link{landings.n},
 #' \link{landings.n<-}, \link{landings.wt}, \link{landings.wt<-}, \link{m},
 #' \link{m<-}, \link{mat}, \link{m.spwn}, \link[graphics]{plot}, \link{ssb},
-#' \link{ssbpurec}, \link{stock}, \link{stock.n}, \link{stock.wt}, \link{trim},
+#' \code{ssbpurec}, \link{stock}, \link{stock.n}, \link{stock.wt}, \link{trim},
 #' \link{FLComp}
 #' @keywords classes
 #' @examples
@@ -388,6 +390,7 @@ setClass("FLStock",
 #' @docType class
 #' @rdname FLStockLen
 #' @aliases FLStockLen-class catch,FLStockLen-method catch.n,FLStockLen-method
+#' @aliases catch<-,FLStockLen,FLQuants-method halfwidth<-,FLStockLen,numeric-method
 #' catch.wt,FLStockLen-method desc,FLStockLen-method
 #' discards,FLStockLen-method discards.n,FLStockLen-method
 #' discards.wt,FLStockLen-method halfwidth,FLStockLen-method
@@ -454,9 +457,9 @@ setClass("FLStock",
 #'   the plusgroup and the quant range that the average fishing mortality should
 #'   be calculated over (\code{numeric}).} }
 #' @author The FLR Team
-#' @seealso \link[base]{[}, \link[base]{[<-}, \link{as.FLBiol}, \link{as.FLSR},
+#' @seealso \link[base]{[}, \link[base]{[<-}, \code{as.FLBiol}, \code{as.FLSR},
 #' \link{computeCatch}, \link{computeDiscards}, \link{computeLandings},
-#' \link[graphics]{plot}, \link{ssb}, \link{ssbpurec}, \link{trim},
+#' \link[graphics]{plot}, \link{ssb}, \code{ssbpurec}, \link{trim},
 #' \link{FLComp}
 #' @keywords classes
 #'
@@ -544,13 +547,12 @@ setClass("FLStockLen",
 #'     \item{desc}{General description of the object (\code{character}).}
 #'     \item{range}{Range of the object (\code{numeric})}
 #' }
-#' @template Accessors
-#' @template Constructors
 #' @section Validity: \describe{
 #'     \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-#'     \item{Iters}{The dimname for iter[1] should be '1'.}
+#'     \item{Iters}{The dimname for iter\\[1\\] should be '1'.}
 #'     \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 #' }
+#' @param x An input object
 #' @author The FLR Team
 #' @seealso \link{computeCatch}, \link{dims},
 #' \link{iter}, \link[graphics]{plot}, \link[FLCore]{propagate},
@@ -767,7 +769,7 @@ setClass("FLIndex",
 #' @template Constructors
 #' @section Validity: \describe{
 #'     \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-#'     \item{Iters}{The dimname for iter[1] should be '1'.}
+#'     \item{Iters}{The dimname for iter\\[1\\] should be '1'.}
 #'     \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 #' }
 #' @author The FLR Team
@@ -849,10 +851,19 @@ newlogLik <- function(value=as.numeric(NA), nall=as.numeric(NA),
 #'
 #' Various fitting algorithms, similar to those present in the basic R packages,
 #' are currently available for \code{FLModel}, including \code{\link{fmle}},
-#' \code{\link{nls-FLCore}} and \code{\link[stats]{glm}}.
+#' \code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 #'
 #' @name FLModel
 #' @aliases FLModel-class FLModel FLModel-methods FLModel,formula-method
+#' @aliases model,FLModel-method model<-,FLModel,character-method model<-,FLModel,formula-method model<-,FLModel,function-method
+#' @aliases model<-,FLModel,list-method logl,FLModel-method logl<-,FLModel,function-method gr,FLModel-method gr<-,FLModel,function-method
+#' @aliases distribution,FLModel-method distribution<-,FLModel,character-method distribution<-,FLModel,factor-method
+#' @aliases initial,FLModel-method initial<-,FLModel,function-method params,FLModel-method params<-,FLModel,FLPar-method
+#' @aliases logLik,FLModel-method logLik<-,FLModel,logLik-method logLik<-,FLModel,numeric-method
+#' @aliases vcov,FLModel-method vcov<-,FLModel,array-method hessian,FLModel-method hessian<-,FLModel,array-method
+#' @aliases details,FLModel-method details<-,FLModel,list-method residuals,FLModel-method residuals<-,FLModel,FLArray-method
+#' @aliases residuals<-,FLModel,numeric-method fitted,FLModel-method fitted<-,FLModel,FLArray-method fitted<-,FLModel,numeric-method
+#' @aliases name,FLModel-method name<-,FLModel,character-method desc,FLModel-method desc<-,FLModel,character-method range,FLModel-method
 #' FLModel,missing-method FLModel,character-method FLModel,function-method
 #' @docType class
 #' @section Slots: \describe{
@@ -872,6 +883,7 @@ newlogLik <- function(value=as.numeric(NA), nall=as.numeric(NA),
 #'   \item{vcov}{Variance-covariance matrix, \code{array}.}
 #'   \item{hessian}{Hessian matrix obtained from the parameter fitting, \code{array}.}
 #'   \item{details}{extra information on the model fit procedure, \code{list}.} }
+#' @param x An input object
 #' @author The FLR Team
 #' @seealso \link[stats]{AIC}, \link[stats]{BIC}, \link{fmle},
 #' \link[stats]{nls}, \link{FLComp}

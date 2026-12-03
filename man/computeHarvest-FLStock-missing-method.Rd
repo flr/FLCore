@@ -7,9 +7,9 @@
 \S4method{computeHarvest}{FLStock,missing}(object, units = NULL)
 }
 \arguments{
-\item{units}{Harvest to be computed as 'f' or 'hr', 'character'.}
+\item{object}{An object of class 'FLStock'.}
 
-\item{x}{An object of class 'FLStock'.}
+\item{units}{Harvest to be computed as 'f' or 'hr', 'character'.}
 }
 \value{
 An 'FLQuant' with the calculated fishing mortalities at age.

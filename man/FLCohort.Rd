@@ -5,6 +5,8 @@
 \alias{FLCohort}
 \alias{FLCohort-methods}
 \alias{FLCohort-class}
+\alias{units,FLCohort-method}
+\alias{units<-,FLCohort,character-method}
 \alias{FLCohort,FLQuant-method}
 \alias{FLCohort,FLCohort-method}
 \alias{FLCohort,array-method}
@@ -41,6 +43,16 @@ FLCohort(object, ...)
 \item{object}{Input numeric object}
 
 \item{...}{Additonal arguments}
+
+\item{units}{Units of measurement of the object.}
+
+\item{dim}{Integer vector of the six dimension lengths. Defaults to 1 for each dimension.}
+
+\item{dimnames}{List of dimension names, or \code{"missing"} to derive them from \code{object} or \code{dim}.}
+
+\item{iter}{Number of iterations, i.e. length of the sixth dimension.}
+
+\item{fill.iter}{Logical; if \code{FALSE}, iterations after the first are set to \code{NA}.}
 }
 \description{
 A class for modelling cohorts.
@@ -72,10 +84,10 @@ plot(trim(flc, cohort=1960:2000))
 
 }
 \seealso{
-\link{[}, \link{as.data.frame}, \link{bubbles}, \link{ccplot},
-\link{FLCohort,FLQuant-method}, \link{flc2flq}, \link[graphics]{plot},
-\link{quant}, \link{trim}, \link{units},
-\link{units<-,FLCohort,character-method}, \link[lattice]{xyplot},
+\link[base]{[}, \link[base]{as.data.frame}, \link{bubbles}, \code{ccplot},
+\link{FLCohort,FLQuant-method}, \code{flc2flq}, \link[graphics]{plot},
+\link{quant}, \link{trim}, \link[base]{units},
+\code{units<-}, \link[lattice]{xyplot},
 \link[base]{array}
 }
 \author{

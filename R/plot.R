@@ -17,7 +17,7 @@
 #' \code{\link[lattice]{xyplot}} or \code{\link[lattice]{bwplot}}. See also
 #' \code{\link{lattice-FLCore}}.
 #'
-#' @name plot
+#' @name plot-methods
 #' @aliases plot,FLQuant,missing-method plot,FLQuantPoint,missing-method
 #' plot,FLPar,missing-method plot,FLStock,missing-method
 #' plot,FLStocks,missing-method plot,FLStocks,FLPar-method
@@ -26,6 +26,16 @@
 #' plot,FLSR,missing-method
 #' @docType methods
 #' @section Generic function: plot(x,y)
+#' @param x An object to plot, of class `FLQuant`, `FLStock`, `FLBiol`, `FLIndex`, `FLSR` or `FLPar`.
+#' @param y Not used; the methods are defined for `y` missing.
+#' @param xlab Label for the x-axis; defaults to `"year"`.
+#' @param ylab Label for the y-axis; defaults to the units of `x`.
+#' @param type Type of plot: the lattice plot type for `FLQuant` (default `"p"`), or `"splom"` for `FLIndex`.
+#' @param auto.key Logical; if `TRUE` (default) a key is drawn for the plotted series.
+#' @param main Title of the plot; for `FLSR`, defaults to `"Functional form"`.
+#' @param log.resid Logical; if `TRUE`, residuals are plotted on the log scale (`FLSR`).
+#' @param cex Character expansion factor for the text; defaults to 0.8 (`FLSR`).
+#' @param ... Further arguments passed to the plotting function.
 #' @author The FLR Team
 #' @seealso \link[graphics]{plot}
 #' @keywords methods
@@ -37,7 +47,7 @@ NULL # }}}
 
 # FLQuant     {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLQuant,missing-method
 #' @examples
 #' # FLQuant
@@ -75,7 +85,7 @@ setMethod("plot", signature(x="FLQuant", y="missing"),
 
 # FLStock  {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLStock,missing-method
 #' @examples
 #' # FLStock
@@ -96,7 +106,7 @@ setMethod("plot", signature(x="FLStock", y="missing"),
 
 # FLBiol {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLBiol,missing-method
 #' @examples
 #' # FLBiol
@@ -151,7 +161,7 @@ setMethod("plot", signature(x="FLBiol", y="missing"),
 
 # FLIndex {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLIndex,missing-method
 #' @examples
 #' # FLIndex
@@ -393,7 +403,7 @@ plotInternalConsistency <-  function(idx,log.scales=TRUE,
 
 # FLSR  {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLSR,missing-method
 #' @examples
 #' # FLSR
@@ -485,7 +495,7 @@ setMethod("plot", signature(x="FLSR", y="missing"),
 
 # FLPar {{{
 
-#' @rdname plot
+#' @rdname plot-methods
 #' @aliases plot,FLPar,missing-method
 #' @examples
 #' # FLPar
@@ -530,8 +540,11 @@ setMethod("histogram", signature("formula", "FLPar"), function(x, data, ...){
 #' See the help page in \code{\link[lattice]{lattice}} for a full description
 #' of each plot and all possible arguments.
 #'
-#' @name splom
+#' @name splom-methods
 #' @aliases splom,FLPar,missing-method
+#' @param x An `FLPar` object with the parameter samples.
+#' @param data Not used; the method is defined for `data` missing.
+#' @param ... Further arguments passed to [lattice::splom()].
 #' @docType methods
 #' @section Generic function: splom(x,data)
 #' @author The FLR Team
@@ -720,10 +733,13 @@ setMethod('plot', signature(x='FLStocks', y='FLPar'),
 #' 
 #' Plot methods from lattice are called by passing a \link[base]{data.frame}
 #' obtained by converting the FLR objects using as.data.frame. For details on
-#' this transformation, see \link{as.data.frame-FLCore}.
+#' this transformation, see \link[=lattice]{as.data.frame}.
 #'
 #' @name lattice
 #' @aliases lattice-FLCore
+#' @param x A formula describing the plot, e.g. `age~year`.
+#' @param data An `FLQuant`, `FLQuants`, `FLCohort` or `FLComp` object with the data.
+#' @param ... Further arguments passed to the lattice function.
 #' @docType methods
 #' @section Generic function:
 #' barchart(x, data, ...)
@@ -963,6 +979,12 @@ setMethod("densityplot", signature("formula", "FLPar"), function(x, data, ...){
 #' @aliases bubbles bubbles-methods bubbles,formula,FLQuant-method
 #' @docType methods
 #' @section Generic function: bubbles(x, data)
+#' @param x A formula, e.g. `age~year`, giving the dimensions to plot.
+#' @param data An `FLQuant`, `FLQuants`, `FLCohort` or `data.frame` with the values to plot.
+#' @param bub.scale Numeric; scale factor for the size of the bubbles; defaults to 2.5.
+#' @param col Colours for positive and negative values; defaults to `c("blue", "red")`.
+#' @param bub.col Colours for the bubbles of the `FLQuants` method; defaults to dark grey.
+#' @param ... Further arguments passed to the lattice functions.
 #' @author The FLR Team
 #' @seealso \link[lattice]{lattice}, \code{\linkS4class{FLQuant}},
 #' \code{\linkS4class{FLQuants}},\code{\linkS4class{FLCohort}}
@@ -1099,8 +1121,8 @@ setMethod("bubbles", signature(x="formula", data ="FLQuants"),
 #' 
 #' Method to plot 3D representations of FLQuant objects
 #'
-#' @name wireframe
-#' @aliases wireframe wireframe,formula,FLQuant-method
+#' @name wireframe-methods
+#' @aliases wireframe,formula,FLQuant-method
 #' @docType methods
 #' @section Generic function: wireframe(x, data, ...)
 #'

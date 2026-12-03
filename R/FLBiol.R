@@ -16,7 +16,22 @@
 #' @name FLBiol
 #' @aliases FLBiol-class n,FLBiol-method m,FLBiol-method wt,FLBiol-method fec,FLBiol-method spwn,FLBiol-method name,FLBiol-method desc,FLBiol-method range,FLBiol-method n<-,FLBiol,FLQuant-method m<-,FLBiol,FLQuant-method wt<-,FLBiol,FLQuant-method fec<-,FLBiol,FLQuant-method spwn<-,FLBiol,FLQuant-method name<-,FLBiol,character-method desc<-,FLBiol,character-method range<-,FLBiol,numeric-method FLBiol-class
 #' FLBiolcpp-class
-#' @docType class
+#' @aliases n,FLBiolcpp-method n<-,FLBiolcpp,FLQuant-method n<-,FLBiolcpp,numeric-method m,FLBiolcpp-method
+#' @aliases m<-,FLBiolcpp,FLQuant-method m<-,FLBiolcpp,numeric-method wt,FLBiolcpp-method wt<-,FLBiolcpp,FLQuant-method
+#' @aliases wt<-,FLBiolcpp,numeric-method mat,FLBiolcpp-method mat<-,FLBiolcpp,FLQuant-method mat<-,FLBiolcpp,numeric-method
+#' @aliases fec,FLBiolcpp-method fec<-,FLBiolcpp,FLQuant-method fec<-,FLBiolcpp,numeric-method
+#' @aliases spwn,FLBiolcpp-method spwn<-,FLBiolcpp,FLQuant-method spwn<-,FLBiolcpp,numeric-method
+#' @aliases srmodel,FLBiolcpp-method srmodel<-,FLBiolcpp,character-method srparams,FLBiolcpp-method
+#' @aliases srparams<-,FLBiolcpp,FLQuant-method srparams<-,FLBiolcpp,numeric-method
+#' @aliases name,FLBiolcpp-method name<-,FLBiolcpp,character-method desc,FLBiolcpp-method desc<-,FLBiolcpp,character-method
+#' @aliases range,FLBiolcpp-method
+#' @aliases n<-,FLBiol,numeric-method m<-,FLBiol,numeric-method wt<-,FLBiol,numeric-method spwn<-,FLBiol,numeric-method
+#' @aliases mat,FLBiol-method mat<-,FLBiol,FLPar-method mat<-,FLBiol,FLQuant-method mat<-,FLBiol,FLQuants-method mat<-,FLBiol,formula-method
+#' @aliases mat<-,FLBiol,list-method mat<-,FLBiol,predictModel-method
+#' @aliases fec<-,FLBiol,FLPar-method fec<-,FLBiol,FLQuants-method fec<-,FLBiol,formula-method fec<-,FLBiol,list-method
+#' @aliases fec<-,FLBiol,predictModel-method
+#' @aliases rec,FLBiol-method rec<-,FLBiol,FLPar-method rec<-,FLBiol,FLQuant-method rec<-,FLBiol,FLQuants-method
+#' @aliases rec<-,FLBiol,FLSR-method rec<-,FLBiol,formula-method rec<-,FLBiol,list-method rec<-,FLBiol,predictModel-method
 #' @section Slots: \describe{
 #'   \item{n}{Numbers in the population. \code{FLQuant}.}
 #'   \item{m}{Mortality rate of the population. \code{FLQuant}.}
@@ -33,11 +48,11 @@
 #' @param plusgroup Plusgroup age, to be stored in range
 #' @section Validity: \describe{
 #'     \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-#'     \item{Iters}{The dimname for iter[1] should be '1'.}
+#'     \item{Iters}{The dimname for iter\\[1\\] should be '1'.}
 #'     \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 #' }
 #' @author The FLR Team
-#' @seealso \link{as.FLBiol}, \link{as.FLSR}, \link[methods]{coerce}, \link[graphics]{plot}, \link{ssb} \link{catch.n,FLBiol-method}
+#' @seealso \code{as.FLBiol}, \code{as.FLSR}, \link[methods]{coerce}, \link[graphics]{plot}, \link{ssb} \code{catch.n}
 #' @keywords classes
 #' @examples
 #'
@@ -552,7 +567,8 @@ setMethod('FLBiol', signature(object='missing'),
 #' A list of \code{FLBiol} objects.
 #'
 #' @name FLBiols
-#' @aliases FLBiols-class 
+#' @aliases FLBiols-class
+#' @aliases names,FLBiols-method lock,FLBiols-method 
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{Internal S4 data representation, of class \code{list}.}
@@ -729,6 +745,8 @@ setMethod('[', signature(x='FLBiol'),
 )   # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,FLBiol-method
 setMethod("iter", signature(obj="FLBiol"),
   function(obj, iter) {
     
@@ -742,6 +760,8 @@ setMethod("iter", signature(obj="FLBiol"),
 ) # }}}
 
 # iter<- {{{
+#' @rdname iter
+#' @aliases iter<-,FLBiol,FLBiol-method
 setMethod("iter<-", signature(object="FLBiol", value="FLBiol"),
   function(object, iter, value) {
 
@@ -755,6 +775,11 @@ setMethod("iter<-", signature(object="FLBiol", value="FLBiol"),
 ) # }}}
 
 # fwdWindow {{{
+#' @rdname fwdWindow
+#' @aliases fwdWindow,FLBiol,missing-method
+#' @param end Last year to extend the object to; defaults to the last year of `x`.
+#' @param nsq Number of most recent years used to compute the extended values; defaults to 3.
+#' @param deviances Deviances for the extended years: an `FLQuant`, a numeric value, or a function applied to the existing deviances.
 setMethod("fwdWindow", signature(x="FLBiol", y="missing"),
   function(x, end=dims(x)$maxyear, nsq=3, deviances=1) {
 
@@ -1304,7 +1329,7 @@ s.<-  function(x, plusgroup, na.rm=FALSE)
 
 #' @describeIn fbar For FLBiol objects, fbar is calculated from stock numbers (n) and
 #'   natural mortality (m) by estimating fishing mortality from the cohort
-#'   decline, i.e., F = log(n[age]/n[age+1]) - M[age]
+#'   decline, i.e., F = log(n\\[age\\]/n\\[age+1\\]) - M\\[age\\]
 #' @param minAge Minimum age. Defaults to min + 1.
 #' @param maxAge Maximum age. Defaults to max - 1.
 
@@ -1347,6 +1372,8 @@ setMethod("catch.n", signature(object="FLBiol"),
 ) # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,FLBiol-method
 setMethod("propagate", signature(object="FLBiol"),
 	function(object, iter, fill.iter=TRUE) {
 

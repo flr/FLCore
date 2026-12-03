@@ -6,6 +6,8 @@
 \alias{FLCohorts-methods}
 \alias{FLCohorts-class}
 \alias{FLCohorts,ANY-method}
+\alias{names,FLCohorts-method}
+\alias{lock,FLCohorts-method}
 \alias{FLCohorts,missing-method}
 \alias{FLCohorts,list-method}
 \alias{FLCohorts,FLCohorts-method}

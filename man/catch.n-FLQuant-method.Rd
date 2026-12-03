@@ -7,6 +7,13 @@
 \usage{
 \S4method{catch.n}{FLQuant}(object, harvest, m)
 }
+\arguments{
+\item{object}{An \code{FLQuant} of abundance-at-age or length.}
+
+\item{harvest}{An \code{FLQuant} of fishing mortality-at-age or length.}
+
+\item{m}{An \code{FLQuant} of natural mortality-at-age or length.}
+}
 \description{
 Calculate catch.n (catch-at-age/length) from abundances, F and M using the catch equation
 }

@@ -15,6 +15,17 @@
 
 \S4method{jackknife}{FLModel}(object, slot)
 }
+\arguments{
+\item{object}{An \code{FLQuant}, \code{FLQuants} or \code{FLModel} object to jackknife.}
+
+\item{dim}{Dimension along which an \code{FLQuant} is jackknifed, by name or index; defaults to \code{"year"}.}
+
+\item{na.rm}{Logical; currently not used by the method.}
+
+\item{...}{Further arguments passed to \code{jackknife} for each element of an \code{FLQuants} object.}
+
+\item{slot}{Name of the slot of an \code{FLModel} containing the data to jackknife.}
+}
 \description{
 Jackknife resampling
 }

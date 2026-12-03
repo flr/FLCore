@@ -15,7 +15,7 @@ wt_at_time(
 \item{x}{An FLQuant of weights at the start of each season. Annual objects (one
 season) are also accepted.}
 
-\item{time}{Fraction of the year in \link{0, 1} at which to interpolate.}
+\item{time}{Fraction of the year in \[0, 1\] at which to interpolate.}
 
 \item{method}{Interpolation method: one of "linear", "cuberoot", "loglin"
 or "power".}

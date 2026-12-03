@@ -43,17 +43,6 @@ If missing and the model provides bounds, \code{lower(object)} or
 
 \item{...}{Additional arguments passed to internal calls (for example to
 \code{fmle} when invoked programmatically).}
-
-\item{seq.iter}{Logical; if \code{TRUE} (default) the method will fit across
-iterations (the object's \code{iter} dimension) and return per-iteration
-results. If \code{FALSE}, fitting is performed once.}
-
-\item{preconvert}{Logical; if \code{TRUE} the data objects are converted
-(via \code{c}) prior to calling the log-likelihood, which can speed up
-calls for some models. Default is \code{FALSE}.}
-
-\item{model}{Optional character or function to reset the model definition
-(i.e. replace \code{object@model}) before fitting.}
 }
 \value{
 The input \code{FLModel} object with updated slots:
@@ -108,7 +97,7 @@ fmle(nsher, fixed=list(b=8e-3))
 
 }
 \seealso{
-\link[stats]{optim}, \link[stats]{logLik}, \link{predict}, \link{FLPar}
+\link[stats]{optim}, \link[stats]{logLik}, \link[stats]{predict}, \link{FLPar}
 }
 \author{
 The FLR Team

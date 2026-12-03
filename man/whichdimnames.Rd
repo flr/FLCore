@@ -34,5 +34,5 @@ whichdimnames(tes > 5)
 
 }
 \seealso{
-\code{\link{which}}
+\code{\link[base]{which}}
 }

@@ -706,7 +706,7 @@ setMethod("ssf", signature(object="FLStock"),
 #' @describeIn fbar The `minfbar` and `maxfbar` entries of the `range` slot are
 #' specific to the [FLCore::FLStock-class] class, and define the reference age range
 #' for fishing-mortality calculations. These are set when the [FLCore::FLStock-class]
-#' object is created or read, and can be altered using [FLCore::`range()<-`].
+#' object is created or read, and can be altered using \code{range()<-}.
 #' @seealso [FLCore::FLStock-class]
 #' @examples
 #' data(ple4)
@@ -1155,7 +1155,7 @@ setAs("data.frame", "FLStock",
 #'
 #' Recruitment in number of fish is the first row of the 'stock.n' slot of
 #' an age-structured 'FLStock'. These convenience functions allow a clearer
-#' syntax when retrieving of altering the content of 'stock.n[rec.age,]', where
+#' syntax when retrieving of altering the content of 'stock.n\\[rec.age,\\]', where
 #' 'rec.age' is usually the first age in the object.
 #'
 #' @param object An object of class 'FLStock'
@@ -1165,7 +1165,7 @@ setAs("data.frame", "FLStock",
 #'
 #' @name FUNCTION
 #' @rdname FUNCTION
-#' @aliases FUNCTION
+#' @aliases FUNCTION rec,FLStock-method
 #'
 #' @author The FLR Team
 #' @seealso \link{FLComp}
@@ -1287,6 +1287,8 @@ setMethod("+", signature(e1="FLStock", e2="FLStock"),
 ) # }}}
 
 # expand  {{{
+#' @rdname expand
+#' @aliases expand,FLStock-method
 setMethod('expand', signature(x='FLStock'),
   function(x, ...)
   {
@@ -1539,6 +1541,7 @@ setMethod("landings.sel", signature(object="FLStock"),
 ) # }}}
 
 # dim {{{
+#' @rdname FLStock
 setMethod("dim", signature(x="FLStock"),
   function(x) {
     return(c(dim(x@m)[1:5], max(unlist(qapply(x, function(x) dim(x)[6])))))
@@ -2117,6 +2120,10 @@ setMethod("production", signature(object="FLStock"),
 
 #' fwdWindow
 #' @rdname fwdWindow
+#' @param end Last year to extend the object to. Defaults to the last year of `x`.
+#' @param nsq Default number of most recent years used to compute each slot.
+#' @param fun Function applied to each slot: `"mean"`, `"geomean"` or `"sample"`. A named vector sets it per slot.
+#' @param years Named list giving, per slot, either a number of most recent years or a vector of years to use.
 #' @details
 #' For 'FLStock'
 #' @examples
@@ -2392,8 +2399,13 @@ setMethod("summary", signature(object="FLStock"),
 
 # aac {{{
 
+#' @rdname aac
+#' @param metric Slot or metric to use, defaults to "catch.n"
 #' @examples
+#' # catch curve from FLStock, takes catch.n
 #' acc(ple4)
+#' # Takes landings.n
+#' acc(ple4, metric="landings.n")
 
 setMethod("acc", signature(object="FLStock"),
   function(object, metric="catch.n", 
@@ -2435,7 +2447,7 @@ setMethod("ages", signature(object="FLStock"),
 #' @return The projected *FLStock* object.
 #'
 #' @author Iago MOSQUEIRA (MWR), Henning WINKEL (JRC).
-#' @seealso \link{fwd}
+#' @seealso \link[=ffwd]{fwd}
 #' @keywords models
 #' @examples
 #' data(ple4)
@@ -2619,6 +2631,7 @@ ffwd <- function(object, sr, fbar=control, control=fbar, deviances="missing") {
 #'
 #' @name ageopt
 #' @rdname ageopt
+#' @aliases ageopt,FLStock-method
 #'
 #' @author The FLR Team
 #' @seealso \link{FLStock}
@@ -2694,7 +2707,7 @@ setMethod("update", signature(object="FLStock"),
 #' a stock assessment method. Fishing mortality at age can be recalculated
 #' using two methods: 
 #'
-#' @param x An object of class 'FLStock'.
+#' @param object An object of class 'FLStock'.
 #' @param units Harvest to be computed as 'f' or 'hr', 'character'.
 #'
 #' @return An 'FLQuant' with the calculated fishing mortalities at age.
@@ -2792,6 +2805,8 @@ setMethod("fec", signature(object="FLStock"),
 
 # leslie {{{
 
+#' @rdname leslie
+#' @aliases leslie,FLStock,missing-method
 #' @examples
 #' data(ple4)
 #' leslie(ple4)
@@ -2805,6 +2820,8 @@ setMethod("leslie", signature(object="FLStock", fec="missing"),
   }
 )
 
+#' @rdname leslie
+#' @aliases leslie,FLStock,FLQuant-method
 setMethod("leslie", signature(object="FLStock", fec="FLQuant"),
   function(object, fec) {
 
@@ -2828,7 +2845,7 @@ setMethod("leslie", signature(object="FLStock", fec="FLQuant"),
 #'
 #' @param x An FLQuant of weights at the start of each season. Annual objects (one 
 #'   season) are also accepted.
-#' @param time Fraction of the year in [0, 1] at which to interpolate.
+#' @param time Fraction of the year in \\[0, 1\\] at which to interpolate.
 #' @param method Interpolation method: one of "linear", "cuberoot", "loglin"
 #'   or "power".
 #' @param k Exponent used by the "power" method.

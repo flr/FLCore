@@ -15,6 +15,8 @@ fbar(object, ...)
 \arguments{
 \item{object}{An \link[=FLStock-class]{FLStock} object.}
 
+\item{...}{Further arguments passed to methods.}
+
 \item{min}{Integer. Minimum age to include in the mean. Defaults to the
 value stored in \code{range(object, "minfbar")}; if that value is \code{NA}, the
 smallest age in the object (\code{range(object, "min")}) is used instead.}
@@ -49,11 +51,11 @@ both cases.
 \item \code{fbar(FLStock)}: The \code{minfbar} and \code{maxfbar} entries of the \code{range} slot are
 specific to the \link[=FLStock-class]{FLStock} class, and define the reference age range
 for fishing-mortality calculations. These are set when the \link[=FLStock-class]{FLStock}
-object is created or read, and can be altered using \link[=`range()<-`]{FLCore::\verb{range()<-}}.
+object is created or read, and can be altered using \code{range()<-}.
 
 \item \code{fbar(FLBiol)}: For FLBiol objects, fbar is calculated from stock numbers (n) and
 natural mortality (m) by estimating fishing mortality from the cohort
-decline, i.e., F = log(n\link{age}/n\link{age+1}) - M\link{age}
+decline, i.e., F = log(n\[age\]/n\[age+1\]) - M\[age\]
 
 }}
 \examples{

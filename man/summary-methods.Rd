@@ -35,6 +35,15 @@
 
 \S4method{summary}{FLlst}(object)
 }
+\arguments{
+\item{object}{An object of class \code{FLArray}.}
+
+\item{.class}{Logical; if \code{TRUE} (default), the class of the object is shown.}
+
+\item{...}{Further arguments passed to methods.}
+
+\item{title}{Logical; if \code{TRUE} (default), the class name is printed as a title.}
+}
 \description{
 Outputs a general summary of the structure and content of an fwdControl
 object. The method invisibly returns the data.frame shown on screen.

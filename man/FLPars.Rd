@@ -5,6 +5,8 @@
 \alias{FLPars}
 \alias{FLPars-methods}
 \alias{FLPars-class}
+\alias{names,FLPars-method}
+\alias{lock,FLPars-method}
 \alias{FLPars,ANY-method}
 \alias{FLPars,missing-method}
 \alias{FLPars,list-method}

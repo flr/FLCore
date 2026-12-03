@@ -18,6 +18,19 @@
 
 \S4method{bubbles}{formula,FLQuants}(x, data, bub.scale = 2.5, bub.col = gray(c(0.1, 0.1)), ...)
 }
+\arguments{
+\item{x}{A formula, e.g. \code{age~year}, giving the dimensions to plot.}
+
+\item{data}{An \code{FLQuant}, \code{FLQuants}, \code{FLCohort} or \code{data.frame} with the values to plot.}
+
+\item{bub.scale}{Numeric; scale factor for the size of the bubbles; defaults to 2.5.}
+
+\item{col}{Colours for positive and negative values; defaults to \code{c("blue", "red")}.}
+
+\item{...}{Further arguments passed to the lattice functions.}
+
+\item{bub.col}{Colours for the bubbles of the \code{FLQuants} method; defaults to dark grey.}
+}
 \description{
 This method plots three dimensional data such as matrices by age and year or
 age-class, very common in fisheries. The area of each bubble is proportional

@@ -75,10 +75,8 @@
 \alias{gr<-}
 \alias{initial}
 \alias{initial<-}
-\alias{logLik}
 \alias{logLik<-}
 \alias{vcov<-}
-\alias{vcov}
 \alias{hessian}
 \alias{hessian<-}
 \alias{logerror}
@@ -86,7 +84,6 @@
 \alias{details}
 \alias{details<-}
 \alias{residuals<-}
-\alias{fitted}
 \alias{fitted<-}
 \alias{rec}
 \alias{rec<-}
@@ -183,7 +180,7 @@ gr(object, ...)
 
 initial(object, ...)
 
-logLik(object, ...)
+logLik(object, ...) <- value
 
 vcov(object, ...) <- value
 
@@ -195,7 +192,7 @@ details(object, ...)
 
 residuals(object, ...) <- value
 
-fitted(object, ...)
+fitted(object, ...) <- value
 
 rec(object, ...)
 
@@ -214,7 +211,17 @@ params(object, ...)
 \arguments{
 \item{object}{The object from which a slot is to be extracted or replaced}
 
+\item{...}{Further arguments passed to methods.}
+
+\item{x}{An object of class FLComp, or with a \code{range} slot.}
+
+\item{i}{Name or names of the range elements to replace, e.g. \code{"min"}.}
+
 \item{value}{Object to be inserted into the relevant slot}
+
+\item{catch}{Catch numbers, as an FLQuant, from which the harvest is computed.}
+
+\item{metier}{Metier (fishery) identifier. Only methods that do not use it are defined.}
 }
 \value{
 The required slot, for an accessor method, or invisible modifies the

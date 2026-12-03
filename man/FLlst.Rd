@@ -8,6 +8,8 @@
 \alias{FLlst,ANY-method}
 \alias{FLlst,missing-method}
 \alias{FLlst,list-method}
+\alias{names,FLlst-method}
+\alias{lock,FLlst-method}
 \title{Class FLlst}
 \usage{
 FLlst(object, ...)

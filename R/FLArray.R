@@ -25,6 +25,8 @@
 #' @aliases units,FLArray-method units<-,FLArray,character-method
 #' @docType methods
 #' @section Generic function: units(x)
+#' @param x An object with units of measurement, such as `FLArray` or `FLPar`.
+#' @param value Units of measurement, as a character string.
 #' 
 #' units<-(x,value)
 #' @author The FLR Team
@@ -336,10 +338,12 @@ setMethod("[<-", signature(x="FLArray", value="FLArray"),
 #' The \code{names} method returns the names of the dimnames of an object. For
 #' some classes, the names attribute can be modified directly using names<-.
 #'
-#' @name names
+#' @name names-methods
 #' @aliases names,FLArray-method
 #' @docType methods
 #' @section Generic function: names(x) names<-(x, value)
+#' @param x An object of class `FLArray` or `FLPar`.
+#' @param value New names; for `names<-`, a character vector.
 #' @author The FLR Team
 #' @seealso \link[base]{names}
 #' @keywords methods
@@ -390,6 +394,9 @@ setMethod("iter", signature(obj="FLArray"),
 #'
 #' @rdname summary-methods
 #' @aliases summary,FLArray-method
+#' @param object An object of class `FLArray`.
+#' @param .class Logical; if `TRUE` (default), the class of the object is shown.
+#' @param ... Further arguments passed to methods.
 #' @docType methods
 #' @section Generic function: summary(object)
 #' @author The FLR Team
@@ -449,7 +456,8 @@ setMethod("summary", signature(object="FLArray"),
 
 #' Method show
 #' 
-#' @name show
+#' @param object An object of class `FLArray`.
+#' @name show-methods
 #' @aliases show,FLArray-method
 #' @aliases show,FLQuants-method show,FLPar-method
 #' @docType methods
@@ -488,7 +496,9 @@ setMethod("show", signature(object="FLArray"),
 #' The same format is used for objects of class \code{\linkS4class{FLPar}} with
 #' length > 1 on the last dimension (\emph{iter}).
 #'
-#' @name show
+#' @param x An object of class `FLArray`.
+#' @name show-methods
+#' @aliases print,FLArray-method
 #' @aliases show,FLArray-method
 #' @aliases show,FLQuants-method show,FLPar-method
 #' @docType methods
@@ -574,6 +584,8 @@ setMethod('trim', signature(x='FLArray'),
 ) # }}}
 
 # expand {{{
+#' @rdname expand
+#' @aliases expand,FLArray-method
 setMethod('expand', signature(x='FLArray'),
   function(x, ..., fill=TRUE) {
 
@@ -652,6 +664,8 @@ setMethod('expand', signature(x='FLArray'),
 #'
 #' @rdname Arith-methods
 #' @md
+#' @param e1 Left-hand operand: a numeric, `FLArray` or `FLPar` object.
+#' @param e2 Right-hand operand: a numeric, `FLArray` or `FLPar` object.
 #' @author The FLR Team
 #' @seealso [methods::Arith] [base::Arithmetic]
 #' @keywords methods
@@ -716,12 +730,16 @@ setMethod("Arith",
 )   # }}}
 
 # as.data.frame        {{{
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLArray,missing,missing-method
 setMethod("as.data.frame", signature(x="FLArray", row.names="missing",
   optional="missing"),
   function(x) {
     as(x, 'data.frame')
   }
 )
+#' @rdname as.data.frame-methods
+#' @aliases as.data.frame,FLArray,ANY,missing-method
 setMethod("as.data.frame", signature(x="FLArray", row.names="ANY",
   optional="missing"),
   function(x, row.names=NULL) {
@@ -776,6 +794,12 @@ setMethod("scale", signature(x="FLArray", center="missing", scale="missing"),
 #' @rdname sweep-methods
 #' @docType methods
 #' @section Generic function: sweep(x, MARGIN, STATS, FUN = "-", check.margin = TRUE, ...)
+#' @param x An `FLArray` object.
+#' @param MARGIN Dimension(s) over which `STATS` is swept, as in base [sweep()].
+#' @param STATS Summary values to sweep out of `x`.
+#' @param FUN Function used to carry out the sweep; defaults to `"-"`.
+#' @param check.margin Logical; if `TRUE` (default), check that `STATS` conforms with `MARGIN`.
+#' @param ... Further arguments passed to methods.
 #' @author The FLR Team
 #' @seealso \link[base]{sweep}
 #' @keywords methods
@@ -844,6 +868,11 @@ setMethod("qmin", signature(x="FLArray"),
 #' case [`FLQuant`].
 #'
 #' @rdname apply-methods
+#' @param X An `FLArray`-based object.
+#' @param MARGIN Dimension(s) over which `FUN` is applied, as in base [apply()].
+#' @param FUN Function to apply, as in base [apply()].
+#' @param ... Further arguments passed to `FUN`.
+#' @param simplify Logical, as in base [apply()]; not used by these methods.
 #' @md
 #' @author The FLR Team
 #' @seealso [base::apply]
@@ -921,6 +950,8 @@ setMethod("survprob", signature(object="FLArray"),
 ) # }}}
 
 # window           {{{
+#' @rdname window-methods
+#' @aliases window,FLArray-method
 setMethod("window", signature(x="FLArray"),
   function(x, start=dims(x)$minyear, end=dims(x)$maxyear, extend=TRUE,
     frequency=1) {
@@ -988,6 +1019,7 @@ setMethod("median", signature(x="FLArray"),
 )   # }}}
 
 # dim {{{
+#' @rdname FLArray
 setMethod("dim", signature(x="FLArray"),
   function(x) {
     return(unname(dim(x@.Data)))
@@ -1009,6 +1041,7 @@ setMethod("dim", signature(x="FLArray"),
 #'
 #' @rdname drop-methods
 #' @aliases drop,FLQuant-method
+#' @param x An `FLArray` object.
 #' @md
 #' @author The FLR Team
 #' @seealso [base::drop]
@@ -1045,6 +1078,8 @@ setMethod("drop", signature(x="FLArray"),
 #'
 #' @rdname exp-methods
 #' @aliases exp,FLQuant-method
+#' @param x An `FLQuant` object.
+#' @param ... Further arguments passed to [base::log()].
 #' @md
 #' @author The FLR Team
 #' @seealso [base::exp] [base::log]
@@ -1147,6 +1182,8 @@ setMethod('dbind', signature(x='FLArray', y='FLArray'),
   }
 )
 
+#' @rdname dbind-methods
+#' @aliases dbind,list,missing-method
 setMethod('dbind', signature(x='list', y='missing'),
   function(x, dim=1) {
 
@@ -1155,6 +1192,8 @@ setMethod('dbind', signature(x='list', y='missing'),
 )
 
 
+#' @rdname dbind-methods
+#' @aliases dbind,FLArray,missing-method
 setMethod('dbind', signature(x='FLArray', y='missing'),
   function(x, dim=1) {
     return(x)
@@ -1208,11 +1247,12 @@ ibind <- function(...)
 #'
 #' @return And object of the corresponding *FLsdt*-based plural class.
 #'
-#' @name intersect
-#' @rdname intersect
+#' @name intersect-methods
+#' @rdname intersect-methods
+#' @aliases intersect,FLArray,FLArray-method
 #'
 #' @author The FLR Team
-#' @seealso [base::intercept]
+#' @seealso [base::intersect]
 #' @keywords methods
 #' @md
 #' @examples
@@ -1260,7 +1300,7 @@ setMethod("intersect", signature(x="FLArray", y="FLArray"),
 #' # dimnames of values > 5
 #' whichdimnames(tes > 5)
 #'
-#' @seealso \code{\link{which}}
+#' @seealso \code{\link[base]{which}}
 
 whichdimnames <- function(x) {
 

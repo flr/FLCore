@@ -20,6 +20,8 @@
 #' @rdname predictModel
 #' @docType class
 #' @aliases predictModel predictModel-methods predictModel-class
+#' @aliases params,predictModel-method params<-,predictModel,FLPar-method model,predictModel-method
+#' @aliases model<-,predictModel,formula-method names,predictModel-method lock,predictModel-method
 #'
 #' @section Slots:
 #'     \describe{
@@ -71,6 +73,10 @@ setClass('predictModel',
 
 #' @rdname predictModel
 #' @aliases predictModel,FLQuants,formula-method
+#' @param object An `FLQuants` object with the data used to evaluate the model.
+#' @param model The model, as a formula, function, character name or list of these.
+#' @param params An `FLPar` with the parameters of the model; defaults to an empty `FLPar()`.
+#' @param ... Further arguments passed to methods.
 #' @examples
 #' fec <- FLQuants(fec=FLQuant(rlnorm(10, 20, 5),
 #'   dimnames=list(year=2000:2009), units='1'))
@@ -373,6 +379,7 @@ setMethod('show', signature(object='predictModel'),
 #'
 #' @param object The FLR S4 over whicvh the predictModel evaluation should take place
 #' @param slot The predictModel object to be evaluated
+#' @param ... Additional named values used when evaluating the model expression.
 #'
 #' @return The result of evaluating the model, usually an `FLQuant`
 #'
@@ -460,6 +467,8 @@ returnPredictModelSlot <- function(object, what=TRUE, slot, ...) {
 } # }}}
 
 # dims {{{
+#' @rdname dims
+#' @aliases dims,predictModel-method
 setMethod("dims", signature(obj="predictModel"),
   function(obj) {
 
@@ -469,6 +478,8 @@ setMethod("dims", signature(obj="predictModel"),
 )# }}}
 
 # window {{{
+#' @rdname window-methods
+#' @aliases window,predictModel-method
 setMethod("window", signature(x="predictModel"),
   function(x, ...) {
     x@.Data <- window(FLQuants(x@.Data), ...)
@@ -485,6 +496,8 @@ setMethod("trim", signature(x="predictModel"),
 ) # }}}
 
 # propagate {{{
+#' @rdname propagate
+#' @aliases propagate,predictModel-method
 setMethod("propagate", signature(object="predictModel"),
   function(object, iter, fill.iter=TRUE) {
 
@@ -518,6 +531,8 @@ setMethod("propagate", signature(object="predictModel"),
 ) # }}}
 
 # iter {{{
+#' @rdname iter
+#' @aliases iter,predictModel-method
 setMethod("iter", signature(obj="predictModel"),
 	  function(obj, iter) {
     
@@ -530,6 +545,8 @@ setMethod("iter", signature(obj="predictModel"),
 ) # }}}
 
 # iter<- {{{
+#' @rdname iter
+#' @aliases iter<-,predictModel,predictModel-method
 setMethod("iter<-", signature(object="predictModel", value="predictModel"),
 	  function(object, iter, value) {
       

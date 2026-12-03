@@ -8,6 +8,8 @@
 \alias{FLStockLen-class}
 \alias{catch,FLStockLen-method}
 \alias{catch.n,FLStockLen-method}
+\alias{catch<-,FLStockLen,FLQuants-method}
+\alias{halfwidth<-,FLStockLen,numeric-method}
 \alias{catch.wt,FLStockLen-method}
 \alias{desc,FLStockLen-method}
 \alias{discards,FLStockLen-method}
@@ -76,6 +78,11 @@ FLStockLen(object, ...)
 
 \S4method{FLStockLen}{missing}(object, ...)
 }
+\arguments{
+\item{object}{An object from which the FLStockLen is built, or missing for an empty object.}
+
+\item{...}{Further arguments passed to methods.}
+}
 \description{
 A class for modelling a length-structured fish stock.
 }
@@ -125,9 +132,9 @@ summary(stkl)
 m(stkl)
 }
 \seealso{
-\link[base]{[}, \link[base]{[<-}, \link{as.FLBiol}, \link{as.FLSR},
+\link[base]{[}, \link[base]{[<-}, \code{as.FLBiol}, \code{as.FLSR},
 \link{computeCatch}, \link{computeDiscards}, \link{computeLandings},
-\link[graphics]{plot}, \link{ssb}, \link{ssbpurec}, \link{trim},
+\link[graphics]{plot}, \link{ssb}, \code{ssbpurec}, \link{trim},
 \link{FLComp}
 }
 \author{

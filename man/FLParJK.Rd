@@ -4,6 +4,8 @@
 \name{FLParJK}
 \alias{FLParJK}
 \alias{FLParJK-class}
+\alias{units,FLParJK-method}
+\alias{units<-,FLParJK,character-method}
 \alias{FLParJK,ANY-method}
 \alias{orig,FLParJK-method}
 \title{Class FLParJK}
@@ -11,6 +13,11 @@
 \S4method{FLParJK}{ANY}(object, orig)
 
 \S4method{orig}{FLParJK}(object)
+}
+\arguments{
+\item{object}{Input numeric object}
+
+\item{orig}{Original object being jackknifed.}
 }
 \description{
 A class for storing parameters of a jackknifed model fit.

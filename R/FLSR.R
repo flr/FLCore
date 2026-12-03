@@ -396,6 +396,7 @@ setMethod('parscale', signature(object='FLSR'),
 #' @name FLSRs
 #' @aliases FLSRs-class FLSRs FLSRs,ANY-method
 #' FLSRs,missing-method FLSRs,list-method
+#' @aliases names,FLSRs-method lock,FLSRs-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
@@ -497,7 +498,7 @@ setMethod("FLSRs", signature(object="list"),
 #' @name as.FLSRs
 #'
 #' @author FLR Team, 2023.
-#' @seealso [FLSRs-class] [FLSRs-class] [as.FLSR()]
+#' @seealso [FLSRs-class] [FLSRs-class] \code{as.FLSR()}
 #' @keywords classes
 #' @examples
 #' data(ple4)

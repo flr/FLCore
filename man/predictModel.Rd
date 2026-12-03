@@ -5,6 +5,12 @@
 \alias{predictModel}
 \alias{predictModel-methods}
 \alias{predictModel-class}
+\alias{params,predictModel-method}
+\alias{params<-,predictModel,FLPar-method}
+\alias{model,predictModel-method}
+\alias{model<-,predictModel,formula-method}
+\alias{names,predictModel-method}
+\alias{lock,predictModel-method}
 \alias{predictModel,FLQuants,formula-method}
 \alias{predictModel,FLQuants,missing-method}
 \alias{predictModel,FLQuants,character-method}
@@ -24,6 +30,15 @@
 \S4method{predictModel}{FLQuants,list}(object, model, params = FLPar())
 
 \S4method{predictModel}{missing,ANY}(object, model, ...)
+}
+\arguments{
+\item{object}{An \code{FLQuants} object with the data used to evaluate the model.}
+
+\item{model}{The model, as a formula, function, character name or list of these.}
+
+\item{params}{An \code{FLPar} with the parameters of the model; defaults to an empty \code{FLPar()}.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \description{
 Object of the predictModel class are used in various FLR classes to allow

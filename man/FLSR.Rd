@@ -60,6 +60,11 @@ FLSR(model, ...)
 
 \S4method{FLSR}{missing}(model, ...)
 }
+\arguments{
+\item{model}{Model definition passed to \code{\link[=FLModel]{FLModel()}}, or missing for an empty object.}
+
+\item{...}{Further arguments passed to methods.}
+}
 \description{
 Class for stock-recruitment models.
 }

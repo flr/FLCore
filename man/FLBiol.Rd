@@ -22,6 +22,58 @@
 \alias{desc<-,FLBiol,character-method}
 \alias{range<-,FLBiol,numeric-method}
 \alias{FLBiolcpp-class}
+\alias{n,FLBiolcpp-method}
+\alias{n<-,FLBiolcpp,FLQuant-method}
+\alias{n<-,FLBiolcpp,numeric-method}
+\alias{m,FLBiolcpp-method}
+\alias{m<-,FLBiolcpp,FLQuant-method}
+\alias{m<-,FLBiolcpp,numeric-method}
+\alias{wt,FLBiolcpp-method}
+\alias{wt<-,FLBiolcpp,FLQuant-method}
+\alias{wt<-,FLBiolcpp,numeric-method}
+\alias{mat,FLBiolcpp-method}
+\alias{mat<-,FLBiolcpp,FLQuant-method}
+\alias{mat<-,FLBiolcpp,numeric-method}
+\alias{fec,FLBiolcpp-method}
+\alias{fec<-,FLBiolcpp,FLQuant-method}
+\alias{fec<-,FLBiolcpp,numeric-method}
+\alias{spwn,FLBiolcpp-method}
+\alias{spwn<-,FLBiolcpp,FLQuant-method}
+\alias{spwn<-,FLBiolcpp,numeric-method}
+\alias{srmodel,FLBiolcpp-method}
+\alias{srmodel<-,FLBiolcpp,character-method}
+\alias{srparams,FLBiolcpp-method}
+\alias{srparams<-,FLBiolcpp,FLQuant-method}
+\alias{srparams<-,FLBiolcpp,numeric-method}
+\alias{name,FLBiolcpp-method}
+\alias{name<-,FLBiolcpp,character-method}
+\alias{desc,FLBiolcpp-method}
+\alias{desc<-,FLBiolcpp,character-method}
+\alias{range,FLBiolcpp-method}
+\alias{n<-,FLBiol,numeric-method}
+\alias{m<-,FLBiol,numeric-method}
+\alias{wt<-,FLBiol,numeric-method}
+\alias{spwn<-,FLBiol,numeric-method}
+\alias{mat,FLBiol-method}
+\alias{mat<-,FLBiol,FLPar-method}
+\alias{mat<-,FLBiol,FLQuant-method}
+\alias{mat<-,FLBiol,FLQuants-method}
+\alias{mat<-,FLBiol,formula-method}
+\alias{mat<-,FLBiol,list-method}
+\alias{mat<-,FLBiol,predictModel-method}
+\alias{fec<-,FLBiol,FLPar-method}
+\alias{fec<-,FLBiol,FLQuants-method}
+\alias{fec<-,FLBiol,formula-method}
+\alias{fec<-,FLBiol,list-method}
+\alias{fec<-,FLBiol,predictModel-method}
+\alias{rec,FLBiol-method}
+\alias{rec<-,FLBiol,FLPar-method}
+\alias{rec<-,FLBiol,FLQuant-method}
+\alias{rec<-,FLBiol,FLQuants-method}
+\alias{rec<-,FLBiol,FLSR-method}
+\alias{rec<-,FLBiol,formula-method}
+\alias{rec<-,FLBiol,list-method}
+\alias{rec<-,FLBiol,predictModel-method}
 \alias{FLBiol,FLQuant-method}
 \alias{FLBiol,missing-method}
 \title{Class FLBiol}
@@ -80,7 +132,7 @@ for sizing but not stored in any slot.
 \section{Validity}{
  \describe{
 \item{Dimensions}{All FLQuant slots must have iters equal to 1 or 'n'.}
-\item{Iters}{The dimname for iter\link{1} should be '1'.}
+\item{Iters}{The dimname for iter\[1\] should be '1'.}
 \item{Dimnames}{The name of the quant dimension must be the same for all FLQuant slots.}
 }
 }
@@ -94,7 +146,7 @@ summary(ple4.biol)
 
 }
 \seealso{
-\link{as.FLBiol}, \link{as.FLSR}, \link[methods]{coerce}, \link[graphics]{plot}, \link{ssb} \link{catch.n,FLBiol-method}
+\code{as.FLBiol}, \code{as.FLSR}, \link[methods]{coerce}, \link[graphics]{plot}, \link{ssb} \code{catch.n}
 }
 \author{
 The FLR Team

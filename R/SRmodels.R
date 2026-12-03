@@ -28,7 +28,7 @@
 #' 
 #' Several functions to fit commonly-used SR models are available. They all use
 #' maximum likelihood to estimate the parameters through the method
-#' \code{\link{loglAR1}}.
+#' \code{loglAR1}.
 #'
 #' \itemize{
 #' \item ricker: Ricker stock-recruitment model fit: \deqn{R = a S e^{-b
@@ -124,14 +124,11 @@
 #' ricker.ar1 ricker.c.a ricker.c.b ricker.d ricker.sv Ricker.SV segreg
 #' shepherd shepherd.ar1 shepherd.d shepherd.d.ar1 shepherd.ndc
 #' shepherd.ndc.ar1 sv2ab
-#' @param rho Autoregression
-#' @param sigma2 Autoregression
-#' @param obs Observed values
-#' @param hat estimated values
-#' @param steepness Steepness.
-#' @param vbiomass Virgin biomass.
-#' @param spr0 Spawners per recruit at F=0, see \code{\link{spr0}}.
-#' @param model character vector with model name, either 'bevholt' or 'ricker'.
+#' @param ssf Spawning stock input, a numeric vector or matrix; `SF0` defaults to its first column.
+#' @param R0 Virgin recruitment.
+#' @param Sfrac Fraction defining the maximum survival relative to the unfished level.
+#' @param beta Exponent of the survival curve.
+#' @param SF0 Reference spawning stock, defaults to the first column of `ssf`.
 #' @author The FLR Team
 #' @seealso \linkS4class{FLSR}, \linkS4class{FLModel}
 #' @references Beverton, R.J.H. and Holt, S.J. (1957) On the dynamics of
@@ -730,31 +727,6 @@ setMethod('spr0', signature(ssb='FLQuant', rec='FLQuant', fbar='FLQuant'),
 )
 
 setMethod('spr0', signature(ssb='FLStock', rec='missing', fbar='missing'),
- function(ssb, nyears=3) {
-
-   return(spr0(ssb(ssb), rec(ssb), fbar(ssb)))
-    
-    ssb <- window(ssb, start=dims(ssb)$maxyear - nyears + 1)
-
-    nages <- dim(ssb)[1]
-    
-    # FLQuant for NPR0
-    npr0 <- stock.n(ssb)[,1,1,1,1]
-    npr0[1] <- 1
-
-    for(a in seq(2, nages)){
-      npr0[a] <- npr0[a - 1] * exp(-mean(m(ssb)[a - 1, ]))
-    }
-
-    # ADD with plusgroup
-    npr0[nages] = npr0[nages] / (1 - exp(-mean(m(ssb)[nages, ])))
-    
-    return(quantSums(npr0 * exp(-(apply(m(ssb), 1, mean) * apply(m.spwn(ssb), 1, mean))) *
-  apply(stock.wt(ssb),1,mean) * apply(mat(ssb),1,mean)))
-  }
-)
-
-setMethod('spr0', signature(ssb='FLStock', rec='missing', fbar='missing'),
   function(ssb) {
 
     sr <- as.FLSR(ssb)
@@ -790,6 +762,8 @@ setMethod('rSq', signature(obs='FLQuant',hat='FLQuant'),
 ) # }}}
 
 # loglAR1 {{{
+#' @rdname loglAR1
+#' @aliases loglAR1,FLQuant,FLQuant-method
 setMethod('loglAR1', signature(obs='FLQuant', hat='FLQuant'),
   function(obs, hat, rho=0){
 
@@ -820,6 +794,8 @@ setMethod('loglAR1', signature(obs='FLQuant', hat='FLQuant'),
     return(res)}) 
 
 
+#' @rdname loglAR1
+#' @aliases loglAR1,numeric,numeric-method
 setMethod("loglAR1", signature(obs = "numeric", hat = "numeric"),
   function(obs, hat, rho = 0) 
   {

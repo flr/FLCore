@@ -2,9 +2,20 @@
 % Please edit documentation in R/FLQuant.R
 \name{residuals-FLQuant}
 \alias{residuals-FLQuant}
+\alias{residuals,FLQuant-method}
 \title{residuals}
 \usage{
 \S4method{residuals}{FLQuant}(object, fit, type = "log", ...)
+}
+\arguments{
+\item{object}{An \code{FLQuant} of observed values.}
+
+\item{fit}{An \code{FLQuant} of fitted values.}
+
+\item{type}{Type of residuals: one of \code{"log"} (default), \code{"logstandard"},
+\code{"standard"}, \code{"pearson"}, \code{"student"} or \code{"raw"}.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \description{
 residuals

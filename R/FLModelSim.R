@@ -21,11 +21,14 @@
 #' 
 #' Various fitting algorithms, similar to those present in the basic R packages,
 #' are currently available for \code{FLModelSim}, including \code{\link{fmle}},
-#' \code{\link{nls-FLCore}} and \code{\link[stats]{glm}}.
+#' \code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 #' 
 #' @name FLModelSim
 #' @aliases FLModelSim-class FLModelSim FLModelSim-methods FLModelSim,formula-method
 #' FLModelSim,missing-method FLModelSim,character-method FLModelSim,function-method
+#' @aliases model,FLModelSim-method model<-,FLModelSim,formula-method params,FLModelSim-method
+#' @aliases params<-,FLModelSim,FLPar-method vcov,FLModelSim-method vcov<-,FLModelSim,array-method
+#' @aliases distr,FLModelSim-method distr<-,FLModelSim,character-method
 #' @docType class
 #' @section Slots: \describe{
 #' \item{params}{Estimated parameter values. \code{FLPar}.}
@@ -102,6 +105,8 @@ setMethod("FLModelSim", signature(object="missing"),
 ) # }}}
 
 # mvrnorm {{{
+#' @rdname mvrnorm
+#' @aliases mvrnorm,numeric,FLModelSim,missing,missing,missing,missing-method
 setMethod("mvrnorm", signature(n="numeric", mu="FLModelSim", Sigma="missing",
 	tol="missing", empirical="missing", EISPACK="missing"),
 	function(n, mu) {
@@ -129,6 +134,8 @@ setMethod("mvrnorm", signature(n="numeric", mu="FLModelSim", Sigma="missing",
 	}
 )
 
+#' @rdname mvrnorm
+#' @aliases mvrnorm,FLModelSim,missing,missing,missing,missing,missing-method
 setMethod("mvrnorm", signature(n="FLModelSim", mu="missing", Sigma="missing",
 	tol="missing", empirical="missing", EISPACK="missing"),
 	function(n) {

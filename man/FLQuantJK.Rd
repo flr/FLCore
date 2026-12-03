@@ -4,6 +4,8 @@
 \name{FLQuantJK}
 \alias{FLQuantJK}
 \alias{FLQuantJK-class}
+\alias{units,FLQuantJK-method}
+\alias{units<-,FLQuantJK,character-method}
 \alias{FLQuantJK,ANY-method}
 \alias{orig,FLQuantJK-method}
 \alias{orig,FLQuants-method}
@@ -18,7 +20,7 @@
 \arguments{
 \item{object}{Input numeric object}
 
-\item{...}{Additonal arguments}
+\item{orig}{Original object being jackknifed.}
 }
 \description{
 This extended FLQuant class holds both a jackknifed FLQuant, one in which each

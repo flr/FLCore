@@ -1,9 +1,9 @@
 citHeader("To cite FLCore or FLR in a publication, please use:")
 
-citEntry(
-  entry="Article",
+bibentry(
+  bibtype="Article",
   title="FLR: an open-source framework for the evaluation and development of management strategies",
-  author=personList(person("L.T.", "Kell"),
+  author=c(person("L.T.", "Kell"),
     person("I.", "Mosqueira"),
     person("P.", "Grosjean"),
     person("J-M.", "Fromentin"),

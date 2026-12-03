@@ -25,7 +25,7 @@ innovations. Recycled to length \code{n} if necessary.}
 \item{sdlog}{Numeric. Standard deviation(s) of the normal (log)
 distribution for the innovations. Recycled to length \code{n} if necessary.}
 
-\item{rho}{Numeric. AR(1) autocorrelation parameter(s) in \link{-1, 1}.
+\item{rho}{Numeric. AR(1) autocorrelation parameter(s) in \[-1, 1\].
 Recycled to length \code{n} if necessary.}
 
 \item{years}{Integer or character vector. Years (time dimension) for the
@@ -83,7 +83,7 @@ rlnormar1(n = 3, sdlog = c(0.5, 1, 1.5), rho = 0.3, years = 1990:1994)
 Thorson, J. T. Predicting recruitment density dependence and intrinsic growth rate for all fishes worldwide using a data-integrated life-history model. Fish Fish. 2020; 21: 237– 251. https://doi-org.ezproxy.library.wur.nl/10.1111/faf.12427
 }
 \seealso{
-\link{rlnorm}
+\link[stats]{rlnorm}
 }
 \author{
 The FLR Team

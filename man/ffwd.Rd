@@ -32,7 +32,7 @@ run <- ffwd(ple4, sr=sr, fbar=FLQuant(0.21, dimnames=list(year=1958:2017)))
 plot(run)
 }
 \seealso{
-\link{fwd}
+\link[=ffwd]{fwd}
 }
 \author{
 Iago MOSQUEIRA (MWR), Henning WINKEL (JRC).

@@ -12,6 +12,8 @@ slim(object, ...)
 }
 \arguments{
 \item{object}{A complex \strong{FLR} object to slim down.}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 An object of the same class as the input.

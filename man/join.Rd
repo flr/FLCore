@@ -16,6 +16,8 @@ join(x, y, ...)
 \item{x}{An object to join}
 
 \item{y}{An object to join}
+
+\item{...}{Further arguments passed to methods.}
 }
 \value{
 A single object

@@ -11,6 +11,7 @@ invisible(createFLAccesors("FLIndex", exclude=c('name', 'desc', 'range', 'effort
 
 #' @rdname FLIndex
 #' @aliases FLIndex,FLQuant-method
+#' @param plusgroup Age at which the plus group starts. Defaults to the maximum age of `object`.
 setMethod('FLIndex', signature(object='FLQuant'),
   function(object, plusgroup=dims(object)$max, ...)
   {
@@ -286,6 +287,8 @@ plotInternalConsistency <-  function(idx,log.scales=TRUE,
 }   # }}}
 
 # expand  {{{
+#' @rdname expand
+#' @aliases expand,FLIndex-method
 setMethod('expand', signature(x='FLIndex'),
   function(x, ...)
   {

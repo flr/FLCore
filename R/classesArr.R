@@ -21,6 +21,7 @@
 #' \item{Dimensions:}{Array must have 6 dimensions}
 #' \item{Content:}{Array must be of class \code{numeric}}
 #' }
+#' @param x An input object
 #' @author The FLR Team
 #' @seealso \code{\linkS4class{FLQuant}}, \code{\linkS4class{FLCohort}}
 #' @keywords classes
@@ -66,6 +67,7 @@ setClass("FLArray",	representation("array"),
 #' 
 #' @name FLQuant
 #' @aliases FLQuant-class FLQuant FLQuant-methods
+#' @aliases units,FLQuant-method units<-,FLQuant,character-method
 #' FLQuant,FLQuant-method
 #' @family FLCoreClasses
 #' @docType class
@@ -183,6 +185,7 @@ setClass("FLQuant",
 #' 
 #' @name FLQuantPoint
 #' @aliases FLQuantPoint-class FLQuantPoint FLQuantPoint-methods
+#' @aliases n<-,FLQuantPoint,ANY-method units,FLQuantPoint-method units<-,FLQuantPoint,character-method
 #' FLQuantPoint,FLQuant-method
 #' mean,FLQuantPoint-method mean<-,FLQuantPoint,FLQuant-method
 #' median,FLQuantPoint-method median<-,FLQuantPoint,FLQuant-method
@@ -194,6 +197,7 @@ setClass("FLQuant",
 #' @section Slots: \describe{
 #'  \item{.Data}{The main array holding the computed statistics. \code{array}.}
 #'  \item{units}{Units of measurement. \code{character}.}
+#'  \item{n}{Number of iterations of the original \code{FLQuant}. \code{numeric}.}
 #' }
 #' @section Accesors: \describe{
 #'  \item{mean,mean<-:}{'mean' element on 6th dimension, arithmetic mean.}
@@ -264,6 +268,10 @@ setClass("FLQuantPoint",
 #' @docType class
 #' @rdname FLQuantDistr
 #' @aliases FLQuantDistr-class
+#' @aliases var,FLQuantDistr-method var<-,FLQuantDistr,FLArray-method distr,FLQuantDistr-method
+#' @aliases distr<-,FLQuantDistr,character-method units,FLQuantDistr-method units<-,FLQuantDistr,character-method
+#' @aliases +,FLQuantDistr,FLArray-method -,FLQuantDistr,FLArray-method *,FLQuantDistr,FLArray-method /,FLQuantDistr,FLArray-method
+#' @aliases +,FLQuantDistr,FLQuantDistr-method -,FLQuantDistr,FLQuantDistr-method *,FLQuantDistr,FLQuantDistr-method
 #' @section Slots:
 #'     \describe{
 #'     \item{.Data}{Unnamed slot for storing the mean (or other measure of
@@ -361,6 +369,7 @@ setClass("FLQuantDistr",
 #' @name FLQuantJK
 #' @docType class
 #' @aliases FLQuantJK-class
+#' @aliases units,FLQuantJK-method units<-,FLQuantJK,character-method
 #'
 #' @section Slots:
 #'     \describe{
@@ -391,7 +400,6 @@ setClass("FLQuantDistr",
 #' Objects of this class must be constructed from an \linkS4class{FLQuant} that
 #' is to be jackknifed, through the \code{\link{jackknife}} method.
 #' @param object Input numeric object
-#' @param ... Additonal arguments
 #'
 #' @section Methods:
 #' All methods defined for the \linkS4class{FLQuant} class are available, but
@@ -434,15 +442,16 @@ setClass("FLQuantJK",
 #' 
 #' @name FLCohort
 #' @aliases FLCohort FLCohort-class FLCohort-methods
+#' @aliases units,FLCohort-method units<-,FLCohort,character-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{Internal S4 data representation.
 #' \code{array}.} \item{units}{The data units in some understandable metric.
 #' \code{character}} }
 #' @author The FLR Team
-#' @seealso \link{[}, \link{as.data.frame}, \link{bubbles}, \link{ccplot},
-#' \link{FLCohort,FLQuant-method}, \link{flc2flq}, \link[graphics]{plot},
-#' \link{quant}, \link{trim}, \link{units},
-#' \link{units<-,FLCohort,character-method}, \link[lattice]{xyplot},
+#' @seealso \link[base]{[}, \link[base]{as.data.frame}, \link{bubbles}, \code{ccplot},
+#' \link{FLCohort,FLQuant-method}, \code{flc2flq}, \link[graphics]{plot},
+#' \link{quant}, \link{trim}, \link[base]{units},
+#' \code{units<-}, \link[lattice]{xyplot},
 #' \link[base]{array}
 #' @keywords classes
 #' @examples
@@ -489,10 +498,12 @@ setClass("FLCohort",
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{Describe slot. \code{array}.}
 #' \item{units}{Units of measurement. \code{character}.} }
+#' @param x An object of class `FLPar`.
+#' @param value Units of measurement, as a character string.
 #' @author The FLR Team
 #' @seealso \link[base]{[}, \link[base]{[<-}, \link[base]{as.data.frame},
 #' \link[lattice]{densityplot}, \link[lattice]{histogram}, \link{iter},
-#' \link{iter<-}, \link[base]{mean}, \link[stats]{median},
+#' \code{iter<-}, \link[base]{mean}, \link[stats]{median},
 #' \link[graphics]{plot}, \link[lattice]{splom}, \link[base]{summary},
 #' \link{units,FLPar-method}, \link{units<-,FLPar,character-method},
 #' \link[stats]{var}
@@ -534,6 +545,7 @@ setClass('FLPar', representation('array', units='character'),
 #'
 #' @name FLParJK
 #' @aliases FLParJK-class FLParJK
+#' @aliases units,FLParJK-method units<-,FLParJK,character-method
 #' @docType class
 #' @md
 #' @slot .Data Jackknifed object, `FLPar`.
