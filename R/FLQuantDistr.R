@@ -4,18 +4,8 @@
 # Copyright 2003-2016 FLR Team. Distributed under the GPL 2 or later
 # Maintainer: Iago Mosqueira, EC JRC G03
 
-#' @aliases FLQuantDistr,ANY,ANY-method
-setMethod("FLQuantDistr", signature(object="ANY", var="ANY"),
-	function(object, var, ...) {
 
-		# object
-		object <- FLQuant(object)
-		# var
-		var <- FLQuant(var)
-
-		return(FLQuantDistr(object=object, var=var, ...))
-	}
-)
+# FLQuantDistr {{{
 
 #' @rdname FLQuantDistr
 #' @aliases FLQuantDistr,FLQuant,FLQuant-method
@@ -32,7 +22,22 @@ setMethod("FLQuantDistr", signature(object="FLQuant", var="FLQuant"),
     
     return(res)
 	}
-) # }}}
+)
+
+#' @aliases FLQuantDistr,ANY,ANY-method
+setMethod("FLQuantDistr", signature(object="ANY", var="ANY"),
+	function(object, var, ...) {
+
+		# object
+		object <- FLQuant(object)
+		# var
+		var <- FLQuant(var)
+
+		return(FLQuantDistr(object=object, var=var, ...))
+	}
+)
+
+# }}}
 
 ## show     {{{
 # TODO show median(var) or [lowq-uppq]
