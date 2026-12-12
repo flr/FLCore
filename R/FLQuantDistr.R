@@ -204,7 +204,7 @@ setMethod("-",
 			stop("Operation only defined for distr='norm' or 'lnorm'")
 		}
 		e1@.Data <- e1@.Data - e2@.Data
-		units(e1) <- uom('+', units(e1), units(e2))
+		units(e1) <- uom('-', units(e1), units(e2))
 		
 		return(e1)
 	}
