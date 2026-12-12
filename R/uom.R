@@ -64,7 +64,7 @@ uomTable <- array('NA', dimnames=list(op=c('*', '/', '+', '-'),
 # numeric unit +/- previous, a + b
 for(i in seq(length(uoms))) {
   uomTable['+', i, -i] <- paste(uoms[i], '+', uoms[-i])
-  uomTable['-', i, -i] <- paste(uoms[i], '+', uoms[-i])
+  uomTable['-', i, -i] <- paste(uoms[i], '-', uoms[-i])
 }
 
 # N +- N = N
@@ -281,7 +281,7 @@ uomTable['*', c('1000', '1e3', '10^3', '1e+03'), c('EUR', 'eur', '\u20AC')] <- '
 uomTable['*', c('USD', 'usd', '\u0024'), c('1000', '1e3', '10^3', '1e+03')] <- '1000 USD'
 uomTable['*', c('1000', '1e3', '10^3', '1e+03'), c('USD', 'usd', '\u0024')] <- '1000 USD'
 
-# TODO Check if this is OK
+# IF NA
 uomTable['+', 'NA',] <- uoms
 uomTable['+', , 'NA'] <- uoms
 uomTable['-', 'NA',] <- uoms
