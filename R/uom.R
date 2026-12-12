@@ -346,6 +346,16 @@ uom <- function(op, u1, u2) {
   u <- trimws(c(u1, u2))
 	idx <- match(u, uoms)
 
+  # SET op for %^% operators
+  if(op == "%*%")
+    op <- "*"
+  if(op == "%/%")
+    op <- "/"
+  if(op == "%+%")
+    op <- "+"
+  if(op == "%-%")
+    op <- "-"
+
   # PARSE and SOLVE if '/' in u and op = '*'
   if(any(grepl("/", u)) && op == "*") {
     
