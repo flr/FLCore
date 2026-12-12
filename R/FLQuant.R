@@ -519,6 +519,11 @@ setMethod("ages", signature(object="FLQuant"),
 # }}}
 
 # is.FLQuant       {{{
+#' @rdname FLQuant
+#' Returns TRUE if object is of class `FLQuant`, FALSE otherwise.
+#' @examples
+#' is.FLQuant(FLQuant())
+
 is.FLQuant  <-  function(x)
 return(is(x, "FLQuant"))
 # }}}
@@ -1818,6 +1823,9 @@ setMethod("harvest", signature(object="FLQuant", catch="FLQuant"),
 ) # }}}
 
 # knit_print.FLQuant{{{
+#' @rdname FLQuant
+#' @details
+#' The `knit_print` method is used to control how an `FLQuant` is printed in a knitr document. It prints the first and last 5 years of the `FLQuant`, and if there are more than 10 years, it indicates how many years are not shown.
 knit_print.FLQuant <- function(object, options, cols=5, inline=FALSE) {
 
     # dims

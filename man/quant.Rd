@@ -6,6 +6,7 @@
 \alias{quant-methods}
 \alias{quant,FLArray-method}
 \alias{quant<-,FLArray,character-method}
+\alias{setquant}
 \title{Method quant}
 \usage{
 quant(object, ...)
@@ -13,6 +14,8 @@ quant(object, ...)
 \S4method{quant}{FLArray}(object)
 
 \S4method{quant}{FLArray,character}(object) <- value
+
+setquant(x, value)
 }
 \arguments{
 \item{object}{An object of any FLArray-based class.}

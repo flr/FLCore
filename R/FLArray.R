@@ -100,7 +100,7 @@ setMethod("quant<-", signature(object="FLArray", value='character'),
 ) # }}}
 
 # setquant {{{
-#' @rdname quant-FLCore
+#' @rdname quant
 setquant <- function(x, value) {
   quant(x) <- value
   return(x)

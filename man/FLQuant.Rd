@@ -12,6 +12,7 @@
 \alias{FLQuant,vector-method}
 \alias{FLQuant,array-method}
 \alias{FLQuant,matrix-method}
+\alias{knit_print.FLQuant}
 \title{FLQuant class for numerical data}
 \usage{
 FLQuant(object, ...)
@@ -56,6 +57,8 @@ FLQuant(object, ...)
   fill.iter = TRUE,
   dim = attributes(object)[["dim"]]
 )
+
+knit_print.FLQuant(object, options, cols = 5, inline = FALSE)
 }
 \arguments{
 \item{object}{Input numeric object}
@@ -94,6 +97,8 @@ obtained through bootstrap, simulation or Bayesian analysis.
 In addition, \code{FLQuant} objects contain a \code{units} attribute, of
 class \code{\link[base]{character}}, intended to contain the units of
 measurement relevant to the data.
+
+The \code{knit_print} method is used to control how an \code{FLQuant} is printed in a knitr document. It prints the first and last 5 years of the \code{FLQuant}, and if there are more than 10 years, it indicates how many years are not shown.
 }
 \section{Slots}{
  \describe{

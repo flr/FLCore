@@ -11,6 +11,9 @@ globalVariables(c("qname"))
 setGeneric("AIC", useAsDefault = stats::AIC)
 setGeneric("append", useAsDefault = append)
 setGeneric("apply", useAsDefault = apply)
+
+# as.data.frame {{{
+
 #' Convert FLR objects to data frames
 #'
 #' Converts FLR objects, such as `FLQuant`, `FLQuants`, `FLPar` or `FLComp`, to
@@ -43,6 +46,8 @@ setGeneric("apply", useAsDefault = apply)
 #' @keywords methods
 #' @md
 setGeneric("as.data.frame", useAsDefault = as.data.frame)
+# }}}
+
 setGeneric("barchart", useAsDefault = lattice::barchart)
 setGeneric("bwplot", useAsDefault = lattice::bwplot)
 setGeneric("coef", useAsDefault = coef)
