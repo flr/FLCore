@@ -1,6 +1,6 @@
 Package: FLCore
 Title: Core Package of FLR, Fisheries Modelling in R
-Version: 2.6.34.9003
+Version: 2.6.34.9004
 Authors@R: c(
   person("Iago", "Mosqueira", email = "iago.mosqueira@wur.nl",
     role = "cre", comment=c(c(ORCID = "0000-0002-3252-0591"))),
@@ -29,10 +29,12 @@ Imports:
 Suggests:
   testthat,
   rlang,
-  hedgehog
+  hedgehog,
+  knitr
 URL: https://flrproject.org/FLCore/
 BugReports: https://github.com/flr/FLCore/issues
 Collate:
+  'FLCore.R'
   'genericMethods.R'
   'uom.R'
   'spread.R'
