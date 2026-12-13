@@ -140,6 +140,9 @@ uomTable['*', nums[-c(1, 11, 21, 31, 2, 12, 22, 32, 3, 13, 23, 33, 4, 14, 24, 34
 # U / U = ""
 diag(uomTable['/', puoms, puoms]) <- ""
 
+# U / 1 = U
+uomTable["/", puoms, c("1", "10^0", "1e0", "1e+00")] <- uoms[puoms]
+
 # Equivalent numbers
 diag(uomTable['/', 1:10, 11:20]) <- ""
 diag(uomTable['/', 1:10, 21:30]) <- ""
@@ -185,34 +188,34 @@ uomTable[c('/', '*'), puoms, nu] <- uoms
 uomTable[c('/', '*'), nu, puoms] <- uoms
 
 # g * 1000 = kg
-uomTable['*', 'g', c('1000', '1e3', '10^3')] <- 'kg'
-uomTable['*', c('1000', '1e3', '10^3'), 'g'] <- 'kg'
+uomTable["*", "g", c("1000", "1e3", "10^3", "1e+03")] <- "kg"
+uomTable["*", c("1000", "1e3", "10^3", "1e+03"), "g"] <- "kg"
 
 # g * 1e6 = t
-uomTable['*', 'g', c('1000000', '1e6', '10^6')] <- 't'
-uomTable['*', c('1000000', '1e6', '10^6'), 'g'] <- 't'
+uomTable["*", "g", c("1000000", "1e6", "10^6", "1e+06")] <- "t"
+uomTable["*", c("1000000", "1e6", "10^6", "1e+06"), "g"] <- "t"
 
 # kg * 1000 = t
-uomTable['*', 'kg', c('1000', '1e3', '10^3')] <- 't'
-uomTable['*', c('1000', '1e3', '10^3'), 'kg'] <- 't'
+uomTable["*", "kg", c("1000", "1e3", "10^3", "1e+03")] <- "t"
+uomTable["*", c("1000", "1e3", "10^3", "1e+03"), "kg"] <- "t"
 
 # kg / 1000 = g
-uomTable['/', 'kg', c('1000', '1e3', '10^3', 'thousands')] <- 'g'
+uomTable["/", "kg", c("1000", "1e3", "10^3", "1e+03", "thousands")] <- "g"
 
 # t / 1000 = kg
-uomTable['/', 't', c('1000', '1e3', '10^3', 'thousands')] <- 'kg'
+uomTable["/", "t", c("1000", "1e3", "10^3", "1e+03", "thousands")] <- "kg"
 
-# kg * 100 = kg*100
-uomTable['*', 'kg', c('100', '1e2', '10^2')] <- 'kg * 100'
-uomTable['*', c('100', '1e2', '10^2'), 'kg'] <- 'kg * 100'
+# kg * 100
+uomTable["*", "kg", c("100", "1e2", "10^2", "1e+02")] <- "kg * 100"
+uomTable["*", c("100", "1e2", "10^2", "1e+02"), "kg"] <- "kg * 100"
 
-# kg * 10 = kg*10
-uomTable['*', 'kg', c('10', '1e1', '10^1')] <- 'kg * 10'
-uomTable['*', c('10', '1e1', '10^1'), 'kg'] <- 'kg * 10'
+# kg * 10
+uomTable["*", "kg", c("10", "1e1", "10^1", "1e+01")] <- "kg * 10"
+uomTable["*", c("10", "1e1", "10^1", "1e+01"), "kg"] <- "kg * 10"
 
-# kg * 1 = kg
-uomTable['*', 'kg', c('1', '1e0', '10^0')] <- 'kg'
-uomTable['*', c('1', '1e0', '10^0'), 'kg'] <- 'kg'
+# kg * 1
+uomTable["*", "kg", c("1", "1e0", "10^0", "1e+00")] <- "kg"
+uomTable["*", c("1", "1e0", "10^0", "1e+00"), "kg"] <- "kg"
 
 # kg * Numbers = t * Numbers/1000
 uomTable['*', 'kg', c('10000', '1e4', '10^4', '1e+04')] <- 't * 10'

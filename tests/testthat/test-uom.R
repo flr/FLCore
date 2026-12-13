@@ -58,6 +58,21 @@ test_that("", {
 
 })
 
+test_that("scientific spellings use the mass conversion rules", {
+  expect_identical(uom("*", "g", "1e+03"), "kg")
+  expect_identical(uom("*", "1e+03", "g"), "kg")
+  expect_identical(uom("*", "g", "1e+06"), "t")
+
+  expect_identical(uom("*", "kg", "1e+03"), "t")
+  expect_identical(uom("*", "1e+03", "kg"), "t")
+  expect_identical(uom("/", "kg", "1e+03"), "g")
+  expect_identical(uom("/", "t", "1e+03"), "kg")
+
+  expect_identical(uom("*", "kg", "1e+02"), "kg * 100")
+  expect_identical(uom("*", "1e+01", "kg"), "kg * 10")
+  expect_identical(uom("*", "kg", "1e+00"), "kg")
+  expect_identical(uom("/", "kg", "1e+00"), "kg")
+})
 
 # ---
 
@@ -78,3 +93,5 @@ FLQuant(2, units="EUR") + FLQuant(3, units="EUR / boat") * FLQuant(4, units="boa
 FLQuant(2, units="EUR") + FLQuant(3, units="EUR/boat") * FLQuant(4, units="boat")
 
 FLQuant(2, units="EUR / crew") * FLQuant(3, units="crew") + FLQuant(0.5, units="") * FLQuant(1200, units="EUR")
+
+

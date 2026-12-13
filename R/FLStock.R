@@ -688,13 +688,14 @@ setMethod("ssf", signature(object="FLStock"),
 		uns <- units(harvest(object))
 
 		if(uns == 'f') {
-			return(quantSums(stock.n(object) * exp(-(harvest(object) * harvest.spwn(object) +
-				m(object) * m.spwn(object))) * mat(object)))
+			return(setunits(quantSums(stock.n(object) *
+        exp(-(harvest(object) * harvest.spwn(object) +
+				m(object) * m.spwn(object))) * mat(object)), units(stock.n(object))))
 
 		} else if(uns == 'hr') {
-			return(quantSums(stock.n(object) * mat(object) *
+			return(setunits(quantSums(stock.n(object) * mat(object) *
 				(1 - harvest(object) * harvest.spwn(object)) *
-				exp(-m(object) * m.spwn(object))))
+				exp(-m(object) * m.spwn(object))), units(stock.n(object))))
   	} else {
 		stop("Correct units (f or hr) not specified in the harvest slot")
 		}
