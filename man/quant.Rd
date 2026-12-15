@@ -23,6 +23,8 @@ setquant(x, value)
 \item{...}{Further arguments passed to methods.}
 
 \item{value}{New name for the first dimension, as a character string.}
+
+\item{x}{FLQuant or FLPar object to modifty}
 }
 \description{
 Function to get or set the name of the first dimension (quant) in an object

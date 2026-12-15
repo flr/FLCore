@@ -1823,47 +1823,74 @@ setMethod("harvest", signature(object="FLQuant", catch="FLQuant"),
 ) # }}}
 
 # knit_print.FLQuant{{{
+
 #' @rdname FLQuant
 #' @details
-#' The `knit_print` method is used to control how an `FLQuant` is printed in a knitr document. It prints the first and last 5 years of the `FLQuant`, and if there are more than 10 years, it indicates how many years are not shown.
-knit_print.FLQuant <- function(object, options, cols=5, inline=FALSE) {
+#' The `knit_print` method controls how an `FLQuant` is printed in a knitr
+#' document. If the object has more than `2 * cols` years, only the first and
+#' last `cols` years are printed, with a line in between indicating how many
+#' years are not shown. Otherwise the whole object is printed. When the object
+#' has more than one iter, each cell is summarised as `median (mad)` across
+#' iters, and the number of iters is printed above the table.
+#'
+#' @param x An `FLQuant` object.
+#' @param options List of knitr chunk options. Currently unused, but required
+#'   by the knitr `knit_print` interface.
+#' @param cols Number of years to show at each end of the time axis. Default 5.
+#' @param inline Logical. If `TRUE`, objects short enough to be printed in full
+#'   are printed as a plain vector (`c(object)`) instead of the full `FLQuant`
+#'   layout. Ignored when years are truncated. Default `FALSE`.
+#'
+#' @return Called for its side effect of printing; see the note on return values below.
 
-    # dims
-    do <- dim(object)
+knit_print.FLQuant <- function(x, options, cols=5, inline=FALSE, ...) {
 
-    # More year than cols * 2
-    if(do[2] > (cols * 2)) {
-      scols <- 1:cols
-      ecols <- dimnames(object)[[2]][(do[2]-cols+1):do[2]]
+  do <- dim(x)
+  nit <- do[6]
 
-      x1 <- object[,scols]
-      x2 <- object[,ecols]
-
-      if(dim(object)[6] != 1)
-        cat("iters: ", dim(object)[6],"\n\n")
-
-      if(dim(object)[6] > 1) {
-        x1v1 <- apply(x1@.Data, 1:5, median, na.rm=TRUE)
-        x1v2 <- apply(x1@.Data, 1:5, mad, na.rm=TRUE)   
-        x1v3 <- paste(format(x1v1,digits=5),"(", format(x1v2, digits=3), ")", sep="")
-        x2v1 <- apply(x1@.Data, 1:5, median, na.rm=TRUE)
-        x2v2 <- apply(x1@.Data, 1:5, mad, na.rm=TRUE)   
-        x2v3 <- paste(format(x1v1,digits=5),"(", format(x1v2, digits=3), ")", sep="")
-      } else {
-        x1v3 <- format(x1,digits=5)
-        x2v3 <- format(x2,digits=5)
-      }
-    
-      print(array(x1v3, dim=dim(x1)[1:5], dimnames=dimnames(x1)[1:5]), quote=FALSE)
-      cat("      [ ... ", do[2] - cols*2,"years]\n\n")
-      print(array(x2v3, dim=dim(x2)[1:2], dimnames=dimnames(x2)[1:2]), quote=FALSE)
+  # summarise one block of years: median (mad) across iters, or plain format
+  summ <- function(y) {
+    if(nit > 1) {
+      med <- apply(y@.Data, 1:5, median, na.rm=TRUE)
+      dev <- apply(y@.Data, 1:5, mad, na.rm=TRUE)
+      v <- paste0(format(med, digits=5), " (", format(dev, digits=3), ")")
     } else {
-      if(inline)
-        print(c(object))
-      else
-        print(object)
+      v <- format(y@.Data, digits=5)
     }
-} # }}}
+    array(v, dim=dim(y)[1:5], dimnames=dimnames(y)[1:5])
+  }
+
+  txt <- capture.output({
+
+    if(do[2] > (cols * 2)) {
+
+      x1 <- x[, 1:cols]
+      x2 <- x[, (do[2] - cols + 1):do[2]]
+
+      if(nit > 1)
+        cat("iters: ", nit, " (cells are median (mad))\n\n", sep="")
+
+      print(summ(x1), quote=FALSE)
+      cat("      [ ... ", do[2] - cols * 2, " years]\n\n", sep="")
+      print(summ(x2), quote=FALSE)
+
+    } else {
+
+      if(inline) {
+        return(knitr::asis_output(
+          paste(format(c(x), digits=5), collapse=" ")))
+      }
+      else
+        print(x)
+    }
+  })
+
+  # FENCE to keep monospaced layout
+  knitr::asis_output(paste0("```\n", paste(txt, collapse="\n"), "\n```\n"))
+}
+
+
+# }}}
 
 # filldimnames       {{{
 filldimnames <- function(dnames, dim=rep(1,6), iter=1) {

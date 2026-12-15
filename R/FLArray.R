@@ -101,6 +101,7 @@ setMethod("quant<-", signature(object="FLArray", value='character'),
 
 # setquant {{{
 #' @rdname quant
+#' @param x FLQuant or FLPar object to modifty
 setquant <- function(x, value) {
   quant(x) <- value
   return(x)

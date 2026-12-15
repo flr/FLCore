@@ -58,7 +58,7 @@ FLQuant(object, ...)
   dim = attributes(object)[["dim"]]
 )
 
-knit_print.FLQuant(object, options, cols = 5, inline = FALSE)
+knit_print.FLQuant(x, options, cols = 5, inline = FALSE, ...)
 }
 \arguments{
 \item{object}{Input numeric object}
@@ -76,6 +76,20 @@ knit_print.FLQuant(object, options, cols = 5, inline = FALSE)
 \item{iter}{Number of iterations, i.e. length of the 6th dimension}
 
 \item{fill.iter}{Should iterations be filled with the same content as the first?}
+
+\item{x}{An \code{FLQuant} object.}
+
+\item{options}{List of knitr chunk options. Currently unused, but required
+by the knitr \code{knit_print} interface.}
+
+\item{cols}{Number of years to show at each end of the time axis. Default 5.}
+
+\item{inline}{Logical. If \code{TRUE}, objects short enough to be printed in full
+are printed as a plain vector (\code{c(object)}) instead of the full \code{FLQuant}
+layout. Ignored when years are truncated. Default \code{FALSE}.}
+}
+\value{
+Called for its side effect of printing; see the note on return values below.
 }
 \description{
 The \code{FLQuant} class is a six-dimensional \code{\link[base]{array}}
@@ -98,7 +112,12 @@ In addition, \code{FLQuant} objects contain a \code{units} attribute, of
 class \code{\link[base]{character}}, intended to contain the units of
 measurement relevant to the data.
 
-The \code{knit_print} method is used to control how an \code{FLQuant} is printed in a knitr document. It prints the first and last 5 years of the \code{FLQuant}, and if there are more than 10 years, it indicates how many years are not shown.
+The \code{knit_print} method controls how an \code{FLQuant} is printed in a knitr
+document. If the object has more than \code{2 * cols} years, only the first and
+last \code{cols} years are printed, with a line in between indicating how many
+years are not shown. Otherwise the whole object is printed. When the object
+has more than one iter, each cell is summarised as \code{median (mad)} across
+iters, and the number of iters is printed above the table.
 }
 \section{Slots}{
  \describe{
