@@ -84,9 +84,7 @@ by the knitr \code{knit_print} interface.}
 
 \item{cols}{Number of years to show at each end of the time axis. Default 5.}
 
-\item{inline}{Logical. If \code{TRUE}, objects short enough to be printed in full
-are printed as a plain vector (\code{c(object)}) instead of the full \code{FLQuant}
-layout. Ignored when years are truncated. Default \code{FALSE}.}
+\item{inline}{If TRUE, returns a single formatted value as plain text; errors if the object has more than one value across dims 1-5. Ignored when years are truncated. Default \code{FALSE}.}
 }
 \value{
 Called for its side effect of printing; see the note on return values below.

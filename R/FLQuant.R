@@ -1837,9 +1837,7 @@ setMethod("harvest", signature(object="FLQuant", catch="FLQuant"),
 #' @param options List of knitr chunk options. Currently unused, but required
 #'   by the knitr `knit_print` interface.
 #' @param cols Number of years to show at each end of the time axis. Default 5.
-#' @param inline Logical. If `TRUE`, objects short enough to be printed in full
-#'   are printed as a plain vector (`c(object)`) instead of the full `FLQuant`
-#'   layout. Ignored when years are truncated. Default `FALSE`.
+#' @param inline If TRUE, returns a single formatted value as plain text; errors if the object has more than one value across dims 1-5. Ignored when years are truncated. Default `FALSE`.
 #'
 #' @return Called for its side effect of printing; see the note on return values below.
 
@@ -1877,11 +1875,21 @@ knit_print.FLQuant <- function(x, options, cols=5, inline=FALSE, ...) {
     } else {
 
       if(inline) {
-        return(knitr::asis_output(
-          paste(format(c(x), digits=5), collapse=" ")))
-      }
-      else
+        if(prod(do[1:5]) != 1)
+          stop("inline output of an FLQuant needs a single value ",
+          "(dims 1-5 all equal to 1), got: ", paste(do[1:5], collapse="x"))
+
+        v <- c(x@.Data)
+        txt <- if(nit > 1)
+          paste0(format(median(v, na.rm=TRUE), digits=5),
+          " (", format(mad(v, na.rm=TRUE), digits=3), ")")
+        else
+          format(v, digits=5)
+
+        return(knitr::asis_output(txt))
+      } else {
         print(x)
+      }
     }
   })
 
