@@ -261,12 +261,6 @@ test_that("tsb: total stock biomass, no selectivity or maturity", {
   expect_equal(tsb(ple4), quantSums(stock.n(ple4) * stock.wt(ple4)))
 })
 
-test_that("ssb_next projects ssb one year beyond the last", {
-  res <- ssb_next(ple4)
-  expect_equal(tail(dimnames(res)$year, 1), "2018")
-  expect_true(all(is.finite(c(res))))
-})
-
 test_that("ssf: female spawning stock numbers", {
   expect_equal(ssf(ple4), quantSums(stock.n(ple4) * mat(ple4)))
 })

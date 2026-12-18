@@ -11,7 +11,6 @@
 \alias{vb,FLStock,missing-method}
 \alias{exb,FLStock-method}
 \alias{tsb,FLStock-method}
-\alias{ssb_next}
 \alias{biomass_end}
 \alias{biomass_spawn}
 \title{Biomass metrics for FLStock}
@@ -33,8 +32,6 @@ biomass_time(object, time, byage = FALSE, byunit = FALSE)
 \S4method{exb}{FLStock}(x, sel = catch.sel(x), wt = catch.wt(x), byage = FALSE, ...)
 
 \S4method{tsb}{FLStock}(object, time = m.spwn(object), byage = FALSE, byunit = FALSE, ...)
-
-ssb_next(x, fbar = 0, wts.nyears = 3, fbar.nyears = 3)
 
 biomass_end(x)
 
@@ -61,15 +58,6 @@ defaults to \code{m.spwn(object)}.}
 
 \item{wt}{Weight-at-age as an \linkS4class{FLQuant}. Defaults to
 \code{catch.wt(x)} in \code{exb}.}
-
-\item{fbar}{Assumed mean fishing mortality for the projected extra year in
-\code{ssb_next}. Default \code{0}.}
-
-\item{wts.nyears}{Number of years over which to average weights-at-age and
-maturity for the projected year in \code{ssb_next}. Default \code{3}.}
-
-\item{fbar.nyears}{Number of years over which to average selectivity, M and
-spawning fractions for the projected year in \code{ssb_next}. Default \code{3}.}
 }
 \value{
 An \linkS4class{FLQuant} with the requested biomass quantity.
@@ -95,11 +83,6 @@ weighting by maturity.}
 \item{\code{ssb_start}}{Spawning stock biomass at the \emph{start} of the
 time step (\code{ph = pm = 0}): no mortality applied, numbers weighted
 by maturity and stock weight only.}
-\item{\code{ssb_next}}{Projected SSB for the year immediately following
-the last year in the object, calculated from survivors and an assumed
-\code{fbar}. Weights-at-age and maturity are averaged over the last
-\code{wts.nyears} years; selectivity, M and spawning fractions over the
-last \code{fbar.nyears} years.}
 \item{\code{tsb}}{Total stock biomass (all ages, \code{sel = 1}) at the
 spawning fraction of the time step.}
 \item{\code{biomass_end}}{Total stock biomass at the end of the time step
@@ -124,9 +107,6 @@ ssb(ple4)
 # SSB at start and end of the time step
 ssb_start(ple4)
 ssb_end(ple4)
-
-# Projected SSB for year after last, assuming fbar = 0.3
-ssb_next(ple4, fbar = 0.3)
 
 # Total stock biomass
 tsb(ple4)

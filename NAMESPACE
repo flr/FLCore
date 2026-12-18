@@ -5,6 +5,7 @@ importFrom("iterators",
   "nextElem")
 
 importFrom("utils",
+  "capture.output",
   "combn",
   "head",
   "packageDescription",
@@ -228,7 +229,6 @@ export(
   "SRModelName",
   "SRNameCode",
   "ssb_end",
-  "ssb_next",
   "ssb_start",
   "ssb_time",
   "survivors",

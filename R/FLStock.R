@@ -131,11 +131,6 @@ is.FLStock <- function(x)
 #'   \item{\code{ssb_start}}{Spawning stock biomass at the \emph{start} of the
 #'     time step (\code{ph = pm = 0}): no mortality applied, numbers weighted
 #'     by maturity and stock weight only.}
-#'   \item{\code{ssb_next}}{Projected SSB for the year immediately following
-#'     the last year in the object, calculated from survivors and an assumed
-#'     \code{fbar}. Weights-at-age and maturity are averaged over the last
-#'     \code{wts.nyears} years; selectivity, M and spawning fractions over the
-#'     last \code{fbar.nyears} years.}
 #'   \item{\code{tsb}}{Total stock biomass (all ages, \code{sel = 1}) at the
 #'     spawning fraction of the time step.}
 #'   \item{\code{biomass_end}}{Total stock biomass at the end of the time step
@@ -163,12 +158,6 @@ is.FLStock <- function(x)
 #'   \code{catch.wt(x)} in \code{exb}.
 #' @param time Fraction of year at which biomass is evaluated in \code{tsb};
 #'   defaults to \code{m.spwn(object)}.
-#' @param fbar Assumed mean fishing mortality for the projected extra year in
-#'   \code{ssb_next}. Default \code{0}.
-#' @param wts.nyears Number of years over which to average weights-at-age and
-#'   maturity for the projected year in \code{ssb_next}. Default \code{3}.
-#' @param fbar.nyears Number of years over which to average selectivity, M and
-#'   spawning fractions for the projected year in \code{ssb_next}. Default \code{3}.
 #' @param ... Named slot–value pairs to temporarily override slots of
 #'   \code{object} before calculation (e.g. \code{m = 0.2}).
 #'
@@ -189,9 +178,6 @@ is.FLStock <- function(x)
 #' # SSB at start and end of the time step
 #' ssb_start(ple4)
 #' ssb_end(ple4)
-#'
-#' # Projected SSB for year after last, assuming fbar = 0.3
-#' ssb_next(ple4, fbar = 0.3)
 #'
 #' # Total stock biomass
 #' tsb(ple4)
@@ -390,66 +376,6 @@ setMethod("tsb", signature(object="FLStock"),
       byage=byage, byunit=byunit)
   }
 )
-
-# ssb_next
-#' @rdname biomass_metrics
-
-ssb_next <- function(x, fbar=0, wts.nyears=3, fbar.nyears=3) {
-
-  my <- dims(x)$maxyear
-  fages <- range(x, c("minfbar", "maxfbar"))
-  
-  # EXTEND slots and COMPUTE wts.nyears average for extra year
-
-  # mat
-  xmat <- window(mat(x)[,-1], end=my + 1)
-  xmat[, ac(my + 1)] <- yearMeans(xmat[, ac(seq(my - wts.nyears, my))])
-
-  # wt
-  xwt <- window(stock.wt(x)[,-1], end=my + 1)
-  xwt[, ac(my + 1)] <- yearMeans(xwt[, ac(seq(my - wts.nyears, my))])
-
-  # SOLVE for fmultiplier, returns harvest from fbar and catch.sel
-
-  if(fbar > 0) {
-
-    f <- function(i) {
-      abs(c(quantMeans(i * yearMeans(catch.sel(x)[ac(seq(fages[1], fages[2])),
-        ac(seq(my - fbar.nyears, my))])) - c(fbar)))
-    }
-
-    fmu <- optimise(f, c(fbar / 5, fbar * 5))$minimum
-
-  } else {
-
-    fmu <- 0
-  }
-  
-  # EXTEND slots and COMPUTE fbar.nyears average for extra year
-
-  # harvest
-  har <- window(harvest(x)[,-1], end=my + 1)
-  cs <- yearMeans(catch.sel(x)[, ac(seq(my - fbar.nyears + 1, my))])
-  har[, ac(my + 1)] <- cs %/% quantMeans(cs[ac(seq(fages[1], fages[2])),]) * fbar
-
-  # DEBUG
-  # har[, ac(my + 1)] <- yearMeans(catch.sel(x)[, ac(seq(my - fbar.nyears, my))]) * fmu
-  
-  # m
-  mn <- window(m(x)[,-1], end=my + 1)
-  mn[, ac(my + 1)] <- yearMeans(mn[, ac(seq(my - fbar.nyears, my))])
-
-  # m.spawn
-  ms <- window(m.spwn(x)[,-1], end=my + 1)
-  ms[, ac(my + 1)] <- yearMeans(ms[, ac(seq(my - fbar.nyears, my))])
-
-  # harvest.spawn
-  hs <- window(harvest.spwn(x)[,-1], end=my + 1)
-  hs[, ac(my + 1)] <- yearMeans(hs[, ac(seq(my - fbar.nyears, my))])
-
-  return(quantSums(survivors(x) * exp(- (har * hs) - (mn * ms)) * xwt * xmat))
-
-}
 
 # biomass_end
 #' @rdname biomass_metrics
