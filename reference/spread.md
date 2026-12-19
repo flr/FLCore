@@ -20,9 +20,18 @@ spread(object, names = NULL, FORCE = FALSE, verbose = FALSE)
   A named list or vector whose elements are to be loaded into the
   calling environment.
 
+- names:
+
+  Names of the elements of `object` to load; if `NULL` (default), all of
+  them are loaded.
+
 - FORCE:
 
   Should existing variable with matching names be redefined?
+
+- verbose:
+
+  Logical; if `TRUE`, a message lists the variables loaded.
 
 ## Value
 

@@ -34,6 +34,24 @@ summary(object, ...)
 summary(object)
 ```
 
+## Arguments
+
+- object:
+
+  An object of class `FLArray`.
+
+- .class:
+
+  Logical; if `TRUE` (default), the class of the object is shown.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- title:
+
+  Logical; if `TRUE` (default), the class name is printed as a title.
+
 ## Generic function
 
 summary(object)

@@ -9,6 +9,25 @@ residuals
 residuals(object, fit, type = "log", ...)
 ```
 
+## Arguments
+
+- object:
+
+  An `FLQuant` of observed values.
+
+- fit:
+
+  An `FLQuant` of fitted values.
+
+- type:
+
+  Type of residuals: one of `"log"` (default), `"logstandard"`,
+  `"standard"`, `"pearson"`, `"student"` or `"raw"`.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Examples
 
 ``` r

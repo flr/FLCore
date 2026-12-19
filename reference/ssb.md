@@ -22,6 +22,10 @@ ssb(object, ...)
 
   Object on which `ssb` is calculated or extracted.
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 An object, generally of class [`FLQuant`](FLQuant.md).

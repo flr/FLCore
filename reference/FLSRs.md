@@ -21,6 +21,17 @@ FLSRs(object, ...)
 FLSRs(object, ...)
 ```
 
+## Arguments
+
+- object:
+
+  An object from which the FLSRs is built, or missing for an empty
+  object.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Slots
 
 - .Data:

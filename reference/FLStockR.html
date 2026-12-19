@@ -11,7 +11,7 @@ stock depletion directly from the stock object."><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,12 +44,119 @@ stock depletion directly from the stock object.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">FLStockR</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">FLStockR</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStock'</span></span>
+<span><span class="fu">FLStockR</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'ANY'</span></span>
+<span><span class="fu">FLStockR</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'missing'</span></span>
+<span><span class="fu">FLStockR</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR'</span></span>
+<span><span class="fu">refpts</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR,FLPar'</span></span>
+<span><span class="fu">refpts</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR'</span></span>
+<span><span class="fu">sr</span><span class="op">(</span><span class="va">object</span>, slot <span class="op">=</span> <span class="st">"missing"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR,predictModel'</span></span>
+<span><span class="fu">sr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR,FLPar'</span></span>
+<span><span class="fu">sr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR,formula'</span></span>
+<span><span class="fu">sr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStockR,FLQuants'</span></span>
+<span><span class="fu">sr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>An object of class <code>FLStockR</code>, or an object from which it is built.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
+<dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
+<dd><p>Replacement value: an <code>FLPar</code> of reference points for <code>refpts&lt;-</code>, or for <code>sr&lt;-</code> a <code>predictModel</code>, an <code>FLPar</code> of parameters, a model <code>formula</code>, or <code>FLQuants</code> of values.</p></dd>
+
+
+<dt id="arg-slot">slot<a class="anchor" aria-label="anchor" href="#arg-slot"></a></dt>
+<dd><p>For <code>sr()</code>, name of a slot of the stock-recruitment <code>predictModel</code> to return; if missing, the whole <code>predictModel</code> is returned.</p></dd>
+
+</dl></div>
+    <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>
-    <p></p><dl><dt>.Data</dt>
+    <p></p><dl><dt>catch</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>catch.n</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>catch.wt</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>desc</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>discards</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>discards.n</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>discards.wt</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>harvest</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>harvest.spwn</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>landings</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>landings.n</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>landings.wt</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>m</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>m.spwn</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>mat</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>name</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>range</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>stock</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>stock.n</dt>
+<dd><p>Inherited from <code>FLStock</code>.</p></dd>
+
+<dt>stock.wt</dt>
 <dd><p>Inherited from <code>FLStock</code>.</p></dd>
 
 <dt>refpts</dt>
@@ -70,6 +177,35 @@ stock depletion directly from the stock object.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">object</span> <span class="op">&lt;-</span> <span class="fu">FLStockR</span><span class="op">(</span><span class="va">ple4</span>, refpts<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>BMSY<span class="op">=</span><span class="fl">150000</span>, SB0<span class="op">=</span><span class="fl">1.74e6</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  sr<span class="op">=</span><span class="fu"><a href="predictModel.html">predictModel</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">rec</span><span class="op">~</span><span class="va">a</span><span class="op">*</span><span class="va">ssb</span><span class="op">/</span><span class="op">(</span><span class="va">b</span><span class="op">+</span><span class="va">ssb</span><span class="op">)</span>, params<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">1155334</span>, b<span class="op">=</span><span class="fl">56040</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">stk</span> <span class="op">&lt;-</span> <span class="fu">FLStockR</span><span class="op">(</span><span class="va">ple4</span>, refpts<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>FMSY<span class="op">=</span><span class="fl">0.275</span>, SBMSY<span class="op">=</span><span class="fl">7.33e05</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  sr<span class="op">=</span><span class="fu"><a href="predictModel.html">predictModel</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">rec</span><span class="op">~</span><span class="va">a</span><span class="op">*</span><span class="va">ssb</span><span class="op">/</span><span class="op">(</span><span class="va">b</span><span class="op">+</span><span class="va">ssb</span><span class="op">)</span>, params<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>a<span class="op">=</span><span class="fl">1155334</span>, b<span class="op">=</span><span class="fl">56040</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">refpts</span><span class="op">(</span><span class="va">stk</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> An object of class "FLPar"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> params</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     FMSY    SBMSY </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2.75e-01 7.33e+05 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> units:  NA </span>
+<span class="r-in"><span><span class="co"># Objects can be constructed from individual slots</span></span></span>
+<span class="r-in"><span><span class="va">stkc</span> <span class="op">&lt;-</span> <span class="fu">FLStockR</span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, refpts<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>FMSY<span class="op">=</span><span class="fl">0.275</span>, SBMSY<span class="op">=</span><span class="fl">7.33e05</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">FLStockR</span><span class="op">(</span>catch.n<span class="op">=</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, refpts<span class="op">=</span><span class="fu"><a href="FLPar.html">FLPar</a></span><span class="op">(</span>FMSY<span class="op">=</span><span class="fl">0.21</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> An object of class "FLStockR"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Name:  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Description:  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Quant: age </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dims:  age 	year	unit	season	area	iter</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	10	61	1	1	1	1	</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Range:  min	max	pgroup	minyear	maxyear	minfbar	maxfbar </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	1	10	10	1957	2017	1	10	</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Metrics: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rec: NA - NA  (NA) </span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'harvest' slot has no units, must be 'f' or 'hr'</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ssb: NA - NA  (NA) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   catch: NA - NA  (NA) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   fbar: NA - NA  (NA) </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

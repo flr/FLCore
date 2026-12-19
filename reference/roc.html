@@ -33,7 +33,7 @@ while a value of 1 indicates perfect discrimination."><meta property="og:image" 
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -166,7 +166,7 @@ dimensions. Observations are ordered according to <code>ind</code> (respecting
 <span class="r-in"><span><span class="co"># OM 'reality' on stock status (fbar)</span></span></span>
 <span class="r-in"><span><span class="va">state</span> <span class="op">&lt;-</span> <span class="fu"><a href="fbar.html">fbar</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span><span class="op">[</span>, <span class="fu">ac</span><span class="op">(</span><span class="fl">1960</span><span class="op">:</span><span class="fl">2017</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="co"># Model estimates of F using catch curves</span></span></span>
-<span class="r-in"><span><span class="va">ind</span> <span class="op">&lt;-</span> <span class="fu"><a href="acc.html">acc</a></span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span><span class="op">[</span>, <span class="fu">ac</span><span class="op">(</span><span class="fl">1960</span><span class="op">:</span><span class="fl">2017</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">ind</span> <span class="op">&lt;-</span> <span class="fu"><a href="aac.html">acc</a></span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span><span class="op">[</span>, <span class="fu">ac</span><span class="op">(</span><span class="fl">1960</span><span class="op">:</span><span class="fl">2017</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Compute TSS, returns data.frame</span></span></span>
 <span class="r-in"><span><span class="fu">roc</span><span class="op">(</span><span class="va">state</span> <span class="op">&gt;=</span> <span class="fl">0.22</span>, <span class="va">ind</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    year       ind label TP TN FP FN        TPR       FPR          TSS</span>

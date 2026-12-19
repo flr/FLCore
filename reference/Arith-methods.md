@@ -24,6 +24,16 @@ Arith(e1, e2)
 Arith(e1, e2)
 ```
 
+## Arguments
+
+- e1:
+
+  Left-hand operand: a numeric, `FLArray` or `FLPar` object.
+
+- e2:
+
+  Right-hand operand: a numeric, `FLArray` or `FLPar` object.
+
 ## Details
 
 These methods apply the standard arithmetic operators included in the

@@ -18,6 +18,31 @@ apply(X, MARGIN, FUN, ..., simplify = TRUE)
 apply(X, MARGIN, FUN, ..., simplify = TRUE)
 ```
 
+## Arguments
+
+- X:
+
+  An `FLArray`-based object.
+
+- MARGIN:
+
+  Dimension(s) over which `FUN` is applied, as in base
+  [`apply()`](https://rdrr.io/r/base/apply.html).
+
+- FUN:
+
+  Function to apply, as in base
+  [`apply()`](https://rdrr.io/r/base/apply.html).
+
+- ...:
+
+  Further arguments passed to `FUN`.
+
+- simplify:
+
+  Logical, as in base [`apply()`](https://rdrr.io/r/base/apply.html);
+  not used by these methods.
+
 ## Details
 
 These methods call R's [base::apply](https://rdrr.io/r/base/apply.html)

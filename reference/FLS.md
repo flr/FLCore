@@ -99,7 +99,7 @@ constructed.
 
 [\[](https://rdrr.io/r/base/Extract.html), \[\<-,
 [as.data.frame](https://rdrr.io/r/base/as.data.frame.html),
-[iter](iter.md), [propagate](propagate.md), qapply,
+[iter](iter.md), [propagate](propagate.md), `qapply`,
 [summary](https://rdrr.io/r/base/summary.html),
 [transform](https://rdrr.io/r/base/transform.html), [trim](trim.md),
 [units,FLComp-method](units-FLCore.md), units\<-,FLComp,list-method,

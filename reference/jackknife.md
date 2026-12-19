@@ -15,6 +15,30 @@ jackknife(object, ...)
 jackknife(object, slot)
 ```
 
+## Arguments
+
+- object:
+
+  An `FLQuant`, `FLQuants` or `FLModel` object to jackknife.
+
+- dim:
+
+  Dimension along which an `FLQuant` is jackknifed, by name or index;
+  defaults to `"year"`.
+
+- na.rm:
+
+  Logical; currently not used by the method.
+
+- ...:
+
+  Further arguments passed to `jackknife` for each element of an
+  `FLQuants` object.
+
+- slot:
+
+  Name of the slot of an `FLModel` containing the data to jackknife.
+
 ## Details
 
 The `jackknife` method sets up objects ready for jackknifing, i.e. to

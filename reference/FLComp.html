@@ -11,7 +11,7 @@ constructed."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,7 @@ constructed."><meta property="og:image" content="/logo.png"></head><body>
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Class FLComp</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLComp.R" class="external-link"><code>R/FLComp.R</code></a></small>
       <div class="d-none name"><code>FLComp.Rd</code></div>
     </div>
 
@@ -42,14 +42,27 @@ of class <code><a href="FLQuant.html">FLQuant</a></code>. No objects of this cla
 constructed.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S4 method for class 'FLComp'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+    </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An input object</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="validity">Validity<a class="anchor" aria-label="anchor" href="#validity"></a></h2>
     <p></p><dl><dt>Dimensions</dt>
 <dd><p>All FLQuant slots must have iters equal to 1 or 'n'.</p></dd>
 
 <dt>Iters</dt>
-<dd><p>The dimname for iter1 should be '1'.</p></dd>
+<dd><p>The dimname for iter\[1\] should be '1'.</p></dd>
 
 <dt>Dimnames</dt>
 <dd><p>The name of the quant dimension must be the same for all FLQuant slots.</p></dd>
@@ -72,7 +85,7 @@ constructed.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="https://rdrr.io/r/base/Extract.html" class="external-link">[</a>, [&lt;-, <a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a>,
-<a href="iter.html">iter</a>, <a href="propagate.html">propagate</a>, qapply, <a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a>,
+<a href="iter.html">iter</a>, <a href="propagate.html">propagate</a>, <code>qapply</code>, <a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a>,
 <a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a>, <a href="trim.html">trim</a>, <a href="units-FLCore.html">units,FLComp-method</a>,
 units&lt;-,FLComp,list-method, <a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></p></div>
     </div>

@@ -21,6 +21,10 @@ compare(result, target, ...)
 
   Second element, desired output.
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 A table of comparisons, of class data.frame.

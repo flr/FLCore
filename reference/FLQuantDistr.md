@@ -19,9 +19,22 @@ FLQuantDistr(object, var, units = object@units, distr = "norm")
 
   Input numeric object
 
+- var:
+
+  Variance, or other measure of dispersion, as an `FLQuant` or object
+  coercible to one.
+
 - ...:
 
   Additonal arguments
+
+- units:
+
+  Units of measurement of the mean.
+
+- distr:
+
+  Name of the probability distribution, e.g. `"norm"`.
 
 ## Slots
 

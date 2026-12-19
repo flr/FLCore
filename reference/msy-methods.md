@@ -23,6 +23,10 @@ fmsy(x, ...)
 
   An input object from which to extract or compute a reference point
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 A value for the requested reference point, 'FLPar'

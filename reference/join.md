@@ -25,6 +25,10 @@ join(x, y)
 
   An object to join
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 A single object

@@ -12,6 +12,30 @@ propagate(object, ...)
 
 # S4 method for class 'FLQuant'
 propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLQuantDistr'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLPar'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLComp'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'predictModel'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLBiol'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLModel'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLCohort'
+propagate(object, iter, fill.iter = TRUE)
+
+# S4 method for class 'FLlst'
+propagate(object, iter, fill.iter = TRUE)
 ```
 
 ## Arguments
@@ -20,13 +44,17 @@ propagate(object, iter, fill.iter = TRUE)
 
   Object to be propagated.
 
-- fill.iter:
+- ...:
 
-  Should first array be copied to others? Defaults to FALSE.
+  Further arguments passed to methods.
 
-- iters:
+- iter:
 
   No. of iterations in output.
+
+- fill.iter:
+
+  Should first array be copied to others? Defaults to TRUE.
 
 ## Generic function
 

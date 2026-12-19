@@ -14,6 +14,22 @@ FLIndex(object, plusgroup = dims(object)$max, ...)
 FLIndex(object, ...)
 ```
 
+## Arguments
+
+- object:
+
+  An object from which the FLIndex is built, or missing for an empty
+  object.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- plusgroup:
+
+  Age at which the plus group starts. Defaults to the maximum age of
+  `object`.
+
 ## Details
 
 The `FLIndex` object holds data and parameters related to abundance

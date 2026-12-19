@@ -1,4 +1,4 @@
-# Extract and modify the *lower* and *upper* FLModel attibutes.
+# Extract and modify the *lower* and *upper* FLModel attibutes
 
 Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
@@ -23,10 +23,6 @@ upper(object)
 - ...:
 
   Other arguments
-
-- value:
-
-  New value
 
 ## Value
 

@@ -14,13 +14,13 @@ computeHarvest(object, units = NULL)
 
 ## Arguments
 
+- object:
+
+  An object of class 'FLStock'.
+
 - units:
 
   Harvest to be computed as 'f' or 'hr', 'character'.
-
-- x:
-
-  An object of class 'FLStock'.
 
 ## Value
 

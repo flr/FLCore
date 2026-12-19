@@ -15,6 +15,10 @@ properties(object, ...)
 
   An object from which properties can be extracted.
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 The correspodning properties, an FLPar.

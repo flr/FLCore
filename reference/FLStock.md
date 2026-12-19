@@ -15,6 +15,9 @@ FLStock(object, ...)
 
 # S4 method for class 'FLQuants'
 FLStock(object, ...)
+
+# S4 method for class 'FLStock'
+dim(x)
 ```
 
 ## Arguments
@@ -30,6 +33,10 @@ FLStock(object, ...)
 - plusgroup:
 
   Plusgroup age, to be stored in range
+
+- x:
+
+  An input object
 
 ## Details
 
@@ -143,9 +150,9 @@ provided, this is used for sizing but not stored in any slot.
 
 ## See also
 
-[\[](https://rdrr.io/r/base/Extract.html), \[\<-, as.FLBiol, as.FLSR,
-[catch](accessors.md), catch\<-, [catch.n](accessors.md), catch.n\<-,
-[catch.wt](accessors.md), catch.wt\<-,
+[\[](https://rdrr.io/r/base/Extract.html), \[\<-, `as.FLBiol`,
+`as.FLSR`, [catch](accessors.md), catch\<-, [catch.n](accessors.md),
+catch.n\<-, [catch.wt](accessors.md), catch.wt\<-,
 [coerce](https://rdrr.io/r/methods/setAs.html),
 [computeCatch](compute.md), [computeDiscards](compute.md),
 [computeLandings](compute.md), [discards](accessors.md), discards\<-,
@@ -156,7 +163,7 @@ discards.wt\<-, [harvest](accessors.md), harvest\<-,
 landings.wt\<-, [m](accessors.md), m\<-, [mat](accessors.md),
 [m.spwn](accessors.md),
 [plot](https://rdrr.io/r/graphics/plot.default.html), [ssb](ssb.md),
-ssbpurec, [stock](accessors.md), [stock.n](accessors.md),
+`ssbpurec`, [stock](accessors.md), [stock.n](accessors.md),
 [stock.wt](accessors.md), [trim](trim.md), [FLComp](FLComp.md)
 
 ## Author

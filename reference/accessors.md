@@ -86,7 +86,7 @@ gr(object, ...)
 
 initial(object, ...)
 
-logLik(object, ...)
+logLik(object, ...) <- value
 
 vcov(object, ...) <- value
 
@@ -98,7 +98,7 @@ details(object, ...)
 
 residuals(object, ...) <- value
 
-fitted(object, ...)
+fitted(object, ...) <- value
 
 rec(object, ...)
 
@@ -122,9 +122,30 @@ catch(object) <- value
 
   The object from which a slot is to be extracted or replaced
 
+- ...:
+
+  Further arguments passed to methods.
+
+- x:
+
+  An object of class FLComp, or with a `range` slot.
+
+- i:
+
+  Name or names of the range elements to replace, e.g. `"min"`.
+
 - value:
 
   Object to be inserted into the relevant slot
+
+- catch:
+
+  Catch numbers, as an FLQuant, from which the harvest is computed.
+
+- metier:
+
+  Metier (fishery) identifier. Only methods that do not use it are
+  defined.
 
 ## Value
 
@@ -224,8 +245,8 @@ getMethod('catch', 'FLS')
 #> }, target = new("signature", .Data = "FLS", names = "object", 
 #>     package = "FLCore"), defined = new("signature", .Data = "FLS", 
 #>     names = "object", package = "FLCore"), generic = "catch")
-#> <bytecode: 0x61f1f9262c60>
-#> <environment: 0x61f1f9254e20>
+#> <bytecode: 0x55d878312dd0>
+#> <environment: 0x55d87830ab70>
 #> attr(,"target")
 #> An object of class “signature”
 #> object 

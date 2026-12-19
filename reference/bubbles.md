@@ -22,6 +22,35 @@ bubbles(x, data, bub.scale = 2.5, ...)
 bubbles(x, data, bub.scale = 2.5, bub.col = gray(c(0.1, 0.1)), ...)
 ```
 
+## Arguments
+
+- x:
+
+  A formula, e.g. `age~year`, giving the dimensions to plot.
+
+- data:
+
+  An `FLQuant`, `FLQuants`, `FLCohort` or `data.frame` with the values
+  to plot.
+
+- bub.scale:
+
+  Numeric; scale factor for the size of the bubbles; defaults to 2.5.
+
+- col:
+
+  Colours for positive and negative values; defaults to
+  `c("blue", "red")`.
+
+- ...:
+
+  Further arguments passed to the lattice functions.
+
+- bub.col:
+
+  Colours for the bubbles of the `FLQuants` method; defaults to dark
+  grey.
+
 ## Generic function
 
 bubbles(x, data)

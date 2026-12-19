@@ -19,7 +19,7 @@ Aggregate biomass slots are recomputed after collapsing."><meta property="og:ima
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,6 +82,10 @@ Aggregate biomass slots are recomputed after collapsing.</p>
 <dd><p>A complex <strong>FLR</strong> object to aggregate.</p></dd>
 
 
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
 <dt id="arg-stock">stock<a class="anchor" aria-label="anchor" href="#arg-stock"></a></dt>
 <dd><p>An object of class <a href="FLStock.html">FLStock</a>.</p></dd>
 
@@ -94,6 +98,14 @@ Aggregate biomass slots are recomputed after collapsing.</p>
 <dt id="arg-rec-season">rec.season<a class="anchor" aria-label="anchor" href="#arg-rec-season"></a></dt>
 <dd><p>Integer. Season in which age-0 recruits first appear.
 Defaults to <code>spwn.season</code>.</p></dd>
+
+
+<dt id="arg-dims">dims<a class="anchor" aria-label="anchor" href="#arg-dims"></a></dt>
+<dd><p>Dimensions to remove, among <code>"unit"</code>, <code>"season"</code> and <code>"area"</code>.</p></dd>
+
+
+<dt id="arg-harvest">harvest<a class="anchor" aria-label="anchor" href="#arg-harvest"></a></dt>
+<dd><p>Logical; if <code>TRUE</code>, the harvest slot is recomputed from catch and stock numbers.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -141,7 +153,7 @@ computing abundance-weighted means for weights-at-age and natural mortality.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   fbar: 0.20 - 0.72  (f) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># noseason: collapse seasons (stock has 1 season, so no-op)</span></span></span>
-<span class="r-in"><span><span class="fu">noseason</span><span class="op">(</span><span class="fu">expand</span><span class="op">(</span><span class="va">ple4</span>, season<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">noseason</span><span class="op">(</span><span class="fu"><a href="expand.html">expand</a></span><span class="op">(</span><span class="va">ple4</span>, season<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> An object of class "FLStock"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Name: PLE </span>

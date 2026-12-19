@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,18 @@
     </div>
 
     <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>An object from which the FLModelSim is built, or missing for an empty object.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+</dl></div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The <code>FLModelSim</code> class provides a virtual class that developers of various
 statistical models can use to implement classes that allow those models to
@@ -55,7 +67,7 @@ created by a specified class that is based on <code>FLModelSim</code>. See for e
 <code><a href="FLSR.html">FLSR</a></code> for a class used for stock-recruitment models.</p>
 <p>Various fitting algorithms, similar to those present in the basic R packages,
 are currently available for <code>FLModelSim</code>, including <code><a href="fmle-methods.html">fmle</a></code>,
-<code>nls-FLCore</code> and <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>.</p>
+<code><a href="https://rdrr.io/r/stats/nls.html" class="external-link">nls</a></code> and <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>

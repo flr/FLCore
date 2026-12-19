@@ -26,6 +26,25 @@ predictModel(object, model, params = FLPar())
 predictModel(object, model, ...)
 ```
 
+## Arguments
+
+- object:
+
+  An `FLQuants` object with the data used to evaluate the model.
+
+- model:
+
+  The model, as a formula, function, character name or list of these.
+
+- params:
+
+  An `FLPar` with the parameters of the model; defaults to an empty
+  [`FLPar()`](FLPar.md).
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 The dependency of life history processes, such as maturity and

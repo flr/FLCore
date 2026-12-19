@@ -29,6 +29,18 @@ n(object, ...)
 
   Additonal arguments
 
+- units:
+
+  Units of measurement of the object.
+
+- n:
+
+  Number of iterations, stored in the `n` slot.
+
+- probs:
+
+  Quantile probabilities for the `lowq` and `uppq` elements.
+
 ## Details
 
 An object of this class has a set structure along its sixth dimension
@@ -50,6 +62,10 @@ original `FLQuant` using [`apply`](https://rdrr.io/r/base/apply.html).
 - units:
 
   Units of measurement. `character`.
+
+- n:
+
+  Number of iterations of the original `FLQuant`. `numeric`.
 
 ## Accesors
 

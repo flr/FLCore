@@ -15,7 +15,7 @@ Positive and negative values have separate colours."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,6 +63,34 @@ Positive and negative values have separate colours.</p>
 <span><span class="fu">bubbles</span><span class="op">(</span><span class="va">x</span>, <span class="va">data</span>, bub.scale <span class="op">=</span> <span class="fl">2.5</span>, bub.col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">gray</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>A formula, e.g. <code>age~year</code>, giving the dimensions to plot.</p></dd>
+
+
+<dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
+<dd><p>An <code>FLQuant</code>, <code>FLQuants</code>, <code>FLCohort</code> or <code>data.frame</code> with the values to plot.</p></dd>
+
+
+<dt id="arg-bub-scale">bub.scale<a class="anchor" aria-label="anchor" href="#arg-bub-scale"></a></dt>
+<dd><p>Numeric; scale factor for the size of the bubbles; defaults to 2.5.</p></dd>
+
+
+<dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
+<dd><p>Colours for positive and negative values; defaults to <code>c("blue", "red")</code>.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to the lattice functions.</p></dd>
+
+
+<dt id="arg-bub-col">bub.col<a class="anchor" aria-label="anchor" href="#arg-bub-col"></a></dt>
+<dd><p>Colours for the bubbles of the <code>FLQuants</code> method; defaults to dark grey.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="generic-function">Generic function<a class="anchor" aria-label="anchor" href="#generic-function"></a></h2>
     <p>bubbles(x, data)</p>

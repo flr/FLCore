@@ -183,6 +183,9 @@ iterVars(x, na.rm = TRUE)
 
 # S4 method for class 'FLPar'
 iterSums(x, na.rm = TRUE)
+
+# S4 method for class 'FLQuants'
+iterMedians(x)
 ```
 
 ## Arguments
@@ -190,6 +193,10 @@ iterSums(x, na.rm = TRUE)
 - x:
 
   An object.
+
+- ...:
+
+  Further arguments passed to methods.
 
 - na.rm:
 

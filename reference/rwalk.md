@@ -41,7 +41,8 @@ or as a final year if larger or of class 'character'.
 
 ## See also
 
-[FLQuant](FLQuant.md) [rnorm](https://rdrr.io/r/stats/Normal.html)
+[FLQuant](FLQuant.md)
+[`stats::rnorm()`](https://rdrr.io/r/stats/Normal.html)
 
 ## Author
 

@@ -9,7 +9,7 @@ are provided in FLCore."><meta property="og:image" content="/logo.png"></head><b
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,36 +84,24 @@ are provided in FLCore.</p>
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-rho">rho<a class="anchor" aria-label="anchor" href="#arg-rho"></a></dt>
-<dd><p>Autoregression</p></dd>
+<dl><dt id="arg-ssf">ssf<a class="anchor" aria-label="anchor" href="#arg-ssf"></a></dt>
+<dd><p>Spawning stock input, a numeric vector or matrix; <code>SF0</code> defaults to its first column.</p></dd>
 
 
-<dt id="arg-sigma-">sigma2<a class="anchor" aria-label="anchor" href="#arg-sigma-"></a></dt>
-<dd><p>Autoregression</p></dd>
+<dt id="arg-r-">R0<a class="anchor" aria-label="anchor" href="#arg-r-"></a></dt>
+<dd><p>Virgin recruitment.</p></dd>
 
 
-<dt id="arg-obs">obs<a class="anchor" aria-label="anchor" href="#arg-obs"></a></dt>
-<dd><p>Observed values</p></dd>
+<dt id="arg-sfrac">Sfrac<a class="anchor" aria-label="anchor" href="#arg-sfrac"></a></dt>
+<dd><p>Fraction defining the maximum survival relative to the unfished level.</p></dd>
 
 
-<dt id="arg-hat">hat<a class="anchor" aria-label="anchor" href="#arg-hat"></a></dt>
-<dd><p>estimated values</p></dd>
+<dt id="arg-beta">beta<a class="anchor" aria-label="anchor" href="#arg-beta"></a></dt>
+<dd><p>Exponent of the survival curve.</p></dd>
 
 
-<dt id="arg-steepness">steepness<a class="anchor" aria-label="anchor" href="#arg-steepness"></a></dt>
-<dd><p>Steepness.</p></dd>
-
-
-<dt id="arg-vbiomass">vbiomass<a class="anchor" aria-label="anchor" href="#arg-vbiomass"></a></dt>
-<dd><p>Virgin biomass.</p></dd>
-
-
-<dt id="arg-spr-">spr0<a class="anchor" aria-label="anchor" href="#arg-spr-"></a></dt>
-<dd><p>Spawners per recruit at F=0, see <code>spr0</code>.</p></dd>
-
-
-<dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
-<dd><p>character vector with model name, either 'bevholt' or 'ricker'.</p></dd>
+<dt id="arg-sf-">SF0<a class="anchor" aria-label="anchor" href="#arg-sf-"></a></dt>
+<dd><p>Reference spawning stock, defaults to the first column of <code>ssf</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -226,12 +214,12 @@ Explor. Mer 40, 67-75.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $logl</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (a, b, rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> loglAR1(log(rec), log(a * ssb/(b + ssb)))</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b5fe078&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21fadc260&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d899e259d8&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d88f023f70&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $model</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> rec ~ a * ssb/(b + ssb)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21fadc260&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d88f023f70&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $initial</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (rec, ssb) </span>
@@ -240,20 +228,20 @@ Explor. Mer 40, 67-75.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     b &lt;- max(quantile(c(rec)/c(ssb), 0.9, na.rm = TRUE))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     return(FLPar(a = a, b = a/b))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b5fda20&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21fadc260&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d899e25fc0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d88f023f70&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"lower")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -Inf -Inf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"upper")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] Inf Inf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span>  <span class="fu"><a href="names.html">names</a></span><span class="op">(</span><span class="fu">bevholt</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu">bevholt</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "logl"    "model"   "initial"</span>
 <span class="r-in"><span>  <span class="fu">bevholt</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">logl</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (a, b, rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> loglAR1(log(rec), log(a * ssb/(b + ssb)))</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b5fe078&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f223a81a98&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d899e259d8&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d88efc1f10&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># once an FLSR model is in the workspace ...</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">nsher</span><span class="op">)</span></span></span>

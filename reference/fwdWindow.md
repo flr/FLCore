@@ -18,6 +18,18 @@ fwdWindow(
   years = list(wt = nsq, mat = nsq, m = nsq, spwn = nsq, discards.ratio = nsq, catch.sel
     = nsq)
 )
+
+# S4 method for class 'FLI,missing'
+fwdWindow(x, end = dims(x)$maxyear, nsq = 3)
+
+# S4 method for class 'FLBiol,missing'
+fwdWindow(x, end = dims(x)$maxyear, nsq = 3, deviances = 1)
+
+# S4 method for class 'FLStocks,ANY'
+fwdWindow(x, y, ...)
+
+# S4 method for class 'FLIndices,ANY'
+fwdWindow(x, y, ...)
 ```
 
 ## Arguments
@@ -29,6 +41,34 @@ fwdWindow(
 - y:
 
   A second object from which information is taken.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- end:
+
+  Last year to extend the object to; defaults to the last year of `x`.
+
+- nsq:
+
+  Number of most recent years used to compute the extended values;
+  defaults to 3.
+
+- fun:
+
+  Function applied to each slot: `"mean"`, `"geomean"` or `"sample"`. A
+  named vector sets it per slot.
+
+- years:
+
+  Named list giving, per slot, either a number of most recent years or a
+  vector of years to use.
+
+- deviances:
+
+  Deviances for the extended years: an `FLQuant`, a numeric value, or a
+  function applied to the existing deviances.
 
 ## Value
 

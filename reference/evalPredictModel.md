@@ -21,6 +21,10 @@ evalPredictModel(object, slot, ...)
 
   The predictModel object to be evaluated
 
+- ...:
+
+  Additional named values used when evaluating the model expression.
+
 ## Value
 
 The result of evaluating the model, usually an `FLQuant`

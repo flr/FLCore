@@ -38,6 +38,10 @@ simplify(
 
   A complex **FLR** object to aggregate.
 
+- ...:
+
+  Further arguments passed to methods.
+
 - stock:
 
   An object of class [FLStock](FLStock.md).
@@ -51,6 +55,15 @@ simplify(
 
   Integer. Season in which age-0 recruits first appear. Defaults to
   `spwn.season`.
+
+- dims:
+
+  Dimensions to remove, among `"unit"`, `"season"` and `"area"`.
+
+- harvest:
+
+  Logical; if `TRUE`, the harvest slot is recomputed from catch and
+  stock numbers.
 
 ## Value
 

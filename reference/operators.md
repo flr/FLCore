@@ -1,7 +1,8 @@
 # FLQuant arithmetic operators that extend objects
 
 Arithmetic operations between two [FLQuant](FLQuant.md) objects using
-the standars operators (`+`, `-`, `*`, `/`, `^`, see Arith) need all
+the standars operators (`+`, `-`, `*`, `/`, `^`, see
+[Arith](https://rdrr.io/r/methods/S4groupGeneric.html)) need all
 dimensions in both objects to match. This requirement is relaxed by
 using the percent version of those five operators: `%+%`, `%-%`, `%*%`,
 `%/%` and `%^%`.
@@ -14,6 +15,8 @@ e1 %+% e2
 x %-% y
 
 x %^% y
+
+object %=% value
 
 # S4 method for class 'FLQuant,FLQuant'
 x %*% y
@@ -98,7 +101,43 @@ e1 + e2
 
 # S4 method for class 'FLQuants,FLQuants'
 e1 - e2
+
+# S4 method for class 'FLArray,numeric'
+object %=% value
+
+# S4 method for class 'FLArray,FLPar'
+object %=% value
+
+# S4 method for class 'FLArray,FLArray'
+object %=% value
 ```
+
+## Arguments
+
+- e1:
+
+  Left-hand operand, an `FLQuant` or `FLPar`, for `%+%` and `%/%`.
+
+- e2:
+
+  Right-hand operand, an `FLQuant`, for `%+%` and `%/%`.
+
+- x:
+
+  Left-hand operand, an `FLQuant` or `FLPar`, for `%*%`, `%-%` and
+  `%^%`.
+
+- y:
+
+  Right-hand operand, an `FLQuant`, for `%*%`, `%-%` and `%^%`.
+
+- object:
+
+  An object whose values are replaced.
+
+- value:
+
+  The replacement value, a `numeric`, `FLPar` or `FLArray`.
 
 ## Details
 
@@ -107,8 +146,9 @@ is longer, the dimensions will be extended and the element-by-element
 operation then conducted. Dimensions and dimnames of the output will be
 those of the larger object. See the examples to observe their behaviour.
 
-Please note that this behaviour is already present on the Arith methods
-for [FLArray](FLArray.md)-derived classes but only on the 6th, `iter`,
+Please note that this behaviour is already present on the
+[Arith](https://rdrr.io/r/methods/S4groupGeneric.html) methods for
+[FLArray](FLArray.md)-derived classes but only on the 6th, `iter`,
 dimension.
 
 The original use of the `%*%` operator, as vector product, is not

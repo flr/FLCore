@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,18 @@
 <span><span class="fu">FLSR</span><span class="op">(</span><span class="va">model</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
+<dd><p>Model definition passed to <code><a href="FLModel.html">FLModel()</a></code>, or missing for an empty object.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A series of commonly-used stock-recruitment models are already available,
@@ -134,15 +146,15 @@ formulation implemented for each of them.</p>
 <span class="r-in"><span>  <span class="va">sr2</span> <span class="op">&lt;-</span> <span class="fu">FLSR</span><span class="op">(</span>model <span class="op">=</span> <span class="st">'ricker'</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">sr2</span><span class="op">@</span><span class="va">model</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> rec ~ a * ssb * exp(-b * ssb)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b23f0f0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d89b406088&gt;</span>
 <span class="r-in"><span>  <span class="va">sr2</span><span class="op">@</span><span class="va">initial</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     res &lt;- coefficients(lm(log(c(rec)/c(ssb)) ~ c(ssb)))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     return(FLPar(a = max(exp(res[1])), b = -max(res[2])))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b23fe10&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b23f0f0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d89b405368&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d89b406088&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"lower")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -Inf -Inf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"upper")</span>
@@ -150,13 +162,13 @@ formulation implemented for each of them.</p>
 <span class="r-in"><span>  <span class="va">sr2</span><span class="op">@</span><span class="va">logl</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (a, b, rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> loglAR1(log(rec), log(a * ssb * exp(-b * ssb)))</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b240468&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b23f0f0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d89b404d10&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d89b406088&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="va">sr3</span> <span class="op">&lt;-</span> <span class="fu">FLSR</span><span class="op">(</span>model <span class="op">=</span> <span class="st">'bevholt'</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">sr3</span><span class="op">@</span><span class="va">model</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> rec ~ a * ssb/(b + ssb)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b602c70&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d899e22dd0&gt;</span>
 <span class="r-in"><span>  <span class="va">sr3</span><span class="op">@</span><span class="va">initial</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> {</span>
@@ -164,8 +176,8 @@ formulation implemented for each of them.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     b &lt;- max(quantile(c(rec)/c(ssb), 0.9, na.rm = TRUE))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     return(FLPar(a = a, b = a/b))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b5fda20&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b602c70&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d899e25fc0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d899e22dd0&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"lower")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -Inf -Inf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"upper")</span>
@@ -173,8 +185,8 @@ formulation implemented for each of them.</p>
 <span class="r-in"><span>  <span class="va">sr3</span><span class="op">@</span><span class="va">logl</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> function (a, b, rec, ssb) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> loglAR1(log(rec), log(a * ssb/(b + ssb)))</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f21b5fe078&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f21b602c70&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d899e259d8&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d899e22dd0&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># Create an FLSR using a function.</span></span></span>
 <span class="r-in"><span>  <span class="va">mysr1</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span><span class="op">{</span></span></span>
@@ -488,7 +500,7 @@ formulation implemented for each of them.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   a 255.3388181 1.808870e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   b   0.0180887 1.992659e-06</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="plot.html">plot</a></span><span class="op">(</span><span class="va">nsher</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">nsher</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Selected elements do not form a coherent 6D array</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Selected elements do not form a coherent 6D array</span>
 <span class="r-plt img"><img src="FLSR-1.png" alt="" width="700" height="433"></span>
@@ -541,7 +553,7 @@ formulation implemented for each of them.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Exiting from Nelder Mead minimizer</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     67 function evaluations used</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="plot.html">plot</a></span><span class="op">(</span><span class="va">nsher</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">nsher</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Selected elements do not form a coherent 6D array</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Selected elements do not form a coherent 6D array</span>
 <span class="r-plt img"><img src="FLSR-2.png" alt="" width="700" height="433"></span>

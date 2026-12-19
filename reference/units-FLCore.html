@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Method units</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLPar.R" class="external-link"><code>R/FLPar.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLComp.R" class="external-link"><code>R/FLComp.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLComp.R" class="external-link"><code>R/FLComp.R</code></a></small>
       <div class="d-none name"><code>units-FLCore.Rd</code></div>
     </div>
 
@@ -46,12 +46,6 @@
 <span></span>
 <span><span class="fu">setunits</span><span class="op">(</span><span class="va">x</span>, <span class="va">value</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S4 method for class 'FLPar'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/units.html" class="external-link">units</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S4 method for class 'FLPar,character'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/units.html" class="external-link">units</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
-<span></span>
 <span><span class="co"># S4 method for class 'FLComp'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/units.html" class="external-link">units</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
@@ -65,6 +59,19 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/units.html" class="external-link">units</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An object with units of measurement, such as <code>FLArray</code> or <code>FLPar</code>.</p></dd>
+
+
+<dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
+<dd><p>Units of measurement, as a character string.</p>
+<p>units&lt;-(x,value)</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Objects of <code>FLArray</code>-based classes (e.g. <code><a href="FLQuant.html">FLQuant</a></code>) contain a
@@ -84,7 +91,6 @@ the units for the slots to be modified.</p>
     <div class="section level2">
     <h2 id="generic-function">Generic function<a class="anchor" aria-label="anchor" href="#generic-function"></a></h2>
     <p>units(x)</p>
-<p>units&lt;-(x,value)</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -21,6 +21,10 @@ slim(object, ...)
 
   A complex **FLR** object to slim down.
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 An object of the same class as the input.

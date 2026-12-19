@@ -6,7 +6,25 @@ A virtual class for statistical models
 
 ``` r
 FLModel(model, ...)
+
+# S4 method for class 'FLModel'
+dim(x)
 ```
+
+## Arguments
+
+- model:
+
+  Model definition: a formula, a function, or the name of a model, or
+  missing for an empty object.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- x:
+
+  An input object
 
 ## Details
 
@@ -25,7 +43,7 @@ the numerical solver. It can also contain two attributes, `upper` and
 
 Various fitting algorithms, similar to those present in the basic R
 packages, are currently available for `FLModel`, including
-[`fmle`](fmle-methods.md), `nls-FLCore` and
+[`fmle`](fmle-methods.md), [`nls`](https://rdrr.io/r/stats/nls.html) and
 [`glm`](https://rdrr.io/r/stats/glm.html).
 
 ## Slots

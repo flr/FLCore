@@ -2,7 +2,7 @@
 
 Recruitment in number of fish is the first row of the 'stock.n' slot of
 an age-structured 'FLStock'. These convenience functions allow a clearer
-syntax when retrieving of altering the content of 'stock.nrec.age,',
+syntax when retrieving of altering the content of 'stock.n\\rec.age,\\',
 where 'rec.age' is usually the first age in the object.
 
 ## Usage

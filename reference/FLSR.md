@@ -14,6 +14,17 @@ FLSR(model, ...)
 FLSR(model, ...)
 ```
 
+## Arguments
+
+- model:
+
+  Model definition passed to [`FLModel()`](FLModel.md), or missing for
+  an empty object.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 A series of commonly-used stock-recruitment models are already
@@ -120,15 +131,15 @@ The FLR Team
   sr2 <- FLSR(model = 'ricker')
   sr2@model
 #> rec ~ a * ssb * exp(-b * ssb)
-#> <environment: 0x61f21b23f0f0>
+#> <environment: 0x55d89b406088>
   sr2@initial
 #> function (rec, ssb) 
 #> {
 #>     res <- coefficients(lm(log(c(rec)/c(ssb)) ~ c(ssb)))
 #>     return(FLPar(a = max(exp(res[1])), b = -max(res[2])))
 #> }
-#> <bytecode: 0x61f21b23fe10>
-#> <environment: 0x61f21b23f0f0>
+#> <bytecode: 0x55d89b405368>
+#> <environment: 0x55d89b406088>
 #> attr(,"lower")
 #> [1] -Inf -Inf
 #> attr(,"upper")
@@ -136,13 +147,13 @@ The FLR Team
   sr2@logl
 #> function (a, b, rec, ssb) 
 #> loglAR1(log(rec), log(a * ssb * exp(-b * ssb)))
-#> <bytecode: 0x61f21b240468>
-#> <environment: 0x61f21b23f0f0>
+#> <bytecode: 0x55d89b404d10>
+#> <environment: 0x55d89b406088>
 
   sr3 <- FLSR(model = 'bevholt')
   sr3@model
 #> rec ~ a * ssb/(b + ssb)
-#> <environment: 0x61f21b602c70>
+#> <environment: 0x55d899e22dd0>
   sr3@initial
 #> function (rec, ssb) 
 #> {
@@ -150,8 +161,8 @@ The FLR Team
 #>     b <- max(quantile(c(rec)/c(ssb), 0.9, na.rm = TRUE))
 #>     return(FLPar(a = a, b = a/b))
 #> }
-#> <bytecode: 0x61f21b5fda20>
-#> <environment: 0x61f21b602c70>
+#> <bytecode: 0x55d899e25fc0>
+#> <environment: 0x55d899e22dd0>
 #> attr(,"lower")
 #> [1] -Inf -Inf
 #> attr(,"upper")
@@ -159,8 +170,8 @@ The FLR Team
   sr3@logl
 #> function (a, b, rec, ssb) 
 #> loglAR1(log(rec), log(a * ssb/(b + ssb)))
-#> <bytecode: 0x61f21b5fe078>
-#> <environment: 0x61f21b602c70>
+#> <bytecode: 0x55d899e259d8>
+#> <environment: 0x55d899e22dd0>
 
   # Create an FLSR using a function.
   mysr1 <- function(){

@@ -15,6 +15,10 @@ ssb_end(object, byage = FALSE, byunit = FALSE, ...)
 
 ssb_start(object, byage = FALSE, byunit = FALSE, ...)
 
+ssb_time(object, time, byage = FALSE, byunit = FALSE)
+
+biomass_time(object, time, byage = FALSE, byunit = FALSE)
+
 # S4 method for class 'FLStock,ANY'
 vb(x, sel, byage = FALSE, ...)
 
@@ -24,12 +28,8 @@ vb(x, byage = FALSE, ...)
 # S4 method for class 'FLStock'
 exb(x, sel = catch.sel(x), wt = catch.wt(x), byage = FALSE, ...)
 
-biomass_end(x)
-
 # S4 method for class 'FLStock'
 tsb(object, time = m.spwn(object), byage = FALSE, byunit = FALSE, ...)
-
-ssb_next(x, fbar = 0, wts.nyears = 3, fbar.nyears = 3)
 
 biomass_end(x)
 
@@ -57,6 +57,11 @@ biomass_spawn(x)
   Named slot–value pairs to temporarily override slots of `object`
   before calculation (e.g. `m = 0.2`).
 
+- time:
+
+  Fraction of year at which biomass is evaluated in `tsb`; defaults to
+  `m.spwn(object)`.
+
 - sel:
 
   Selectivity-at-age as an [FLQuant](FLQuant.md). Defaults to
@@ -66,26 +71,6 @@ biomass_spawn(x)
 
   Weight-at-age as an [FLQuant](FLQuant.md). Defaults to `catch.wt(x)`
   in `exb`.
-
-- time:
-
-  Fraction of year at which biomass is evaluated in `tsb`; defaults to
-  `m.spwn(object)`.
-
-- fbar:
-
-  Assumed mean fishing mortality for the projected extra year in
-  `ssb_next`. Default `0`.
-
-- wts.nyears:
-
-  Number of years over which to average weights-at-age and maturity for
-  the projected year in `ssb_next`. Default `3`.
-
-- fbar.nyears:
-
-  Number of years over which to average selectivity, M and spawning
-  fractions for the projected year in `ssb_next`. Default `3`.
 
 ## Value
 
@@ -115,14 +100,6 @@ fractions.
   Spawning stock biomass at the *start* of the time step
   (`ph = pm = 0`): no mortality applied, numbers weighted by maturity
   and stock weight only.
-
-- `ssb_next`:
-
-  Projected SSB for the year immediately following the last year in the
-  object, calculated from survivors and an assumed `fbar`.
-  Weights-at-age and maturity are averaged over the last `wts.nyears`
-  years; selectivity, M and spawning fractions over the last
-  `fbar.nyears` years.
 
 - `tsb`:
 
@@ -225,54 +202,25 @@ ssb_end(ple4)
 #> 
 #>      year
 #> age   1957   1958   1959   1960   1961   1962   1963   1964   1965   1966  
-#>   all 280554 291336 296865 311566 320857 395344 361251 352903 314461 331621
+#>   all 244830 247530 248440 259860 267577 328607 288923 274373 246896 261765
 #>      year
 #> age   1967   1968   1969   1970   1971   1972   1973   1974   1975   1976  
-#>   all 388534 376269 330268 303713 296448 300152 247878 244377 247380 269489
+#>   all 309792 297805 259122 239335 231600 226681 178877 173844 177612 194125
 #>      year
 #> age   1977   1978   1979   1980   1981   1982   1983   1984   1985   1986  
-#>   all 269809 268520 247801 261589 238381 232996 278107 301072 323546 334455
+#>   all 193250 186803 168650 175132 159385 156715 188753 201275 210715 212242
 #>      year
 #> age   1987   1988   1989   1990   1991   1992   1993   1994   1995   1996  
-#>   all 386086 348165 367459 325016 292625 255311 229512 191408 182162 166740
+#>   all 240603 207537 221881 198226 180255 155201 137090 115735 111732 101101
 #>      year
 #> age   1997   1998   1999   2000   2001   2002   2003   2004   2005   2006  
-#>   all 168016 194999 179658 189293 192006 181915 203566 191405 208013 233189
+#>   all  93932 112393 105717 116801 122008 113385 133416 135039 162514 192229
 #>      year
 #> age   2007   2008   2009   2010   2011   2012   2013   2014   2015   2016  
-#>   all 240472 304831 371390 454369 471760 506257 582014 674921 634653 685723
+#>   all 206144 272841 343264 426201 447719 482270 554791 649343 615256 673385
 #>      year
 #> age   2017  
-#>   all 748714
-#> 
-#> units:  t 
-
-# Projected SSB for year after last, assuming fbar = 0.3
-ssb_next(ple4, fbar = 0.3)
-#> An object of class "FLQuant"
-#> , , unit = unique, season = all, area = unique
-#> 
-#>      year
-#> age   1958   1959   1960   1961   1962   1963   1964   1965   1966   1967  
-#>   all 355374 362120 380052 391385 482245 440658 430475 383583 404516 473937
-#>      year
-#> age   1968   1969   1970   1971   1972   1973   1974   1975   1976   1977  
-#>   all 458977 402865 370473 361610 366129 302365 298094 301757 328726 329116
-#>      year
-#> age   1978   1979   1980   1981   1982   1983   1984   1985   1986   1987  
-#>   all 327543 302271 319089 290780 284211 339238 367251 394666 407972 470953
-#>      year
-#> age   1988   1989   1990   1991   1992   1993   1994   1995   1996   1997  
-#>   all 424696 448230 396458 356947 311431 279962 233481 222203 203391 204948
-#>      year
-#> age   1998   1999   2000   2001   2002   2003   2004   2005   2006   2007  
-#>   all 237863 219149 230902 234211 221902 248312 233477 253737 284447 293330
-#>      year
-#> age   2008   2009   2010   2011   2012   2013   2014   2015   2016   2017  
-#>   all 371837 453027 554244 575459 617538 709948 823276 774157 836453 913289
-#>      year
-#> age   2018  
-#>   all 980986
+#>   all 743960
 #> 
 #> units:  t 
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,26 @@
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additonal arguments</p></dd>
 
+
+<dt id="arg-units">units<a class="anchor" aria-label="anchor" href="#arg-units"></a></dt>
+<dd><p>Units of measurement of the object.</p></dd>
+
+
+<dt id="arg-dim">dim<a class="anchor" aria-label="anchor" href="#arg-dim"></a></dt>
+<dd><p>Integer vector of the six dimension lengths. Defaults to 1 for each dimension.</p></dd>
+
+
+<dt id="arg-dimnames">dimnames<a class="anchor" aria-label="anchor" href="#arg-dimnames"></a></dt>
+<dd><p>List of dimension names, or <code>"missing"</code> to derive them from <code>object</code> or <code>dim</code>.</p></dd>
+
+
+<dt id="arg-iter">iter<a class="anchor" aria-label="anchor" href="#arg-iter"></a></dt>
+<dd><p>Number of iterations, i.e. length of the sixth dimension.</p></dd>
+
+
+<dt id="arg-fill-iter">fill.iter<a class="anchor" aria-label="anchor" href="#arg-fill-iter"></a></dt>
+<dd><p>Logical; if <code>FALSE</code>, iterations after the first are set to <code>NA</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -107,10 +127,10 @@ object.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="https://rdrr.io/r/base/Extract.html" class="external-link">[</a>, <a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a>, <a href="bubbles.html">bubbles</a>, ccplot,
-FLCohort,FLQuant-method, flc2flq, <a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a>,
+    <div class="dont-index"><p><a href="https://rdrr.io/r/base/Extract.html" class="external-link">[</a>, <a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a>, <a href="bubbles.html">bubbles</a>, <code>ccplot</code>,
+FLCohort,FLQuant-method, <code>flc2flq</code>, <a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a>,
 <a href="quant.html">quant</a>, <a href="trim.html">trim</a>, <a href="https://rdrr.io/r/base/units.html" class="external-link">units</a>,
-units&lt;-,FLCohort,character-method, <a href="https://rdrr.io/pkg/lattice/man/xyplot.html" class="external-link">xyplot</a>,
+<code>units&lt;-</code>, <a href="https://rdrr.io/pkg/lattice/man/xyplot.html" class="external-link">xyplot</a>,
 <a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></p></div>
     </div>
     <div class="section level2">
@@ -124,7 +144,7 @@ units&lt;-,FLCohort,character-method, <a href="https://rdrr.io/pkg/lattice/man/x
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">flq</span> <span class="op">&lt;-</span> <span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">flc</span> <span class="op">&lt;-</span> <span class="fu">FLCohort</span><span class="op">(</span><span class="va">flq</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="plot.html">plot</a></span><span class="op">(</span><span class="fu"><a href="trim.html">trim</a></span><span class="op">(</span><span class="va">flc</span>, cohort<span class="op">=</span><span class="fl">1960</span><span class="op">:</span><span class="fl">2000</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="trim.html">trim</a></span><span class="op">(</span><span class="va">flc</span>, cohort<span class="op">=</span><span class="fl">1960</span><span class="op">:</span><span class="fl">2000</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="FLCohort-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

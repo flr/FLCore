@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,7 +30,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Methods for binding objects of array classes along a given dimension</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLS.R" class="external-link"><code>R/FLS.R</code></a>, and 1 more</small>
       <div class="d-none name"><code>dbind-methods.Rd</code></div>
     </div>
 
@@ -46,6 +46,12 @@
 <span><span class="co"># S4 method for class 'FLArray,FLArray'</span></span>
 <span><span class="fu">dbind</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S4 method for class 'list,missing'</span></span>
+<span><span class="fu">dbind</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLArray,missing'</span></span>
+<span><span class="fu">dbind</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">qbind</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">ybind</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
@@ -56,7 +62,13 @@
 <span></span>
 <span><span class="fu">abind</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ibind</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">ibind</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLS,FLS'</span></span>
+<span><span class="fu">dbind</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span>, dim <span class="op">=</span> <span class="fl">3</span>, names <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuants,missing'</span></span>
+<span><span class="fu">dbind</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -77,6 +89,10 @@
 
 <dt id="arg-dim">dim<a class="anchor" aria-label="anchor" href="#arg-dim"></a></dt>
 <dd><p>Dimension to bind on, <em>numeric</em> or <em>character</em>.</p></dd>
+
+
+<dt id="arg-names">names<a class="anchor" aria-label="anchor" href="#arg-names"></a></dt>
+<dd><p>If not <code>NULL</code>, the dimnames of the result along <code>dim</code> are replaced.</p></dd>
 
 </dl></div>
     <div class="section level2">

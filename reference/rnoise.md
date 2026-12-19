@@ -49,7 +49,7 @@ rlnoise(
 
 - b:
 
-  autocorrelation parameter a real number in 0,1
+  autocorrelation parameter a real number in \\0,1\\
 
 - burn:
 
@@ -63,9 +63,10 @@ rlnoise(
 
   returns time series for year, cohort or age"
 
-- ...:
+- seed:
 
-  any
+  Integer or `NA`; random seed passed to `set.seed`; if `NA` (default)
+  the seed is not set.
 
 ## Value
 

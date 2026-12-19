@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,34 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">MARGIN</span>, <span class="va">STATS</span>, FUN <span class="op">=</span> <span class="st">"-"</span>, check.margin <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An <code>FLArray</code> object.</p></dd>
+
+
+<dt id="arg-margin">MARGIN<a class="anchor" aria-label="anchor" href="#arg-margin"></a></dt>
+<dd><p>Dimension(s) over which <code>STATS</code> is swept, as in base <code><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep()</a></code>.</p></dd>
+
+
+<dt id="arg-stats">STATS<a class="anchor" aria-label="anchor" href="#arg-stats"></a></dt>
+<dd><p>Summary values to sweep out of <code>x</code>.</p></dd>
+
+
+<dt id="arg-fun">FUN<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
+<dd><p>Function used to carry out the sweep; defaults to <code>"-"</code>.</p></dd>
+
+
+<dt id="arg-check-margin">check.margin<a class="anchor" aria-label="anchor" href="#arg-check-margin"></a></dt>
+<dd><p>Logical; if <code>TRUE</code> (default), check that <code>STATS</code> conforms with <code>MARGIN</code>.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>These methods call base R <code><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></code> method on <strong>FLCore</strong> classes and then ensure

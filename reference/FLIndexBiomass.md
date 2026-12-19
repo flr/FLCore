@@ -24,6 +24,11 @@ FLIndexBiomass(object, ...)
 
   Other objects to be assigned by name to the class slots
 
+- plusgroup:
+
+  Age at which the plus group starts. Defaults to the maximum age of
+  `object`.
+
 ## Details
 
 The `FLIndexBiomass` object holds data and parameters related to biomass
@@ -100,7 +105,7 @@ provided, this is used for sizing but not stored in any slot.
 
 - Iters:
 
-  The dimname for iter1 should be '1'.
+  The dimname for iter\\1\\ should be '1'.
 
 - Dimnames:
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Class FLI</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLI.R" class="external-link"><code>R/FLI.R</code></a></small>
       <div class="d-none name"><code>FLI.Rd</code></div>
     </div>
 
@@ -36,17 +36,18 @@
     <p>A VIRTUAL class that holds data and parameters related to abundance indices.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S4 method for class 'FLI'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+    </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>FLQuant object used for sizing</p></dd>
-
-
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Other objects to be assigned by name to the class slots</p></dd>
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An input object</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -87,32 +88,12 @@
 
 </dl></div>
     <div class="section level2">
-    <h2 id="accessors">Accessors<a class="anchor" aria-label="anchor" href="#accessors"></a></h2>
-
-
-<p>All slots in the class have accessor and replacement methods defined that
-allow retrieving and substituting individual slots.</p>
-<p>The values passed for replacement need to be of the class of that slot.
-A numeric vector can also be used when replacing FLQuant slots, and the
-vector will be used to substitute the values in the slot, but not its other
-attributes.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="constructor">Constructor<a class="anchor" aria-label="anchor" href="#constructor"></a></h2>
-
-
-<p>A construction method exists for this class that can take named arguments for
-any of its slots. All slots are then created to match the requirements of the
-class validity. If an unnamed <code>FLQuant</code> object is provided, this is used
-for sizing but not stored in any slot.</p>
-    </div>
-    <div class="section level2">
     <h2 id="validity">Validity<a class="anchor" aria-label="anchor" href="#validity"></a></h2>
     <p></p><dl><dt>Dimensions</dt>
 <dd><p>All FLQuant slots must have iters equal to 1 or 'n'.</p></dd>
 
 <dt>Iters</dt>
-<dd><p>The dimname for iter1 should be '1'.</p></dd>
+<dd><p>The dimname for iter\[1\] should be '1'.</p></dd>
 
 <dt>Dimnames</dt>
 <dd><p>The name of the quant dimension must be the same for all FLQuant slots.</p></dd>

@@ -26,7 +26,7 @@ wt_at_time(
 
 - time:
 
-  Fraction of the year in 0, 1 at which to interpolate.
+  Fraction of the year in \\0, 1\\ at which to interpolate.
 
 - method:
 

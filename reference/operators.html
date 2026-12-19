@@ -15,7 +15,7 @@ the percent version of those five operators: %+%, %-%, %*%, %/% and
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@ the percent version of those five operators: %+%, %-%, %*%, %/% and
 
     <div class="ref-description section level2">
     <p>Arithmetic operations between two <a href="FLQuant.html">FLQuant</a> objects using the
-standars operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, see Arith) need all
+standars operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, see <a href="https://rdrr.io/r/methods/S4groupGeneric.html" class="external-link">Arith</a>) need all
 dimensions in both objects to match. This requirement is relaxed by using
 the percent version of those five operators: <code>%+%</code>, <code>%-%</code>, <code>%*%</code>, <code>%/%</code> and
 <code>%^%</code>.</p>
@@ -55,6 +55,8 @@ the percent version of those five operators: <code>%+%</code>, <code>%-%</code>,
 <span><span class="va">x</span> <span class="op">%-%</span> <span class="va">y</span></span>
 <span></span>
 <span><span class="va">x</span> <span class="op">%^%</span> <span class="va">y</span></span>
+<span></span>
+<span><span class="va">object</span> <span class="op">%=%</span> <span class="va">value</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLQuant,FLQuant'</span></span>
 <span><span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">y</span></span>
@@ -138,16 +140,53 @@ the percent version of those five operators: <code>%+%</code>, <code>%-%</code>,
 <span><span class="va">e1</span> <span class="op">+</span> <span class="va">e2</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLQuants,FLQuants'</span></span>
-<span><span class="va">e1</span> <span class="op">-</span> <span class="va">e2</span></span></code></pre></div>
+<span><span class="va">e1</span> <span class="op">-</span> <span class="va">e2</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLArray,numeric'</span></span>
+<span><span class="va">object</span> <span class="op">%=%</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLArray,FLPar'</span></span>
+<span><span class="va">object</span> <span class="op">%=%</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLArray,FLArray'</span></span>
+<span><span class="va">object</span> <span class="op">%=%</span> <span class="va">value</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-e-">e1<a class="anchor" aria-label="anchor" href="#arg-e-"></a></dt>
+<dd><p>Left-hand operand, an <code>FLQuant</code> or <code>FLPar</code>, for <code>%+%</code> and <code>%/%</code>.</p></dd>
+
+
+<dt id="arg-e-">e2<a class="anchor" aria-label="anchor" href="#arg-e-"></a></dt>
+<dd><p>Right-hand operand, an <code>FLQuant</code>, for <code>%+%</code> and <code>%/%</code>.</p></dd>
+
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>Left-hand operand, an <code>FLQuant</code> or <code>FLPar</code>, for <code>%*%</code>, <code>%-%</code> and <code>%^%</code>.</p></dd>
+
+
+<dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
+<dd><p>Right-hand operand, an <code>FLQuant</code>, for <code>%*%</code>, <code>%-%</code> and <code>%^%</code>.</p></dd>
+
+
+<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>An object whose values are replaced.</p></dd>
+
+
+<dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
+<dd><p>The replacement value, a <code>numeric</code>, <code>FLPar</code> or <code>FLArray</code>.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>If any of the objects is of length one in a dimensions where the other is
 longer, the dimensions will be extended and the element-by-element operation
 then conducted. Dimensions and dimnames of the output will be those of the
 larger object. See the examples to observe their behaviour.</p>
-<p>Please note that this behaviour is already present on the Arith
+<p>Please note that this behaviour is already present on the <a href="https://rdrr.io/r/methods/S4groupGeneric.html" class="external-link">Arith</a>
 methods for <a href="FLArray.html">FLArray</a>-derived classes but only on the 6th,
 <code>iter</code>, dimension.</p>
 <p>The original use of the <code>%*%</code> operator, as vector product, is not available

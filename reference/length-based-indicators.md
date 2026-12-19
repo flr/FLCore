@@ -42,6 +42,90 @@ pmega(x, linf, lopt = linf * 2/3)
 bheqz(x, linf, k, t0, lc = lc50(x))
 ```
 
+## Arguments
+
+- object:
+
+  An FLR object, such as an `FLStock` or `FLIndex`, from which the
+  `metric` is extracted.
+
+- indicators:
+
+  Character vector of indicator names, or functions, to compute, e.g.
+  `"lbar"`.
+
+- model:
+
+  Growth model function used to build the age-length key; defaults to
+  `vonbert`.
+
+- params:
+
+  An `FLPar` with the growth model parameters (e.g. `linf`, `k`, `t0`),
+  passed to the indicators.
+
+- cv:
+
+  Coefficient of variation of length-at-age in the age-length key;
+  defaults to 0.1.
+
+- lmax:
+
+  Maximum length in the age-length key, as a multiple of `linf`;
+  defaults to 1.25.
+
+- bin:
+
+  Length bin width of the age-length key; defaults to 1.
+
+- n:
+
+  Number of samples passed to `lenSamples()`; defaults to 500.
+
+- metric:
+
+  Name or function of the quantity extracted from `object`, e.g.
+  `catch.n` (default) or `index`.
+
+- ...:
+
+  Extra arguments merged into `params` and passed to the indicator
+  functions.
+
+- x:
+
+  A length composition, with a `len` dimension, as returned by
+  `lenSamples()`.
+
+- quantile:
+
+  Quantile of the length distribution, between 0 and 1; defaults to 0.5.
+
+- lenwt:
+
+  An `FLPar` with length-weight parameters `a` and `b`, so that weight =
+  a \* length^b.
+
+- linf:
+
+  Asymptotic length of the growth model.
+
+- lopt:
+
+  Optimal length; defaults to 2/3 of `linf`.
+
+- k:
+
+  Growth coefficient of the growth model.
+
+- t0:
+
+  Theoretical age at length zero.
+
+- lc:
+
+  Length at 50 percent selection; defaults to `lc50(x)`.
+
 ## References
 
 - Kell, L.T., Minto, C., Gerritsen, H.D. 2022. Evaluation of the skill

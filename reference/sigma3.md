@@ -22,9 +22,10 @@ sigma3(x, mixing = c("less", "two.sided"), alpha = 0.05)
   Character; alternative hypothesis for the runs test. One of
   `"two.sided"`, `"less"` (default, tests for trend), or `"greater"`.
 
-- type:
+- alpha:
 
-  Character; reserved for future use; currently ignored.
+  Numeric; significance level used by the exact runs test; defaults to
+  0.05.
 
 ## Value
 

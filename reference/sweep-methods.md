@@ -12,6 +12,34 @@ sweep(x, MARGIN, STATS, FUN = "-", check.margin = TRUE, ...)
 sweep(x, MARGIN, STATS, FUN = "-", check.margin = TRUE, ...)
 ```
 
+## Arguments
+
+- x:
+
+  An `FLArray` object.
+
+- MARGIN:
+
+  Dimension(s) over which `STATS` is swept, as in base
+  [`sweep()`](https://rdrr.io/r/base/sweep.html).
+
+- STATS:
+
+  Summary values to sweep out of `x`.
+
+- FUN:
+
+  Function used to carry out the sweep; defaults to `"-"`.
+
+- check.margin:
+
+  Logical; if `TRUE` (default), check that `STATS` conforms with
+  `MARGIN`.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 These methods call base R [`sweep`](https://rdrr.io/r/base/sweep.html)

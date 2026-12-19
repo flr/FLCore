@@ -20,10 +20,6 @@
 
 - units with divisions are parsed (e.g. days/boat \* boat = days)
 
-- 
-
-- 
-
 ## Format
 
 An object of class array

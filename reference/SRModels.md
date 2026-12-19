@@ -47,37 +47,26 @@ mixedsrr()
 
 ## Arguments
 
-- rho:
+- ssf:
 
-  Autoregression
+  Spawning stock input, a numeric vector or matrix; `SF0` defaults to
+  its first column.
 
-- sigma2:
+- R0:
 
-  Autoregression
+  Virgin recruitment.
 
-- obs:
+- Sfrac:
 
-  Observed values
+  Fraction defining the maximum survival relative to the unfished level.
 
-- hat:
+- beta:
 
-  estimated values
+  Exponent of the survival curve.
 
-- steepness:
+- SF0:
 
-  Steepness.
-
-- vbiomass:
-
-  Virgin biomass.
-
-- spr0:
-
-  Spawners per recruit at F=0, see `spr0`.
-
-- model:
-
-  character vector with model name, either 'bevholt' or 'ricker'.
+  Reference spawning stock, defaults to the first column of `ssf`.
 
 ## Details
 
@@ -206,12 +195,12 @@ The FLR Team
 #> $logl
 #> function (a, b, rec, ssb) 
 #> loglAR1(log(rec), log(a * ssb/(b + ssb)))
-#> <bytecode: 0x61f21b5fe078>
-#> <environment: 0x61f21fadc260>
+#> <bytecode: 0x55d899e259d8>
+#> <environment: 0x55d88f023f70>
 #> 
 #> $model
 #> rec ~ a * ssb/(b + ssb)
-#> <environment: 0x61f21fadc260>
+#> <environment: 0x55d88f023f70>
 #> 
 #> $initial
 #> function (rec, ssb) 
@@ -220,8 +209,8 @@ The FLR Team
 #>     b <- max(quantile(c(rec)/c(ssb), 0.9, na.rm = TRUE))
 #>     return(FLPar(a = a, b = a/b))
 #> }
-#> <bytecode: 0x61f21b5fda20>
-#> <environment: 0x61f21fadc260>
+#> <bytecode: 0x55d899e25fc0>
+#> <environment: 0x55d88f023f70>
 #> attr(,"lower")
 #> [1] -Inf -Inf
 #> attr(,"upper")
@@ -232,8 +221,8 @@ The FLR Team
   bevholt()$logl
 #> function (a, b, rec, ssb) 
 #> loglAR1(log(rec), log(a * ssb/(b + ssb)))
-#> <bytecode: 0x61f21b5fe078>
-#> <environment: 0x61f223a81a98>
+#> <bytecode: 0x55d899e259d8>
+#> <environment: 0x55d88efc1f10>
 
 # once an FLSR model is in the workspace ...
   data(nsher)

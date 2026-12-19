@@ -11,6 +11,12 @@ dbind(x, y, ...)
 # S4 method for class 'FLArray,FLArray'
 dbind(x, y, ..., dim = 1)
 
+# S4 method for class 'list,missing'
+dbind(x, dim = 1)
+
+# S4 method for class 'FLArray,missing'
+dbind(x, dim = 1)
+
 qbind(...)
 
 ybind(...)
@@ -22,6 +28,12 @@ sbind(...)
 abind(...)
 
 ibind(...)
+
+# S4 method for class 'FLS,FLS'
+dbind(x, y, ..., dim = 3, names = NULL)
+
+# S4 method for class 'FLQuants,missing'
+dbind(x, dim = 1)
 ```
 
 ## Arguments
@@ -41,6 +53,10 @@ ibind(...)
 - dim:
 
   Dimension to bind on, *numeric* or *character*.
+
+- names:
+
+  If not `NULL`, the dimnames of the result along `dim` are replaced.
 
 ## Value
 

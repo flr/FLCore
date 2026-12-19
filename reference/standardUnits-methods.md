@@ -24,6 +24,10 @@ standardUnits(object, ...)
 
   for which the standard *units* are to be returned
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 A list with the corresponding *units* value for each slot

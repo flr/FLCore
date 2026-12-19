@@ -34,10 +34,6 @@ computeQ(indices, stock, fit)
   An `FLQuants` or `FLQuant` of fitted index values from the stock
   assessment model.
 
-- ...:
-
-  Additional arguments (unused).
-
 ## Value
 
 An `FLQuants` or `FLQuant` of estimated catchability coefficients, one

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Class FLModel</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/classesComp.R" class="external-link"><code>R/classesComp.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLModel.R" class="external-link"><code>R/FLModel.R</code></a></small>
       <div class="d-none name"><code>FLModel.Rd</code></div>
     </div>
 
@@ -38,9 +38,28 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">FLModel</span><span class="op">(</span><span class="va">model</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">FLModel</span><span class="op">(</span><span class="va">model</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLModel'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
+<dd><p>Model definition: a formula, a function, or the name of a model, or missing for an empty object.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An input object</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The <code>FLModel</code> class provides a virtual class that developers of various
@@ -55,7 +74,7 @@ the numerical solver. It can also contain two attributes, <code>upper</code> and
 <code>lower</code> that limit the sarch area for each parameter.</p>
 <p>Various fitting algorithms, similar to those present in the basic R packages,
 are currently available for <code>FLModel</code>, including <code><a href="fmle-methods.html">fmle</a></code>,
-<code>nls-FLCore</code> and <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>.</p>
+<code><a href="https://rdrr.io/r/stats/nls.html" class="external-link">nls</a></code> and <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>

@@ -12,6 +12,17 @@ exp(x)
 log(x, ...)
 ```
 
+## Arguments
+
+- x:
+
+  An `FLQuant` object.
+
+- ...:
+
+  Further arguments passed to
+  [`base::log()`](https://rdrr.io/r/base/Log.html).
+
 ## Details
 
 This method simply calls R's

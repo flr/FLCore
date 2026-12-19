@@ -3,6 +3,19 @@
 A basic 6D array class. No objects of this class are created in FLCore,
 as it is used only for method inheritance.
 
+## Usage
+
+``` r
+# S4 method for class 'FLArray'
+dim(x)
+```
+
+## Arguments
+
+- x:
+
+  An input object
+
 ## Slots
 
 - .Data:

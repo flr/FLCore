@@ -11,7 +11,7 @@ different mechanisms."><meta property="og:image" content="/logo.png"></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,7 @@ different mechanisms."><meta property="og:image" content="/logo.png"></head><bod
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Extend a FLR object along the year dimension and set future assumed values</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLStock.R" class="external-link"><code>R/FLStock.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLStock.R" class="external-link"><code>R/FLStock.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLI.R" class="external-link"><code>R/FLI.R</code></a>, and 2 more</small>
       <div class="d-none name"><code>fwdWindow.Rd</code></div>
     </div>
 
@@ -54,7 +54,19 @@ different mechanisms.</p>
 <span>  fun <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"geomean"</span>, <span class="st">"sample"</span><span class="op">)</span>,</span>
 <span>  years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>wt <span class="op">=</span> <span class="va">nsq</span>, mat <span class="op">=</span> <span class="va">nsq</span>, m <span class="op">=</span> <span class="va">nsq</span>, spwn <span class="op">=</span> <span class="va">nsq</span>, discards.ratio <span class="op">=</span> <span class="va">nsq</span>, catch.sel</span>
 <span>    <span class="op">=</span> <span class="va">nsq</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLI,missing'</span></span>
+<span><span class="fu">fwdWindow</span><span class="op">(</span><span class="va">x</span>, end <span class="op">=</span> <span class="fu"><a href="dims.html">dims</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">maxyear</span>, nsq <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLBiol,missing'</span></span>
+<span><span class="fu">fwdWindow</span><span class="op">(</span><span class="va">x</span>, end <span class="op">=</span> <span class="fu"><a href="dims.html">dims</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">maxyear</span>, nsq <span class="op">=</span> <span class="fl">3</span>, deviances <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLStocks,ANY'</span></span>
+<span><span class="fu">fwdWindow</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLIndices,ANY'</span></span>
+<span><span class="fu">fwdWindow</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -67,6 +79,30 @@ different mechanisms.</p>
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
 <dd><p>A second object from which information is taken.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
+<dt id="arg-end">end<a class="anchor" aria-label="anchor" href="#arg-end"></a></dt>
+<dd><p>Last year to extend the object to; defaults to the last year of <code>x</code>.</p></dd>
+
+
+<dt id="arg-nsq">nsq<a class="anchor" aria-label="anchor" href="#arg-nsq"></a></dt>
+<dd><p>Number of most recent years used to compute the extended values; defaults to 3.</p></dd>
+
+
+<dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
+<dd><p>Function applied to each slot: <code>"mean"</code>, <code>"geomean"</code> or <code>"sample"</code>. A named vector sets it per slot.</p></dd>
+
+
+<dt id="arg-years">years<a class="anchor" aria-label="anchor" href="#arg-years"></a></dt>
+<dd><p>Named list giving, per slot, either a number of most recent years or a vector of years to use.</p></dd>
+
+
+<dt id="arg-deviances">deviances<a class="anchor" aria-label="anchor" href="#arg-deviances"></a></dt>
+<dd><p>Deviances for the extended years: an <code>FLQuant</code>, a numeric value, or a function applied to the existing deviances.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -10,6 +10,20 @@ the catch equation
 catch.n(object, harvest, m)
 ```
 
+## Arguments
+
+- object:
+
+  An `FLQuant` of abundance-at-age or length.
+
+- harvest:
+
+  An `FLQuant` of fishing mortality-at-age or length.
+
+- m:
+
+  An `FLQuant` of natural mortality-at-age or length.
+
 ## Details
 
 The catch-at-age/length, commonly found in the catch.n slot of an

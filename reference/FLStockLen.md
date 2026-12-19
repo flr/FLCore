@@ -14,6 +14,17 @@ FLStockLen(object, ...)
 FLStockLen(object, ...)
 ```
 
+## Arguments
+
+- object:
+
+  An object from which the FLStockLen is built, or missing for an empty
+  object.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 The `FLStockLen` object contains a length based representation of a fish
@@ -112,11 +123,11 @@ assessment (i.e. estimates of abundance and removal rates).
 
 ## See also
 
-[\[](https://rdrr.io/r/base/Extract.html), \[\<-, as.FLBiol, as.FLSR,
-[computeCatch](compute.md), [computeDiscards](compute.md),
+[\[](https://rdrr.io/r/base/Extract.html), \[\<-, `as.FLBiol`,
+`as.FLSR`, [computeCatch](compute.md), [computeDiscards](compute.md),
 [computeLandings](compute.md),
 [plot](https://rdrr.io/r/graphics/plot.default.html), [ssb](ssb.md),
-ssbpurec, [trim](trim.md), [FLComp](FLComp.md)
+`ssbpurec`, [trim](trim.md), [FLComp](FLComp.md)
 
 ## Author
 

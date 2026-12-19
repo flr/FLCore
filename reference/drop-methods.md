@@ -9,6 +9,12 @@ Delete the dimensions of an array which have only one level.
 drop(x)
 ```
 
+## Arguments
+
+- x:
+
+  An `FLArray` object.
+
 ## Details
 
 This method calls R's [base::drop](https://rdrr.io/r/base/drop.html) on

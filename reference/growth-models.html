@@ -13,7 +13,7 @@ richards"><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,42 @@ richards"><meta property="og:image" content="/logo.png"></head><body>
 <span><span class="fu">richards</span><span class="op">(</span><span class="va">linf</span>, <span class="va">k</span>, <span class="va">b</span>, <span class="va">m</span>, <span class="va">age</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-linf">linf<a class="anchor" aria-label="anchor" href="#arg-linf"></a></dt>
+<dd><p>Asymptotic length.</p></dd>
+
+
+<dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
+<dd><p>Growth coefficient.</p></dd>
+
+
+<dt id="arg-t-">t0<a class="anchor" aria-label="anchor" href="#arg-t-"></a></dt>
+<dd><p>Age at which length is zero, the theoretical origin.</p></dd>
+
+
+<dt id="arg-age">age<a class="anchor" aria-label="anchor" href="#arg-age"></a></dt>
+<dd><p>Numeric vector of ages.</p></dd>
+
+
+<dt id="arg-len">len<a class="anchor" aria-label="anchor" href="#arg-len"></a></dt>
+<dd><p>Numeric vector of lengths, for the inverse von Bertalanffy model.</p></dd>
+
+
+<dt id="arg-a">a<a class="anchor" aria-label="anchor" href="#arg-a"></a></dt>
+<dd><p>Parameter <code>a</code> of the Gompertz model.</p></dd>
+
+
+<dt id="arg-b">b<a class="anchor" aria-label="anchor" href="#arg-b"></a></dt>
+<dd><p>Shape parameter <code>b</code> of the Richards model.</p></dd>
+
+
+<dt id="arg-m">m<a class="anchor" aria-label="anchor" href="#arg-m"></a></dt>
+<dd><p>Shape parameter <code>m</code> of the Richards model.</p></dd>
+
+</dl></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -65,7 +101,7 @@ richards"><meta property="og:image" content="/logo.png"></head><body>
 <span class="r-out co"><span class="r-pr">#&gt;</span> {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     linf * (1 - exp((-k * (age - t0))))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f205565ca8&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d88a3b9d70&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: namespace:FLCore&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">vonbert</span><span class="op">(</span>linf<span class="op">=</span><span class="fl">35</span>, k<span class="op">=</span><span class="fl">0.352</span>, t0<span class="op">=</span><span class="op">-</span><span class="fl">0.26</span>, age<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">14</span><span class="op">)</span></span></span>

@@ -15,7 +15,7 @@ to operate along."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@ to operate along."><meta property="og:image" content="/logo.png"></head><body>
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Summaries by dimension</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuant.R" class="external-link"><code>R/FLQuant.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuantDistr.R" class="external-link"><code>R/FLQuantDistr.R</code></a>, and 1 more</small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuant.R" class="external-link"><code>R/FLQuant.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuantDistr.R" class="external-link"><code>R/FLQuantDistr.R</code></a>, and 2 more</small>
       <div class="d-none name"><code>dimSummaries.Rd</code></div>
     </div>
 
@@ -224,7 +224,10 @@ to operate along.</p>
 <span><span class="fu">iterVars</span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLPar'</span></span>
-<span><span class="fu">iterSums</span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">iterSums</span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuants'</span></span>
+<span><span class="fu">iterMedians</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -233,6 +236,10 @@ to operate along.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>An object.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>

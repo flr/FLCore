@@ -23,9 +23,9 @@ orig(object)
 
   Input numeric object
 
-- ...:
+- orig:
 
-  Additonal arguments
+  Original object being jackknifed.
 
 ## Slots
 

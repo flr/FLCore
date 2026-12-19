@@ -54,6 +54,20 @@ histogram(x, data, ...)
 densityplot(x, data, ...)
 ```
 
+## Arguments
+
+- x:
+
+  A formula describing the plot, e.g. `age~year`.
+
+- data:
+
+  An `FLQuant`, `FLQuants`, `FLCohort` or `FLComp` object with the data.
+
+- ...:
+
+  Further arguments passed to the lattice function.
+
 ## Details
 
 Plot methods in the
@@ -68,7 +82,7 @@ description of each plot method and all possible arguments.
 Plot methods from lattice are called by passing a
 [data.frame](https://rdrr.io/r/base/data.frame.html) obtained by
 converting the FLR objects using as.data.frame. For details on this
-transformation, see as.data.frame-FLCore.
+transformation, see as.data.frame.
 
 ## Generic function
 

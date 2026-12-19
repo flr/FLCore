@@ -98,7 +98,7 @@ provided, this is used for sizing but not stored in any slot.
 
 - Iters:
 
-  The dimname for iter1 should be '1'.
+  The dimname for iter\\1\\ should be '1'.
 
 - Dimnames:
 
@@ -107,9 +107,9 @@ provided, this is used for sizing but not stored in any slot.
 
 ## See also
 
-as.FLBiol, as.FLSR, [coerce](https://rdrr.io/r/methods/setAs.html),
+`as.FLBiol`, `as.FLSR`, [coerce](https://rdrr.io/r/methods/setAs.html),
 [plot](https://rdrr.io/r/graphics/plot.default.html), [ssb](ssb.md)
-catch.n,FLBiol-method
+`catch.n`
 
 ## Author
 

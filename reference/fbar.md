@@ -21,6 +21,10 @@ fbar(object, minAge = dims(object)$min + 1, maxAge = dims(object)$max - 1, ...)
 
   An [FLStock](FLStock.md) object.
 
+- ...:
+
+  Further arguments passed to methods.
+
 - min:
 
   Integer. Minimum age to include in the mean. Defaults to the value
@@ -63,11 +67,11 @@ The method accepts both `"f"` and `"hr"` as valid units for the
   slot are specific to the [FLStock](FLStock.md) class, and define the
   reference age range for fishing-mortality calculations. These are set
   when the [FLStock](FLStock.md) object is created or read, and can be
-  altered using FLCore::`range()<-`.
+  altered using `range()<-`.
 
 - `fbar(FLBiol)`: For FLBiol objects, fbar is calculated from stock
   numbers (n) and natural mortality (m) by estimating fishing mortality
-  from the cohort decline, i.e., F = log(nage/nage+1) - Mage
+  from the cohort decline, i.e., F = log(n\\age\\/n\\age+1\\) - M\\age\\
 
 ## See also
 

@@ -17,6 +17,10 @@ production(object, what = "ssb", ...)
 
   An object with biomass and catch data.
 
+- ...:
+
+  Further arguments passed to methods.
+
 - what:
 
   One of the production options: "ssb", "biomass", or "exploitation".

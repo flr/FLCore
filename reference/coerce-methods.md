@@ -38,13 +38,18 @@ coerce(from, to = "predictModel", strict = TRUE)
 
 ## Arguments
 
-- object:
+- from:
 
   Object to be converted.
 
-- Class:
+- to:
 
   Name of the class to convert the object to, `character`.
+
+- strict:
+
+  Logical; if `TRUE` (default), the result is of exactly class `to`, as
+  in [`methods::as()`](https://rdrr.io/r/methods/as.html).
 
 ## Value
 
@@ -113,7 +118,8 @@ the base `FLQuants` slot.
 
 ## See also
 
-base::as, base::coerce
+[methods::as](https://rdrr.io/r/methods/as.html),
+[methods::coerce](https://rdrr.io/r/methods/setAs.html)
 
 ## Author
 

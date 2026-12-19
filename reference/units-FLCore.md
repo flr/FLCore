@@ -13,12 +13,6 @@ units(x) <- value
 
 setunits(x, value)
 
-# S4 method for class 'FLPar'
-units(x)
-
-# S4 method for class 'FLPar,character'
-units(x) <- value
-
 # S4 method for class 'FLComp'
 units(x)
 
@@ -31,6 +25,18 @@ units(x) <- value
 # S4 method for class 'FLComp,function'
 units(x) <- value
 ```
+
+## Arguments
+
+- x:
+
+  An object with units of measurement, such as `FLArray` or `FLPar`.
+
+- value:
+
+  Units of measurement, as a character string.
+
+  units\<-(x,value)
 
 ## Details
 
@@ -54,8 +60,6 @@ units for the slots to be modified.
 ## Generic function
 
 units(x)
-
-units\<-(x,value)
 
 ## See also
 

@@ -12,6 +12,16 @@ FLParJK(object, orig)
 orig(object)
 ```
 
+## Arguments
+
+- object:
+
+  Input numeric object
+
+- orig:
+
+  Original object being jackknifed.
+
 ## Slots
 
 - `.Data`:

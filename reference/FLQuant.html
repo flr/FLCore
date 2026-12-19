@@ -11,7 +11,7 @@ modelling."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,7 +90,9 @@ modelling.</p>
 <span>  iter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span><span class="op">[</span><span class="fl">6</span><span class="op">]</span>,</span>
 <span>  fill.iter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  dim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attributes.html" class="external-link">attributes</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span><span class="op">[[</span><span class="st">"dim"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">knit_print.FLQuant</span><span class="op">(</span><span class="va">x</span>, <span class="va">options</span>, cols <span class="op">=</span> <span class="fl">5</span>, inline <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -128,7 +130,28 @@ modelling.</p>
 <dt id="arg-fill-iter">fill.iter<a class="anchor" aria-label="anchor" href="#arg-fill-iter"></a></dt>
 <dd><p>Should iterations be filled with the same content as the first?</p></dd>
 
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An <code>FLQuant</code> object.</p></dd>
+
+
+<dt id="arg-options">options<a class="anchor" aria-label="anchor" href="#arg-options"></a></dt>
+<dd><p>List of knitr chunk options. Currently unused, but required
+by the knitr <code>knit_print</code> interface.</p></dd>
+
+
+<dt id="arg-cols">cols<a class="anchor" aria-label="anchor" href="#arg-cols"></a></dt>
+<dd><p>Number of years to show at each end of the time axis. Default 5.</p></dd>
+
+
+<dt id="arg-inline">inline<a class="anchor" aria-label="anchor" href="#arg-inline"></a></dt>
+<dd><p>If TRUE, returns a single formatted value as plain text; errors if the object has more than one value across dims 1-5. Ignored when years are truncated. Default <code>FALSE</code>.</p></dd>
+
 </dl></div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>Called for its side effect of printing; see the note on return values below.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The six dimensions are named. The name of the first dimension can be
@@ -144,6 +167,12 @@ obtained through bootstrap, simulation or Bayesian analysis.</p>
 <p>In addition, <code>FLQuant</code> objects contain a <code>units</code> attribute, of
 class <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></code>, intended to contain the units of
 measurement relevant to the data.</p>
+<p>The <code>knit_print</code> method controls how an <code>FLQuant</code> is printed in a knitr
+document. If the object has more than <code>2 * cols</code> years, only the first and
+last <code>cols</code> years are printed, with a line in between indicating how many
+years are not shown. Otherwise the whole object is printed. When the object
+has more than one iter, each cell is summarised as <code>median (mad)</code> across
+iters, and the number of iters is printed above the table.</p>
     </div>
     <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>
@@ -329,7 +358,7 @@ Inputs can be of class:</p><dl><dt><code>vector</code>:</dt>
 <span class="r-in"><span><span class="fu"><a href="quant.html">quant</a></span><span class="op">(</span><span class="va">flq</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "age"</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="plot.html">plot</a></span><span class="op">(</span><span class="va">flq</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">flq</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="FLQuant-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>

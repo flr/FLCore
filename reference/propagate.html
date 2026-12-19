@@ -13,7 +13,7 @@ of the existing, or remain as NA."><meta property="og:image" content="/logo.png"
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@ of the existing, or remain as NA."><meta property="og:image" content="/logo.png"
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Method propagate</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuant.R" class="external-link"><code>R/FLQuant.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuant.R" class="external-link"><code>R/FLQuant.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuantDistr.R" class="external-link"><code>R/FLQuantDistr.R</code></a>, and 7 more</small>
       <div class="d-none name"><code>propagate.Rd</code></div>
     </div>
 
@@ -50,6 +50,30 @@ of the existing, or remain as <code>NA</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLQuant'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuantDistr'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLPar'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLComp'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'predictModel'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLBiol'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLModel'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLCohort'</span></span>
+<span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLlst'</span></span>
 <span><span class="fu">propagate</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span>, fill.iter <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -61,12 +85,16 @@ of the existing, or remain as <code>NA</code>.</p>
 <dd><p>Object to be propagated.</p></dd>
 
 
-<dt id="arg-fill-iter">fill.iter<a class="anchor" aria-label="anchor" href="#arg-fill-iter"></a></dt>
-<dd><p>Should first array be copied to others? Defaults to FALSE.</p></dd>
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
 
 
-<dt id="arg-iters">iters<a class="anchor" aria-label="anchor" href="#arg-iters"></a></dt>
+<dt id="arg-iter">iter<a class="anchor" aria-label="anchor" href="#arg-iter"></a></dt>
 <dd><p>No. of iterations in output.</p></dd>
+
+
+<dt id="arg-fill-iter">fill.iter<a class="anchor" aria-label="anchor" href="#arg-fill-iter"></a></dt>
+<dd><p>Should first array be copied to others? Defaults to TRUE.</p></dd>
 
 </dl></div>
     <div class="section level2">

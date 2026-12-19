@@ -20,6 +20,16 @@ trim(x, ...)
 trim(x, ...)
 ```
 
+## Arguments
+
+- x:
+
+  An object to trim.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 Subsetting of FLR objects can be carried out with dimension names by

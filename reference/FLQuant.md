@@ -54,6 +54,8 @@ FLQuant(
   fill.iter = TRUE,
   dim = attributes(object)[["dim"]]
 )
+
+knit_print.FLQuant(x, options, cols = 5, inline = FALSE, ...)
 ```
 
 ## Arguments
@@ -90,6 +92,30 @@ FLQuant(
 
   Should iterations be filled with the same content as the first?
 
+- x:
+
+  An `FLQuant` object.
+
+- options:
+
+  List of knitr chunk options. Currently unused, but required by the
+  knitr `knit_print` interface.
+
+- cols:
+
+  Number of years to show at each end of the time axis. Default 5.
+
+- inline:
+
+  If TRUE, returns a single formatted value as plain text; errors if the
+  object has more than one value across dims 1-5. Ignored when years are
+  truncated. Default `FALSE`.
+
+## Value
+
+Called for its side effect of printing; see the note on return values
+below.
+
 ## Details
 
 The six dimensions are named. The name of the first dimension can be
@@ -106,6 +132,14 @@ through bootstrap, simulation or Bayesian analysis.
 In addition, `FLQuant` objects contain a `units` attribute, of class
 [`character`](https://rdrr.io/r/base/character.html), intended to
 contain the units of measurement relevant to the data.
+
+The `knit_print` method controls how an `FLQuant` is printed in a knitr
+document. If the object has more than `2 * cols` years, only the first
+and last `cols` years are printed, with a line in between indicating how
+many years are not shown. Otherwise the whole object is printed. When
+the object has more than one iter, each cell is summarised as
+`median (mad)` across iters, and the number of iters is printed above
+the table.
 
 ## Slots
 

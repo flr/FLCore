@@ -13,11 +13,21 @@ selected dimension.
 quantTotals(x, ...)
 ```
 
+## Arguments
+
+- x:
+
+  An object.
+
+- ...:
+
+  Further arguments passed to methods.
+
+  yearTotals(x)
+
 ## Generic function
 
 quantTotals(x)
-
-yearTotals(x)
 
 ## See also
 

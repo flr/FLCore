@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Methods iter</h1>
-      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/flr/FLCore/blob/master/R/genericMethods.R" class="external-link"><code>R/genericMethods.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLArray.R" class="external-link"><code>R/FLArray.R</code></a>, <a href="https://github.com/flr/FLCore/blob/master/R/FLQuant.R" class="external-link"><code>R/FLQuant.R</code></a>, and 8 more</small>
       <div class="d-none name"><code>iter.Rd</code></div>
     </div>
 
@@ -40,10 +40,93 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S4 method for class 'ANY'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">i</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S4 method for class 'FLArray'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuant,FLQuant'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuant,numeric'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLPar'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLPar,FLPar'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLPar,numeric'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLComp'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLComp,FLComp'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLQuants'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'predictModel'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'predictModel,predictModel'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLBiol'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLBiol,FLBiol'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLModel'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">it</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'logLik'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLCohort,FLCohort'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">object</span>, <span class="va">iter</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLlst'</span></span>
 <span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">iter</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-obj">obj<a class="anchor" aria-label="anchor" href="#arg-obj"></a></dt>
+<dd><p>Object from which iterations are selected.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Index for a subset call; a numeric <code>i</code> raises an error, as no <code>iter</code> method is defined for the class.</p></dd>
+
+
+<dt id="arg-iter">iter<a class="anchor" aria-label="anchor" href="#arg-iter"></a></dt>
+<dd><p>Iteration or iterations to select, as an integer index.</p></dd>
+
+
+<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>Object in which iterations are replaced, for <code>iter&lt;-</code>.</p></dd>
+
+
+<dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
+<dd><p>Replacement object or values, for <code>iter&lt;-</code>.</p></dd>
+
+
+<dt id="arg-it">it<a class="anchor" aria-label="anchor" href="#arg-it"></a></dt>
+<dd><p>Iterations to select, as integer indices.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>To extract or modify a subset of the iterations contained in an FLR object,

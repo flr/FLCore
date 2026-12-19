@@ -7,9 +7,91 @@ Select or modify iterations of an FLR object
 ``` r
 iter(obj, ...)
 
+# S4 method for class 'ANY'
+iter(obj, i, ...)
+
 # S4 method for class 'FLArray'
 iter(obj, iter)
+
+# S4 method for class 'FLQuant,FLQuant'
+iter(object, iter) <- value
+
+# S4 method for class 'FLQuant,numeric'
+iter(object, iter) <- value
+
+# S4 method for class 'FLPar'
+iter(obj, iter)
+
+# S4 method for class 'FLPar,FLPar'
+iter(object, iter) <- value
+
+# S4 method for class 'FLPar,numeric'
+iter(object, iter) <- value
+
+# S4 method for class 'FLComp'
+iter(obj, iter)
+
+# S4 method for class 'FLComp,FLComp'
+iter(object, iter) <- value
+
+# S4 method for class 'FLQuants'
+iter(obj, iter)
+
+# S4 method for class 'predictModel'
+iter(obj, iter)
+
+# S4 method for class 'predictModel,predictModel'
+iter(object, iter) <- value
+
+# S4 method for class 'FLBiol'
+iter(obj, iter)
+
+# S4 method for class 'FLBiol,FLBiol'
+iter(object, iter) <- value
+
+# S4 method for class 'FLModel'
+iter(obj, it)
+
+# S4 method for class 'logLik'
+iter(obj, iter)
+
+# S4 method for class 'FLCohort,FLCohort'
+iter(object, iter) <- value
+
+# S4 method for class 'FLlst'
+iter(obj, iter)
 ```
+
+## Arguments
+
+- obj:
+
+  Object from which iterations are selected.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- i:
+
+  Index for a subset call; a numeric `i` raises an error, as no `iter`
+  method is defined for the class.
+
+- iter:
+
+  Iteration or iterations to select, as an integer index.
+
+- object:
+
+  Object in which iterations are replaced, for `iter<-`.
+
+- value:
+
+  Replacement object or values, for `iter<-`.
+
+- it:
+
+  Iterations to select, as integer indices.
 
 ## Details
 

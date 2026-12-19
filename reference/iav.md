@@ -11,6 +11,12 @@ missing as values are assigned to the final year of each pair.
 iav(object)
 ```
 
+## Arguments
+
+- object:
+
+  An `FLQuant` with a year dimension.
+
 ## Value
 
 An object of the same class as object.

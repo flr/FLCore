@@ -46,6 +46,28 @@ FLCohort(object, dim = rep(1, 6), dimnames = "missing", units = "NA", iter = 1)
 
   Additonal arguments
 
+- units:
+
+  Units of measurement of the object.
+
+- dim:
+
+  Integer vector of the six dimension lengths. Defaults to 1 for each
+  dimension.
+
+- dimnames:
+
+  List of dimension names, or `"missing"` to derive them from `object`
+  or `dim`.
+
+- iter:
+
+  Number of iterations, i.e. length of the sixth dimension.
+
+- fill.iter:
+
+  Logical; if `FALSE`, iterations after the first are set to `NA`.
+
 ## Details
 
 This class represents cohorts in columns. It simply shifts the typical
@@ -72,10 +94,9 @@ Objects of this class are generally constructed from an
 
 [\[](https://rdrr.io/r/base/Extract.html),
 [as.data.frame](https://rdrr.io/r/base/as.data.frame.html),
-[bubbles](bubbles.md), ccplot, FLCohort,FLQuant-method, flc2flq,
+[bubbles](bubbles.md), `ccplot`, FLCohort,FLQuant-method, `flc2flq`,
 [plot](https://rdrr.io/r/graphics/plot.default.html), [quant](quant.md),
-[trim](trim.md), [units](https://rdrr.io/r/base/units.html),
-units\<-,FLCohort,character-method,
+[trim](trim.md), [units](https://rdrr.io/r/base/units.html), `units<-`,
 [xyplot](https://rdrr.io/pkg/lattice/man/xyplot.html),
 [array](https://rdrr.io/r/base/array.html)
 

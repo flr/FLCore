@@ -14,7 +14,27 @@ quant(object)
 
 # S4 method for class 'FLArray,character'
 quant(object) <- value
+
+setquant(x, value)
 ```
+
+## Arguments
+
+- object:
+
+  An object of any FLArray-based class.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- value:
+
+  New name for the first dimension, as a character string.
+
+- x:
+
+  FLQuant or FLPar object to modifty
 
 ## Generic function
 

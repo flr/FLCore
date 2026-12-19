@@ -63,23 +63,6 @@ fmle(
   Additional arguments passed to internal calls (for example to `fmle`
   when invoked programmatically).
 
-- seq.iter:
-
-  Logical; if `TRUE` (default) the method will fit across iterations
-  (the object's `iter` dimension) and return per-iteration results. If
-  `FALSE`, fitting is performed once.
-
-- preconvert:
-
-  Logical; if `TRUE` the data objects are converted (via `c`) prior to
-  calling the log-likelihood, which can speed up calls for some models.
-  Default is `FALSE`.
-
-- model:
-
-  Optional character or function to reset the model definition (i.e.
-  replace `object@model`) before fitting.
-
 ## Value
 
 The input `FLModel` object with updated slots: `params`, `logLik`,

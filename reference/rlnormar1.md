@@ -37,7 +37,7 @@ rlnormar1(
 
 - rho:
 
-  Numeric. AR(1) autocorrelation parameter(s) in -1, 1. Recycled to
+  Numeric. AR(1) autocorrelation parameter(s) in \\-1, 1\\. Recycled to
   length `n` if necessary.
 
 - years:

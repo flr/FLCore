@@ -6,7 +6,32 @@ A class for storing parameters of a model.
 
 ``` r
 FLPar(object, ...)
+
+# S4 method for class 'FLPar'
+units(x)
+
+# S4 method for class 'FLPar,character'
+units(x) <- value
 ```
+
+## Arguments
+
+- object:
+
+  An object from which the FLPar is built, or missing for an empty
+  object.
+
+- ...:
+
+  Further arguments passed to methods.
+
+- x:
+
+  An object of class `FLPar`.
+
+- value:
+
+  Units of measurement, as a character string.
 
 ## Details
 
@@ -34,13 +59,12 @@ parameter samples.
 [as.data.frame](https://rdrr.io/r/base/as.data.frame.html),
 [densityplot](https://rdrr.io/pkg/lattice/man/histogram.html),
 [histogram](https://rdrr.io/pkg/lattice/man/histogram.html),
-[iter](iter.md), iter\<-, [mean](https://rdrr.io/r/base/mean.html),
+[iter](iter.md), `iter<-`, [mean](https://rdrr.io/r/base/mean.html),
 [median](https://rdrr.io/r/stats/median.html),
 [plot](https://rdrr.io/r/graphics/plot.default.html),
 [splom](https://rdrr.io/pkg/lattice/man/splom.html),
-[summary](https://rdrr.io/r/base/summary.html),
-[units,FLPar-method](units-FLCore.md), units\<-,FLPar,character-method,
-[var](https://rdrr.io/r/stats/cor.html)
+[summary](https://rdrr.io/r/base/summary.html), units,FLPar-method,
+units\<-,FLPar,character-method, [var](https://rdrr.io/r/stats/cor.html)
 
 ## Author
 

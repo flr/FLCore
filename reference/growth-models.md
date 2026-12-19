@@ -20,6 +20,40 @@ gompertz(linf, a, k, age)
 richards(linf, k, b, m, age)
 ```
 
+## Arguments
+
+- linf:
+
+  Asymptotic length.
+
+- k:
+
+  Growth coefficient.
+
+- t0:
+
+  Age at which length is zero, the theoretical origin.
+
+- age:
+
+  Numeric vector of ages.
+
+- len:
+
+  Numeric vector of lengths, for the inverse von Bertalanffy model.
+
+- a:
+
+  Parameter `a` of the Gompertz model.
+
+- b:
+
+  Shape parameter `b` of the Richards model.
+
+- m:
+
+  Shape parameter `m` of the Richards model.
+
 ## Examples
 
 ``` r
@@ -29,7 +63,7 @@ vonbert
 #> {
 #>     linf * (1 - exp((-k * (age - t0))))
 #> }
-#> <bytecode: 0x61f205565ca8>
+#> <bytecode: 0x55d88a3b9d70>
 #> <environment: namespace:FLCore>
 
 vonbert(linf=35, k=0.352, t0=-0.26, age=1:14)

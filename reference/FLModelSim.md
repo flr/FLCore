@@ -11,6 +11,17 @@ FLModelSim(object, ...)
 FLModelSim(object, ...)
 ```
 
+## Arguments
+
+- object:
+
+  An object from which the FLModelSim is built, or missing for an empty
+  object.
+
+- ...:
+
+  Further arguments passed to methods.
+
 ## Details
 
 The `FLModelSim` class provides a virtual class that developers of
@@ -25,7 +36,7 @@ models.
 
 Various fitting algorithms, similar to those present in the basic R
 packages, are currently available for `FLModelSim`, including
-[`fmle`](fmle-methods.md), `nls-FLCore` and
+[`fmle`](fmle-methods.md), [`nls`](https://rdrr.io/r/stats/nls.html) and
 [`glm`](https://rdrr.io/r/stats/glm.html).
 
 ## Slots

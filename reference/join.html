@@ -9,7 +9,7 @@ are different. This is the reverse operation to divide."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,10 @@ are different. This is the reverse operation to divide.</p>
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
 <dd><p>An object to join</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -144,7 +148,7 @@ are different. This is the reverse operation to divide.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   10  13250   9737   8319   7618   6699   5886</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> units:  1000 </span>
-<span class="r-in"><span><span class="va">div</span> <span class="op">&lt;-</span> <span class="fu">divide</span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, dim<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">div</span> <span class="op">&lt;-</span> <span class="fu"><a href="divide.html">divide</a></span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, dim<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">is</span><span class="op">(</span><span class="va">div</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "FLQuants" "FLlst"    "list"     "vector"  </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">div</span><span class="op">)</span></span></span>
@@ -239,7 +243,7 @@ are different. This is the reverse operation to divide.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   10    3674    4099    5958    6821    7394    8703    8883</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> units:  1000 </span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu">join</span><span class="op">(</span><span class="fu">divide</span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, dim<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu">join</span><span class="op">(</span><span class="fu"><a href="divide.html">divide</a></span><span class="op">(</span><span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span>, dim<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="accessors.html">catch.n</a></span><span class="op">(</span><span class="va">ple4</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 </code></pre></div>
     </div>

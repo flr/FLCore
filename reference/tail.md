@@ -27,13 +27,17 @@ head(x, n = 1, dim = 2, ...)
 
   Dimension to extract from, defaults to 2, 'year'.
 
+- ...:
+
+  Further arguments passed to methods.
+
 ## Value
 
 An FLQuant with the extracted elements.
 
 ## See also
 
-base::tail
+[utils::tail](https://rdrr.io/r/utils/head.html)
 
 ## Author
 

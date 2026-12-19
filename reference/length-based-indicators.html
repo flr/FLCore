@@ -11,7 +11,7 @@ lc, length at first capture"><meta property="og:image" content="/logo.png"></hea
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,82 @@ lc, length at first capture</p>
 <span><span class="fu">bheqz</span><span class="op">(</span><span class="va">x</span>, <span class="va">linf</span>, <span class="va">k</span>, <span class="va">t0</span>, lc <span class="op">=</span> <span class="fu">lc50</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>An FLR object, such as an <code>FLStock</code> or <code>FLIndex</code>, from which the <code>metric</code> is extracted.</p></dd>
+
+
+<dt id="arg-indicators">indicators<a class="anchor" aria-label="anchor" href="#arg-indicators"></a></dt>
+<dd><p>Character vector of indicator names, or functions, to compute, e.g. <code>"lbar"</code>.</p></dd>
+
+
+<dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
+<dd><p>Growth model function used to build the age-length key; defaults to <code>vonbert</code>.</p></dd>
+
+
+<dt id="arg-params">params<a class="anchor" aria-label="anchor" href="#arg-params"></a></dt>
+<dd><p>An <code>FLPar</code> with the growth model parameters (e.g. <code>linf</code>, <code>k</code>, <code>t0</code>), passed to the indicators.</p></dd>
+
+
+<dt id="arg-cv">cv<a class="anchor" aria-label="anchor" href="#arg-cv"></a></dt>
+<dd><p>Coefficient of variation of length-at-age in the age-length key; defaults to 0.1.</p></dd>
+
+
+<dt id="arg-lmax">lmax<a class="anchor" aria-label="anchor" href="#arg-lmax"></a></dt>
+<dd><p>Maximum length in the age-length key, as a multiple of <code>linf</code>; defaults to 1.25.</p></dd>
+
+
+<dt id="arg-bin">bin<a class="anchor" aria-label="anchor" href="#arg-bin"></a></dt>
+<dd><p>Length bin width of the age-length key; defaults to 1.</p></dd>
+
+
+<dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
+<dd><p>Number of samples passed to <code>lenSamples()</code>; defaults to 500.</p></dd>
+
+
+<dt id="arg-metric">metric<a class="anchor" aria-label="anchor" href="#arg-metric"></a></dt>
+<dd><p>Name or function of the quantity extracted from <code>object</code>, e.g. <code>catch.n</code> (default) or <code>index</code>.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Extra arguments merged into <code>params</code> and passed to the indicator functions.</p></dd>
+
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>A length composition, with a <code>len</code> dimension, as returned by <code>lenSamples()</code>.</p></dd>
+
+
+<dt id="arg-quantile">quantile<a class="anchor" aria-label="anchor" href="#arg-quantile"></a></dt>
+<dd><p>Quantile of the length distribution, between 0 and 1; defaults to 0.5.</p></dd>
+
+
+<dt id="arg-lenwt">lenwt<a class="anchor" aria-label="anchor" href="#arg-lenwt"></a></dt>
+<dd><p>An <code>FLPar</code> with length-weight parameters <code>a</code> and <code>b</code>, so that weight = a * length^b.</p></dd>
+
+
+<dt id="arg-linf">linf<a class="anchor" aria-label="anchor" href="#arg-linf"></a></dt>
+<dd><p>Asymptotic length of the growth model.</p></dd>
+
+
+<dt id="arg-lopt">lopt<a class="anchor" aria-label="anchor" href="#arg-lopt"></a></dt>
+<dd><p>Optimal length; defaults to 2/3 of <code>linf</code>.</p></dd>
+
+
+<dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
+<dd><p>Growth coefficient of the growth model.</p></dd>
+
+
+<dt id="arg-t-">t0<a class="anchor" aria-label="anchor" href="#arg-t-"></a></dt>
+<dd><p>Theoretical age at length zero.</p></dd>
+
+
+<dt id="arg-lc">lc<a class="anchor" aria-label="anchor" href="#arg-lc"></a></dt>
+<dd><p>Length at 50 percent selection; defaults to <code>lc50(x)</code>.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
 

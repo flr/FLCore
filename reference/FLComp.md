@@ -4,6 +4,19 @@ A virtual class that forms the basis for most FLR classes composed of
 slots of class [`FLQuant`](FLQuant.md). No objects of this class can be
 constructed.
 
+## Usage
+
+``` r
+# S4 method for class 'FLComp'
+dim(x)
+```
+
+## Arguments
+
+- x:
+
+  An input object
+
 ## Validity
 
 - Dimensions:
@@ -12,7 +25,7 @@ constructed.
 
 - Iters:
 
-  The dimname for iter1 should be '1'.
+  The dimname for iter\\1\\ should be '1'.
 
 - Dimnames:
 
@@ -39,7 +52,7 @@ constructed.
 
 [\[](https://rdrr.io/r/base/Extract.html), \[\<-,
 [as.data.frame](https://rdrr.io/r/base/as.data.frame.html),
-[iter](iter.md), [propagate](propagate.md), qapply,
+[iter](iter.md), [propagate](propagate.md), `qapply`,
 [summary](https://rdrr.io/r/base/summary.html),
 [transform](https://rdrr.io/r/base/transform.html), [trim](trim.md),
 [units,FLComp-method](units-FLCore.md), units\<-,FLComp,list-method,

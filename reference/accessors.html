@@ -13,7 +13,7 @@ value."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">FLCore</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.6.35</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,9 +125,9 @@ value.</p>
 <span></span>
 <span><span class="fu">initial</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">logLik</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/logLik.html" class="external-link">logLik</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
-<span><span class="fu">vcov</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
 <span><span class="fu">hessian</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -137,7 +137,7 @@ value.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
-<span><span class="fu">fitted</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
 <span><span class="fu">rec</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -163,8 +163,28 @@ value.</p>
 <dd><p>The object from which a slot is to be extracted or replaced</p></dd>
 
 
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to methods.</p></dd>
+
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>An object of class FLComp, or with a <code>range</code> slot.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Name or names of the range elements to replace, e.g. <code>"min"</code>.</p></dd>
+
+
 <dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
 <dd><p>Object to be inserted into the relevant slot</p></dd>
+
+
+<dt id="arg-catch">catch<a class="anchor" aria-label="anchor" href="#arg-catch"></a></dt>
+<dd><p>Catch numbers, as an FLQuant, from which the harvest is computed.</p></dd>
+
+
+<dt id="arg-metier">metier<a class="anchor" aria-label="anchor" href="#arg-metier"></a></dt>
+<dd><p>Metier (fishery) identifier. Only methods that do not use it are defined.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -258,8 +278,8 @@ assigned directly to an object using <em>catch&lt;-</em>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }, target = new("signature", .Data = "FLS", names = "object", </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     package = "FLCore"), defined = new("signature", .Data = "FLS", </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     names = "object", package = "FLCore"), generic = "catch")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x61f1f9262c60&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61f1f9254e20&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;bytecode: 0x55d878312dd0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x55d87830ab70&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"target")</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> An object of class “signature”</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object </span>
