@@ -14,6 +14,8 @@
 #' This includes information on abundances, natural mortality and fecundity.
 #'
 #' @name FLBiol
+#' @rdname FLBiol
+#' @aliases FLBiol-class
 #' @slot name Name of the object. \code{character}.
 #' @slot desc Brief description of the object. \code{character}.
 #' @slot range Named numeric vector describing the range of the object. \code{numeric}.
@@ -91,6 +93,9 @@ invisible(createFLAccesors("FLBiol", exclude=c('name', 'desc', 'range', 'fec', '
 #' \code{srparams}.
 #'
 #' @name FLBiolcpp
+#' @rdname FLBiolcpp
+#' @aliases FLBiolcpp-class
+#' @docType class
 #' @slot name Name of the object. \code{character}.
 #' @slot desc Brief description of the object. \code{character}.
 #' @slot range Named numeric vector describing the range of the object. \code{numeric}.
@@ -502,7 +507,7 @@ setMethod("summary", signature(object="FLBiol"),
 
 # FLBiol()   {{{
 #' @rdname FLBiol
-#' @aliases FLBiol,missing-method FLBiol,FLQuant-method FLBiolcpp-class
+#' @aliases FLBiol,missing-method FLBiol,FLQuant-method
 setMethod('FLBiol', signature(object='FLQuant'),
   function(object, plusgroup=dims(object)$max, ...) {
 

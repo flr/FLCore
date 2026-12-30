@@ -4,9 +4,9 @@
 \name{FLBiol}
 \alias{FLBiol}
 \alias{FLBiol-methods}
+\alias{FLBiol-class}
 \alias{FLBiol,FLQuant-method}
 \alias{FLBiol,missing-method}
-\alias{FLBiolcpp-class}
 \title{Class FLBiol}
 \usage{
 FLBiol(object, ...)

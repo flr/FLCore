@@ -5,6 +5,7 @@
 \name{FLQuantPoint}
 \alias{FLQuantPoint}
 \alias{FLQuantPoint-methods}
+\alias{FLQuantPoint-class}
 \alias{FLQuantPoint,missing-method}
 \alias{FLQuantPoint,FLQuant-method}
 \alias{n,FLQuantPoint-method}

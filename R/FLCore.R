@@ -104,7 +104,7 @@
 #' | [FLIndex] | [FLI] | Index of abundance by age (adds `type`). |
 #' | [FLIndexBiomass] | [FLI] | Biomass index. |
 #' | [FLBiol] | [FLComp] | Biological population: `n`, `m`, `wt`, `mat`, `fec`, `rec`, `spwn`. |
-#' | [FLBiolcpp][FLBiol] | [FLComp] | Variant of [FLBiol] documented on the same page. |
+#' | [FLBiolcpp] | [FLComp] | Variant of [FLBiol] for C++ code. |
 #' | [FLModel] | [FLComp] | Statistical model: `model` formula, `logl`, `params`, `initial`, `residuals`, `fitted`, `vcov` and more. |
 #' | [FLSR] | [FLModel] | Stock-recruit model, adds `rec`, `ssb` and `covar`. See [SRModels]. |
 #' | [FLModelSim] | none | A model formula with `params`, `vcov` and `distr`, for simulating from. |

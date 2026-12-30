@@ -4,11 +4,13 @@
 \name{FLQuant}
 \alias{FLQuant}
 \alias{FLQuant-methods}
+\alias{FLQuant-class}
 \alias{FLQuant,missing-method}
 \alias{FLQuant,vector-method}
 \alias{FLQuant,array-method}
 \alias{FLQuant,matrix-method}
 \alias{FLQuant,FLQuant-method}
+\alias{is.FLQuant}
 \alias{knit_print.FLQuant}
 \title{FLQuant class for numerical data}
 \usage{
@@ -55,26 +57,30 @@ FLQuant(object, ...)
   dim = attributes(object)[["dim"]]
 )
 
+is.FLQuant(x)
+
 knit_print.FLQuant(x, options, cols = 5, inline = FALSE, ...)
 }
 \arguments{
-\item{object}{Input numeric object}
+\item{object}{Input object: a vector, matrix, array or \code{FLQuant}. May be
+missing.}
 
-\item{...}{Additional arguments}
+\item{...}{Additional arguments.}
 
-\item{dim}{Vector of dimension lengths}
+\item{dim}{Vector of dimension lengths.}
 
-\item{dimnames}{List of dimension names}
+\item{dimnames}{List of dimension names. Only those differing from the
+defaults need to be given.}
 
-\item{quant}{Character vector for name of first dimension}
+\item{quant}{Name of the first dimension, a character string.}
 
-\item{units}{Character vctor of units of measurement, see \link[FLCore]{uom}}
+\item{units}{Units of measurement, a character string.}
 
-\item{iter}{Number of iterations, i.e. length of the 6th dimension}
+\item{iter}{Number of iterations, the length of the sixth dimension.}
 
-\item{fill.iter}{Should iterations be filled with the same content as the first?}
+\item{fill.iter}{Should all iterations be filled with the input values?}
 
-\item{x}{An \code{FLQuant} object.}
+\item{x}{An \code{FLQuant} object, or any object for \code{is.FLQuant()}.}
 
 \item{options}{List of knitr chunk options. Currently unused, but required
 by the knitr \code{knit_print} interface.}
@@ -84,28 +90,26 @@ by the knitr \code{knit_print} interface.}
 \item{inline}{If TRUE, returns a single formatted value as plain text; errors if the object has more than one value across dims 1-5. Ignored when years are truncated. Default \code{FALSE}.}
 }
 \value{
-Called for its side effect of printing; see the note on return values below.
+\code{FLQuant()} returns an object of class \code{FLQuant}.
+
+\code{is.FLQuant()} returns \code{TRUE} if \code{x} is an \code{FLQuant}, \code{FALSE} otherwise.
+
+The \code{knit_print} method returns Markdown output, as created by
+\code{\link[knitr:asis_output]{knitr::asis_output()}}.
 }
 \description{
-The \code{FLQuant} class is a six-dimensional \code{\link[base]{array}}
-designed to store most quantitative data used in fisheries and population
-modelling.
+The \code{FLQuant} class is a six-dimensional \link[base:array]{array} designed to
+store most quantitative data used in fisheries and population modelling.
 }
 \details{
-The six dimensions are named. The name of the first dimension can be
-altered by the user from its default, \code{quant}. This could typically be
-\code{age} or \code{length} for data related to natural populations. The
-only name not accepted is 'cohort', as data structured along cohort should
-be stored using the \code{\link{FLCohort}} class instead. Other dimensions
-are always names as follows: \code{year}, for the calendar year of the
-datapoint; \code{unit}, for any kind of division of the population, e.g. by
-sex; \code{season}, for any temporal strata shorter than year; \code{area},
-for any kind of spatial stratification; and \code{iter}, for replicates
-obtained through bootstrap, simulation or Bayesian analysis.
-
-In addition, \code{FLQuant} objects contain a \code{units} attribute, of
-class \code{\link[base]{character}}, intended to contain the units of
-measurement relevant to the data.
+The six dimensions are named. The name of the first dimension can be changed
+from its default, \code{quant}, and is typically \code{age} or \code{length} for data on
+natural populations. The only name not accepted is \code{cohort}, as data
+structured by cohort should be stored using the \link{FLCohort} class. The other
+dimensions are always named as follows: \code{year}, for the calendar year;
+\code{unit}, for any division of the population, e.g. by sex; \code{season}, for any
+temporal strata shorter than a year; \code{area}, for any spatial stratification;
+and \code{iter}, for replicates from bootstrap, simulation or Bayesian analysis.
 
 The \code{knit_print} method controls how an \code{FLQuant} is printed in a knitr
 document. If the object has more than \code{2 * cols} years, only the first and
@@ -115,35 +119,38 @@ has more than one iter, each cell is summarised as \code{median (mad)} across
 iters, and the number of iters is printed above the table.
 }
 \section{Slots}{
- \describe{
-\item{.Data}{A 6-D array for numeric data. \code{\link[base]{array}}.}
-\item{units}{Units of measurement. \code{\link[base]{character}}.} }
-}
+
+\describe{
+\item{\code{.Data}}{A six-dimensional numeric \link[base:array]{array}, inherited from
+\link{FLArray}.}
+
+\item{\code{units}}{Units of measurement, a \link[base:character]{character} string. See
+\link{uom}.}
+}}
 
 \section{Validity}{
- \describe{
-\item{Dimensions:}{Array must have 6 dimensions}
-\item{Content:}{Array must be of class \code{numeric}}
-\item{Dimnames:}{Dimensions 2 to 6 must be named "year", "unit", "season", "area" and "iter"}
+
+\itemize{
+\item The array must have six dimensions.
+\item The array must be numeric, or \code{NA}.
+\item The first dimension cannot be named \code{cohort}.
+\item Dimensions two to six must be named \code{year}, \code{unit}, \code{season}, \code{area} and
+\code{iter}.
 }
 }
 
 \section{Constructor}{
 
-The \code{FLQuant} method provides a flexible constructor for objects of the class.
-Inputs can be of class:
-\describe{
-\item{\code{vector}:}{A numeric vector will be placed along the year dimension by default.}
-\item{\code{matrix}:}{A matrix will be placed along dimensions 1 and 2, unless otherwise specified by 'dim'. The matrix dimnames will be used unless overriden by 'dimnames'.}
-\item{\link[base]{array}:}{As above}
-\item{\link[base]{missing}:}{If no input is given, an empty \code{FLQuant}  (NA) is returned, but dimensions and dimnames can still be specified.} }
-
-Additional arguments to the constructor:
-\describe{
-\item{units:}{The units of measurement, a \code{\link[base]{character}} string.}
-\item{dim:}{The dimensions of the object, a \code{\link[base]{numeric}} vector of length 6.}
-\item{dimnames:}{A \code{\link[base]{list}} object providing the dimnames of the array. Only those different from the default ones need to be specified.}
-\item{quant:}{The name of the first dimension, if different from 'quant', as a \code{\link[base]{character}} string.} }
+\code{FLQuant()} creates objects of this class from the following inputs:
+\itemize{
+\item \code{missing}: an object filled with \code{NA}. Dimensions and dimnames can still
+be specified.
+\item \code{vector}: placed along the \code{year} dimension by default.
+\item \code{matrix}: placed along dimensions one and two, keeping its dimnames unless
+\code{dimnames} is given.
+\item \code{array}: dimensions are filled in order, up to six.
+\item \code{FLQuant}: a copy, with any of the arguments below changed.
+}
 }
 
 \examples{
@@ -186,9 +193,11 @@ FLQuant(array(rnorm(9), dim=c(3,3,3)))
 FLQuant(matrix(rnorm(12), nrow=4, ncol=3))
 
 FLQuant(FLQuant(array(rnorm(9), dim=c(3,3,3)), units='kg'), units='t')
+is.FLQuant(FLQuant())
 }
 \seealso{
-\code{\linkS4class{FLQuant}}
+\link{FLArray}, \link{FLQuants}, \link{FLCohort}, \link{FLPar}, \code{\link[=as.FLQuant]{as.FLQuant()}},
+\code{\link[=dims]{dims()}}, \link{uom}
 }
 \author{
 The FLR Team

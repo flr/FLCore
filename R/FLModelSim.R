@@ -24,6 +24,7 @@
 #' \code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 #' 
 #' @name FLModelSim
+#' @aliases FLModelSim-class
 #' @docType class
 #' @section Slots: \describe{
 #' \item{params}{Estimated parameter values. \code{FLPar}.}

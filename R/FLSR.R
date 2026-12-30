@@ -17,6 +17,7 @@
 #'
 #' @name FLSR
 #' @rdname FLSR
+#' @aliases FLSR-class
 #' @docType class
 #' @section Slots: \describe{
 #'     \item{name}{Name of the object (\code{character}).}
@@ -375,6 +376,7 @@ setMethod('parscale', signature(object='FLSR'),
 #'
 #' @name FLSRs
 #' @rdname FLSRs
+#' @aliases FLSRs-class
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}

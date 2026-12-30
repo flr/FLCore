@@ -4,6 +4,7 @@
 \name{FLModelSim}
 \alias{FLModelSim}
 \alias{FLModelSim-methods}
+\alias{FLModelSim-class}
 \alias{FLModelSim,missing-method}
 \title{Class FLModelSim}
 \usage{

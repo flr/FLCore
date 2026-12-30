@@ -3,6 +3,7 @@
 \docType{class}
 \name{FLArray}
 \alias{FLArray}
+\alias{FLArray-class}
 \alias{dim,FLArray-method}
 \title{Class FLArray}
 \usage{

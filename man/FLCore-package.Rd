@@ -102,7 +102,7 @@ list
    \link{FLIndex} \tab \link{FLI} \tab Index of abundance by age (adds \code{type}). \cr
    \link{FLIndexBiomass} \tab \link{FLI} \tab Biomass index. \cr
    \link{FLBiol} \tab \link{FLComp} \tab Biological population: \code{n}, \code{m}, \code{wt}, \code{mat}, \code{fec}, \code{rec}, \code{spwn}. \cr
-   \link[=FLBiol]{FLBiolcpp} \tab \link{FLComp} \tab Variant of \link{FLBiol} documented on the same page. \cr
+   \link{FLBiolcpp} \tab \link{FLComp} \tab Variant of \link{FLBiol} for C++ code. \cr
    \link{FLModel} \tab \link{FLComp} \tab Statistical model: \code{model} formula, \code{logl}, \code{params}, \code{initial}, \code{residuals}, \code{fitted}, \code{vcov} and more. \cr
    \link{FLSR} \tab \link{FLModel} \tab Stock-recruit model, adds \code{rec}, \code{ssb} and \code{covar}. See \link{SRModels}. \cr
    \link{FLModelSim} \tab none \tab A model formula with \code{params}, \code{vcov} and \code{distr}, for simulating from. \cr

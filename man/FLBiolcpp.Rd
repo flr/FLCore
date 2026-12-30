@@ -3,6 +3,7 @@
 \docType{class}
 \name{FLBiolcpp}
 \alias{FLBiolcpp}
+\alias{FLBiolcpp-class}
 \title{Class FLBiolcpp}
 \arguments{
 \item{object}{An \code{FLQuant} used for sizing, an \code{FLQuants}, or missing.}

@@ -520,7 +520,9 @@ setMethod("ages", signature(object="FLQuant"),
 
 # is.FLQuant       {{{
 #' @rdname FLQuant
-#' Returns TRUE if object is of class `FLQuant`, FALSE otherwise.
+#' @aliases is.FLQuant
+#' @return `is.FLQuant()` returns `TRUE` if `x` is an `FLQuant`, `FALSE` otherwise.
+#' @md
 #' @examples
 #' is.FLQuant(FLQuant())
 
@@ -1833,13 +1835,15 @@ setMethod("harvest", signature(object="FLQuant", catch="FLQuant"),
 #' has more than one iter, each cell is summarised as `median (mad)` across
 #' iters, and the number of iters is printed above the table.
 #'
-#' @param x An `FLQuant` object.
+#' @param x An `FLQuant` object, or any object for `is.FLQuant()`.
 #' @param options List of knitr chunk options. Currently unused, but required
 #'   by the knitr `knit_print` interface.
 #' @param cols Number of years to show at each end of the time axis. Default 5.
 #' @param inline If TRUE, returns a single formatted value as plain text; errors if the object has more than one value across dims 1-5. Ignored when years are truncated. Default `FALSE`.
 #'
-#' @return Called for its side effect of printing; see the note on return values below.
+#' @return The `knit_print` method returns Markdown output, as created by
+#'   [knitr::asis_output()].
+#' @md
 
 knit_print.FLQuant <- function(x, options, cols=5, inline=FALSE, ...) {
 

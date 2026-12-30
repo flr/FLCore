@@ -173,7 +173,7 @@ corresponding documentation for method-specific behaviour.
 bh <- predictModel(model=~a*b*ssb/(b+ssb),
   params=FLPar(a=0.5, b=1000))
 
-predict(bh, ssb=FLQuant(rlnorm(10, 12, 20)))
+predict(bh, ssb=FLQuant(rlnorm(10, 12, 0.2)))
 
 params(bh)
 

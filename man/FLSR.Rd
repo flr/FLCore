@@ -4,6 +4,7 @@
 \name{FLSR}
 \alias{FLSR}
 \alias{FLSR-methods}
+\alias{FLSR-class}
 \alias{FLSR,ANY-method}
 \alias{FLSR,missing-method}
 \title{Class FLSR}
