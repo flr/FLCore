@@ -81,9 +81,10 @@ FLStock(object, ...)
 \S4method{dim}{FLStock}(x)
 }
 \arguments{
-\item{object}{FLQuant object used for sizing}
+\item{object}{An \code{FLQuant} used for sizing, an \code{FLQuants}, or missing.}
 
-\item{...}{Other objects to be assigned by name to the class slots}
+\item{...}{Named values for slots. For the \code{FLQuants} method, additional
+arguments are not forwarded to the constructor.}
 
 \item{plusgroup}{Plusgroup age, to be stored in range}
 
@@ -151,10 +152,15 @@ attributes.
 
 \section{Constructor}{
 
-A construction method exists for this class that can take named arguments for
-any of its slots. All slots are then created to match the requirements of the
-class validity. If an unnamed \code{FLQuant} object is provided, this is used
-for sizing but not stored in any slot.
+
+An unnamed \link{FLQuant} is used to size the slots; its values are not copied
+into them. Named arguments can be supplied to initialise individual slots.
+The \code{plusgroup} defaults to the maximum age in the sizing object.
+
+If \code{object} is omitted, a supplied \code{FLQuant} slot is used for sizing,
+preferring an age-specific slot. If none is supplied, an empty \code{FLQuant} is
+used. An \link{FLQuants} can also be supplied: its elements are passed as
+name arguments to the constructor function.
 }
 
 \examples{

@@ -184,6 +184,7 @@ setMethod('model', signature(object='predictModel'),
 )
 
 #' @rdname predictModel
+#' @param value Replacement value.
 setReplaceMethod('model', signature(object='predictModel', value='formula'),
 	function(object, value) {
 		object@model  <- as.formula(format(value), env=emptyenv())

@@ -49,6 +49,8 @@
 \item{params}{An \code{FLPar} with the parameters of the model; defaults to an empty \code{FLPar()}.}
 
 \item{...}{Further arguments passed to methods.}
+
+\item{value}{Replacement value.}
 }
 \description{
 Object of the predictModel class are used in various FLR classes to allow

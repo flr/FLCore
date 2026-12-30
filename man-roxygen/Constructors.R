@@ -1,7 +1,14 @@
 #' @section Constructor:
-#' A construction method exists for this class that can take named arguments for
-#' any of its slots. All slots are then created to match the requirements of the
-#' class validity. If an unnamed \code{FLQuant} object is provided, this is used
-#' for sizing but not stored in any slot.
-#' @param object FLQuant object used for sizing
-#' @param ... Other objects to be assigned by name to the class slots
+#'
+#' An unnamed [FLQuant] is used to size the slots; its values are not copied
+#' into them. Named arguments can be supplied to initialise individual slots.
+#' The `plusgroup` defaults to the maximum age in the sizing object.
+#'
+#' If `object` is omitted, a supplied `FLQuant` slot is used for sizing,
+#' preferring an age-specific slot. If none is supplied, an empty `FLQuant` is
+#' used. An [FLQuants] can also be supplied: its elements are passed as
+#' name arguments to the constructor function.
+#'
+#' @param object An `FLQuant` used for sizing, an `FLQuants`, or missing.
+#' @param ... Named values for slots. For the `FLQuants` method, additional
+#'   arguments are not forwarded to the constructor.
