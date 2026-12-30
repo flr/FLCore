@@ -4,19 +4,7 @@
 \name{FLModelSim}
 \alias{FLModelSim}
 \alias{FLModelSim-methods}
-\alias{FLModelSim-class}
-\alias{FLModelSim,formula-method}
 \alias{FLModelSim,missing-method}
-\alias{FLModelSim,character-method}
-\alias{FLModelSim,function-method}
-\alias{model,FLModelSim-method}
-\alias{model<-,FLModelSim,formula-method}
-\alias{params,FLModelSim-method}
-\alias{params<-,FLModelSim,FLPar-method}
-\alias{vcov,FLModelSim-method}
-\alias{vcov<-,FLModelSim,array-method}
-\alias{distr,FLModelSim-method}
-\alias{distr<-,FLModelSim,character-method}
 \title{Class FLModelSim}
 \usage{
 FLModelSim(object, ...)

@@ -23,8 +23,7 @@ expand(x, ...)
 \S4method{expand}{FLIndex}(x, ...)
 }
 \arguments{
-\item{x}{An object of an FLR class, such as \code{FLArray}, \code{FLComp}, \code{FLIndex},
-\code{FLPar} or \code{FLStock}.}
+\item{x}{An object of an FLR class, such as \code{FLArray}, \code{FLComp}, \code{FLIndex},}
 
 \item{...}{Named arguments giving the new dimension names to expand along,
 each named after a dimension of \code{x}.}

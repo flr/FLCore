@@ -30,7 +30,7 @@ largest age in the object (\code{range(object, "max")}) is used instead.}
 \item{maxAge}{Maximum age. Defaults to max - 1.}
 }
 \value{
-An \link[=FLQuant-class]{FLQuant} with the \code{quant} dimension collapsed to
+An \link{FLQuant} with the \code{quant} dimension collapsed to
 one, containing the arithmetic mean of \code{\link[=harvest]{harvest()}} over ages
 \code{min} to \code{max} inclusive, as computed by \code{\link[=quantMeans]{quantMeans()}}.
 }

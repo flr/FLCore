@@ -18,12 +18,6 @@
 #' @param m Shape parameter `m` of the Richards model.
 #' @rdname growth-models
 #' @examples
-#' data(ple4)
-
-#' vonbert
-#'
-#' @rdname growth-models
-#' @examples
 #' vonbert(linf=35, k=0.352, t0=-0.26, age=1:14)
 
 vonbert <- function(linf, k, t0, age) {

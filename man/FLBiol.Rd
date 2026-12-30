@@ -4,78 +4,9 @@
 \name{FLBiol}
 \alias{FLBiol}
 \alias{FLBiol-methods}
-\alias{FLBiol-class}
-\alias{n,FLBiol-method}
-\alias{m,FLBiol-method}
-\alias{wt,FLBiol-method}
-\alias{fec,FLBiol-method}
-\alias{spwn,FLBiol-method}
-\alias{name,FLBiol-method}
-\alias{desc,FLBiol-method}
-\alias{range,FLBiol-method}
-\alias{n<-,FLBiol,FLQuant-method}
-\alias{m<-,FLBiol,FLQuant-method}
-\alias{wt<-,FLBiol,FLQuant-method}
-\alias{fec<-,FLBiol,FLQuant-method}
-\alias{spwn<-,FLBiol,FLQuant-method}
-\alias{name<-,FLBiol,character-method}
-\alias{desc<-,FLBiol,character-method}
-\alias{range<-,FLBiol,numeric-method}
-\alias{FLBiolcpp-class}
-\alias{n,FLBiolcpp-method}
-\alias{n<-,FLBiolcpp,FLQuant-method}
-\alias{n<-,FLBiolcpp,numeric-method}
-\alias{m,FLBiolcpp-method}
-\alias{m<-,FLBiolcpp,FLQuant-method}
-\alias{m<-,FLBiolcpp,numeric-method}
-\alias{wt,FLBiolcpp-method}
-\alias{wt<-,FLBiolcpp,FLQuant-method}
-\alias{wt<-,FLBiolcpp,numeric-method}
-\alias{mat,FLBiolcpp-method}
-\alias{mat<-,FLBiolcpp,FLQuant-method}
-\alias{mat<-,FLBiolcpp,numeric-method}
-\alias{fec,FLBiolcpp-method}
-\alias{fec<-,FLBiolcpp,FLQuant-method}
-\alias{fec<-,FLBiolcpp,numeric-method}
-\alias{spwn,FLBiolcpp-method}
-\alias{spwn<-,FLBiolcpp,FLQuant-method}
-\alias{spwn<-,FLBiolcpp,numeric-method}
-\alias{srmodel,FLBiolcpp-method}
-\alias{srmodel<-,FLBiolcpp,character-method}
-\alias{srparams,FLBiolcpp-method}
-\alias{srparams<-,FLBiolcpp,FLQuant-method}
-\alias{srparams<-,FLBiolcpp,numeric-method}
-\alias{name,FLBiolcpp-method}
-\alias{name<-,FLBiolcpp,character-method}
-\alias{desc,FLBiolcpp-method}
-\alias{desc<-,FLBiolcpp,character-method}
-\alias{range,FLBiolcpp-method}
-\alias{n<-,FLBiol,numeric-method}
-\alias{m<-,FLBiol,numeric-method}
-\alias{wt<-,FLBiol,numeric-method}
-\alias{spwn<-,FLBiol,numeric-method}
-\alias{mat,FLBiol-method}
-\alias{mat<-,FLBiol,FLPar-method}
-\alias{mat<-,FLBiol,FLQuant-method}
-\alias{mat<-,FLBiol,FLQuants-method}
-\alias{mat<-,FLBiol,formula-method}
-\alias{mat<-,FLBiol,list-method}
-\alias{mat<-,FLBiol,predictModel-method}
-\alias{fec<-,FLBiol,FLPar-method}
-\alias{fec<-,FLBiol,FLQuants-method}
-\alias{fec<-,FLBiol,formula-method}
-\alias{fec<-,FLBiol,list-method}
-\alias{fec<-,FLBiol,predictModel-method}
-\alias{rec,FLBiol-method}
-\alias{rec<-,FLBiol,FLPar-method}
-\alias{rec<-,FLBiol,FLQuant-method}
-\alias{rec<-,FLBiol,FLQuants-method}
-\alias{rec<-,FLBiol,FLSR-method}
-\alias{rec<-,FLBiol,formula-method}
-\alias{rec<-,FLBiol,list-method}
-\alias{rec<-,FLBiol,predictModel-method}
 \alias{FLBiol,FLQuant-method}
 \alias{FLBiol,missing-method}
+\alias{FLBiolcpp-class}
 \title{Class FLBiol}
 \usage{
 FLBiol(object, ...)
@@ -96,26 +27,30 @@ A class for modelling age / length or biomass structured populations.
 \details{
 The \code{FLBiol} class is a representation of a biological fish population.
 This includes information on abundances, natural mortality and fecundity.
-
-The \code{FLBiolcpp} class is used internally to represent \code{FLBiol}
-objects when interacting with C++ code. It is used in the \code{FLasher} package
-but defined here so other code could employ it. \code{predictModel} slots are
-coerced into \code{FLQuant}, while \code{rec} is split into \code{srmodel}, of class
-character, and \code{srparams} or class FLQuant.
 }
 \section{Slots}{
- \describe{
-\item{n}{Numbers in the population. \code{FLQuant}.}
-\item{m}{Mortality rate of the population. \code{FLQuant}.}
-\item{wt}{Mean weight of an individual. \code{FLQuant}.}
-\item{mat}{\code{predictModel}.}
-\item{fec}{\code{predictModel}.}
-\item{rec}{\code{predictModel}.}
-\item{spwn}{Proportion of time step at which spawning ocurrs. \code{FLQuant}.}
-\item{name}{Name of the object. \code{character}.}
-\item{desc}{Brief description of the object. \code{character}.}
-\item{range}{Named numeric vector describing the range of the object. \code{numeric}.} }
-}
+
+\describe{
+\item{\code{name}}{Name of the object. \code{character}.}
+
+\item{\code{desc}}{Brief description of the object. \code{character}.}
+
+\item{\code{range}}{Named numeric vector describing the range of the object. \code{numeric}.}
+
+\item{\code{n}}{Numbers in the population. \code{FLQuant}.}
+
+\item{\code{m}}{Mortality rate of the population. \code{FLQuant}.}
+
+\item{\code{wt}}{Mean weight of an individual. \code{FLQuant}.}
+
+\item{\code{mat}}{Maturity at age. \code{predictModel}.}
+
+\item{\code{fec}}{Fecundity at age. \code{predictModel}.}
+
+\item{\code{rec}}{Recruitment. \code{predictModel}.}
+
+\item{\code{spwn}}{Proportion of time step at which spawning ocurrs. \code{FLQuant}.}
+}}
 
 \section{Accessors}{
 

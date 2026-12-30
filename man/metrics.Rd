@@ -5,6 +5,9 @@
 \alias{metrics}
 \alias{metrics-methods}
 \alias{metrics,FLComp,list-method}
+\alias{metrics,FLComp,function-method}
+\alias{metrics,FLComp,character-method}
+\alias{metrics,FLComp,formula-method}
 \alias{metrics,FLS,missing-method}
 \alias{metrics,FLBiol,missing-method}
 \title{Extract simply-defined metrics from complex objects}
@@ -12,6 +15,12 @@
 metrics(object, metrics, ...)
 
 \S4method{metrics}{FLComp,list}(object, metrics, ...)
+
+\S4method{metrics}{FLComp,function}(object, metrics)
+
+\S4method{metrics}{FLComp,character}(object, metrics)
+
+\S4method{metrics}{FLComp,formula}(object, metrics, ...)
 
 \S4method{metrics}{FLS,missing}(object, metrics, ...)
 
@@ -40,6 +49,7 @@ metrics can be computed by passing them as named arguments, like in ther example
 below.
 }
 \examples{
+# From an FLStock
 data(ple4)
 # missing
 metrics(ple4)

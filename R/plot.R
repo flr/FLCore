@@ -18,12 +18,7 @@
 #' \code{\link{lattice-FLCore}}.
 #'
 #' @name plot-methods
-#' @aliases plot,FLQuant,missing-method plot,FLQuantPoint,missing-method
-#' plot,FLPar,missing-method plot,FLStock,missing-method
-#' plot,FLStocks,missing-method plot,FLStocks,FLPar-method
-#' plot,FLBiol,missing-method plot,FLCohort,missing-method
-#' plot,FLIndex,missing-method plot,FLIndices,missing-method
-#' plot,FLSR,missing-method
+#' @rdname plot-methods
 #' @docType methods
 #' @section Generic function: plot(x,y)
 #' @param x An object to plot, of class `FLQuant`, `FLStock`, `FLBiol`, `FLIndex`, `FLSR` or `FLPar`.
@@ -43,7 +38,8 @@
 #' 
 #' data(ple4)
 #' 
-NULL # }}}
+NULL
+# }}}
 
 # FLQuant     {{{
 

@@ -7,9 +7,9 @@
 # FLQuantPoint()	{{{
 
 #' @rdname FLQuantPoint
-#' @aliases FLQuantPoint,missing-method
 #' @param units Units of measurement of the object.
 #' @param n Number of iterations, stored in the `n` slot.
+
 setMethod("FLQuantPoint", signature(object="missing"),
   function(..., units='NA', n=1) {
 
@@ -41,8 +41,8 @@ setMethod("FLQuantPoint", signature(object="missing"),
 )
 
 #' @rdname FLQuantPoint
-#' @aliases FLQuantPoint,FLQuant-method
 #' @param probs Quantile probabilities for the `lowq` and `uppq` elements.
+
 setMethod("FLQuantPoint", signature(object="FLQuant"),
   function(object, ..., probs=c(0.25, 0.75)) {
 
@@ -55,6 +55,7 @@ setMethod("FLQuantPoint", signature(object="FLQuant"),
     res[,,,,,'mean'] <- c(apply(object, 1:5, mean, na.rm=TRUE))
     res[,,,,,'median'] <- c(apply(object, 1:5, median, na.rm=TRUE))
     res[,,,,,'var'] <- c(apply(object, 1:5, var, NULL, na.rm=TRUE))
+
 		# quantile free or 0.05 & 0.95
     res[,,,,,'lowq'] <- c(quantile(object, probs[1], na.rm=TRUE))
     res[,,,,,'uppq'] <- c(quantile(object, probs[2], na.rm=TRUE))
@@ -64,7 +65,9 @@ setMethod("FLQuantPoint", signature(object="FLQuant"),
 )	# }}}
 
 # show     {{{
-# TODO show median(var) or [lowq-uppq]
+
+#' @rdname show-methods
+
 setMethod("show", signature(object="FLQuantPoint"),
 	function(object){
 		
@@ -86,6 +89,7 @@ setMethod("show", signature(object="FLQuantPoint"),
 )   # }}}
 
 # random generators	{{{
+
 # rnorm(FLQuantPoint, missing)
 #' @rdname rnorm-methods
 #' @aliases rnorm,numeric,FLQuantPoint,missing-method
@@ -172,7 +176,7 @@ setMethod("lowq<-", signature(x="FLQuantPoint", value="ANY"),
 )
 
 #' @rdname FLQuantPoint
-#' @example
+#' @examples
 #' n(flqp)
 
 setMethod("n", signature(object="FLQuantPoint"),
@@ -263,5 +267,3 @@ function(x, row.names, cohort=FALSE, timestep=FALSE, date=FALSE, drop=FALSE,
     return(dat)
   } 
 ) # }}}
-
-se <- function(x) sqrt(var(x)) / sqrt(n(x)) # Create own function

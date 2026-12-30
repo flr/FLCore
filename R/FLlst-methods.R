@@ -163,6 +163,29 @@ setGeneric("unlock", function(object, ...){
 setMethod("unlock", "FLlst", function(object){object@lock <- FALSE; object})  # }}}
 
 # model.frame	{{{
+
+#' @rdname model.frame-methods
+#' @aliases model.frame,FLlst-method
+#'
+#' @param drop Should dimensions of length one in all elements be removed from
+#'   the output? Defaults to `FALSE`.
+#'
+#' @section FLlst:
+#' For a named list of `FLQuant` objects, such as `FLQuants`. The output has
+#' the dimension columns of the first element, followed by one data column for
+#' each element, named after it.
+#'
+#' **Elements are bound by position, not matched by dimnames, and this is not
+#' checked.** All elements must have identical dimensions and dimnames,
+#' otherwise values can be recycled or placed against the wrong year, age or
+#' iteration without any error. Use `mcf()` first if they differ.
+#'
+#' @examples
+#' data(ple4)
+#' flqs <- FLQuants(catch=catch(ple4), landings=landings(ple4),
+#'   discards=discards(ple4))
+#' head(model.frame(flqs, drop=TRUE))
+
 setMethod('model.frame', signature(formula='FLlst'),
 	function(formula, drop=FALSE, ...)
 	{
@@ -185,7 +208,8 @@ setMethod('model.frame', signature(formula='FLlst'),
 
 		return(res)
 	}
-)	# }}}
+)
+# }}}
 
 # summary {{{
 #' @rdname summary-methods
@@ -199,7 +223,7 @@ setMethod('summary', signature(object='FLlst'),
     for(i in seq(1, length(object)))
     {
 		  qnames <- getSlotNamesClass(object[[i]], 'FLArray')
-      qdims <- dims(object[[i]])
+qdims <- dims(object[[i]])
 
       cat("Name:", name(object[[i]]), "\n")
   		cat("\tDescription:", desc(object[[i]]), "\n")

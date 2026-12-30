@@ -24,11 +24,6 @@
 #' \code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 #' 
 #' @name FLModelSim
-#' @aliases FLModelSim-class FLModelSim FLModelSim-methods FLModelSim,formula-method
-#' FLModelSim,missing-method FLModelSim,character-method FLModelSim,function-method
-#' @aliases model,FLModelSim-method model<-,FLModelSim,formula-method params,FLModelSim-method
-#' @aliases params<-,FLModelSim,FLPar-method vcov,FLModelSim-method vcov<-,FLModelSim,array-method
-#' @aliases distr,FLModelSim-method distr<-,FLModelSim,character-method
 #' @docType class
 #' @section Slots: \describe{
 #' \item{params}{Estimated parameter values. \code{FLPar}.}

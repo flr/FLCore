@@ -3,19 +3,21 @@
 \docType{class}
 \name{predictModel}
 \alias{predictModel}
+\alias{predictModel-class}
+\alias{predictModel-methods}
 \alias{predictModel,FLQuants,formula-method}
 \alias{predictModel,FLQuants,missing-method}
 \alias{predictModel,FLQuants,character-method}
 \alias{predictModel,FLQuants,function-method}
 \alias{predictModel,FLQuants,list-method}
 \alias{predictModel,missing,ANY-method}
+\alias{predict,predictModel-method}
 \alias{model,predictModel-method}
 \alias{model<-,predictModel,formula-method}
 \alias{params,predictModel-method}
 \alias{params<-,predictModel,FLPar-method}
-\alias{predict,predictModel-method}
 \alias{show,predictModel-method}
-\title{A class for model prediction}
+\title{A model and its inputs for prediction}
 \usage{
 \S4method{predictModel}{FLQuants,formula}(object, model, params = FLPar())
 
@@ -29,6 +31,8 @@
 
 \S4method{predictModel}{missing,ANY}(object, model, ...)
 
+\S4method{predict}{predictModel}(object, ...)
+
 \S4method{model}{predictModel}(object)
 
 \S4method{model}{predictModel,formula}(object) <- value
@@ -37,93 +41,172 @@
 
 \S4method{params}{predictModel,FLPar}(object) <- value
 
-\S4method{predict}{predictModel}(object, ...)
-
 \S4method{show}{predictModel}(object)
 }
 \arguments{
-\item{object}{An \code{FLQuants} object with the data used to evaluate the model.}
+\item{object}{For \code{predictModel()}, an \link{FLQuants} containing model inputs,
+or missing. For accessors, replacement methods and \code{predict()}, a
+\code{predictModel} object.}
 
-\item{model}{The model, as a formula, function, character name or list of these.}
+\item{model}{A formula defining the model; a character string naming a
+model-generating function; a function returning a list with a \code{model}
+element; or such a list. If \code{object} is supplied and \code{model} is missing,
+the constructor uses \code{~NA}.}
 
-\item{params}{An \code{FLPar} with the parameters of the model; defaults to an empty \code{FLPar()}.}
+\item{params}{An \link{FLPar} containing model parameters. Defaults to
+\code{FLPar()} in the constructor methods that accept this argument.}
 
-\item{...}{Further arguments passed to methods.}
+\item{...}{Additional arguments. For construction without \code{object},
+named \link{FLQuant} objects are collected as model inputs and remaining
+arguments are passed to the selected constructor method. For \code{predict()},
+additional model inputs and parameters can be supplied.}
 
-\item{value}{Replacement value.}
+\item{value}{Replacement value. A formula for \verb{model<-} or an \link{FLPar}
+for \verb{params<-}.}
+}
+\value{
+\code{predictModel()} returns a \code{predictModel} object.
+\code{model()} returns the stored formula and \code{params()} returns the stored
+\link{FLPar}. \code{predict()} evaluates the model and normally returns an
+\link{FLQuant}. Replacement methods return the modified object.
 }
 \description{
-Object of the predictModel class are used in various FLR classes to allow
-flexible modelling of the dynamics of different biological and technological
-processes.
+A \code{predictModel} object stores a model formula, its parameters and optional
+input data. It can be used directly with \code{\link[=predict]{predict()}} or stored in another
+FLR object to represent a process such as recruitment, maturity or
+fecundity.
 }
 \details{
-The dependency of life history processes, such as maturity and fecundity,
-to biological and environmental factors, can be represented in objects of this
-class via a simple model (represented by a \code{formula}), and the corresponding
-paramaters (\code{FLPar}) and additonal inputs (\code{FLQuants}).
+The class extends \link{FLQuants}, with its elements representing named
+\link{FLQuant} model inputs. Model parameters are stored separately in an
+\link{FLPar}. The formula can refer to names from both the inputs and
+parameters. When evaluated in the context of another FLR object, it can
+also use values supplied by that object through \code{\link[=evalPredictModel]{evalPredictModel()}}.
 }
 \section{Slots}{
 
 \describe{
-\item{.Data}{Inputs to the model not found in enclosing class (\code{FLQuants}).}
-\item{model}{Model representation (\code{formula}).}
-\item{params}{Model paramaters (\code{FLPar}).}
+\item{\code{.Data}}{A list of \link{FLQuant} model inputs, inherited from \link{FLQuants}.
+Elements are normally named to match variables used in the model formula.}
+
+\item{\code{model}}{A formula defining the model expression. Its environment is
+set to \code{emptyenv()} by the constructor and replacement method.}
+
+\item{\code{params}}{An \link{FLPar} containing the parameters used by the model.}
+
+\item{\code{names}}{Names associated with the elements of the inherited \link{FLQuants}
+list.}
+
+\item{\code{desc}}{Descriptions associated with the elements of the inherited
+\link{FLQuants} list.}
+
+\item{\code{lock}}{Lock information inherited from \link{FLQuants}.}
+}}
+
+\section{Construction}{
+
+
+Model inputs can be supplied as an \link{FLQuants} through \code{object}, or as
+named \link{FLQuant} arguments when \code{object} is missing.
+
+A formula can be supplied directly through \code{model}. Alternatively, a
+character string or function can identify a model-generating function.
+These are called without arguments and are expected to return a list
+containing a \code{model} element. A list with a \code{model} element can also be
+supplied directly.
+
+Other elements returned by a model-generating function or supplied in
+its list are not used to initialise \code{params}. Parameters must be
+supplied separately through \code{params}.
+
+The formula environment is set to \code{emptyenv()} during construction
+and when replacing the formula. Consequently, evaluation must rely on
+the model inputs, parameters and additional values supplied at
+evaluation time rather than variables captured in the original
+formula environment.
 }
+
+\section{Accessors and prediction}{
+
+
+Use \code{model()} and \code{params()} to retrieve the stored formula and
+parameters. They can be replaced independently using
+\code{model(object) <- value} and \code{params(object) <- value}.
+
+Model inputs are stored as elements of the inherited \link{FLQuants} list
+and can be inspected using \code{names()} and \code{[[}.
+
+\code{predict()} evaluates the right-hand side of the stored formula using
+the model inputs, parameters and supported additional arguments.
+Evaluation is performed separately for each iteration, and the
+resulting \link{FLQuant} objects are combined.
+
+\code{\link[=evalPredictModel]{evalPredictModel()}} provides a separate mechanism for evaluating a
+\code{predictModel} in the context of an enclosing FLR object.
 }
 
 \section{Validity}{
 
 
-\describe{
-\item{VALIDITY}{Neque porro quisquam est qui dolorem ipsum.}
+\code{predictModel} inherits the validity checks of \link{FLQuants}, which
+require its list elements to be valid \link{FLQuant} objects.
+The class additionally declares \code{model} as a formula and \code{params}
+as an \link{FLPar}.
+
+No class-specific validity check ensures that every variable in
+the formula has a corresponding input or parameter. Therefore,
+an object can be structurally valid without necessarily being
+ready for prediction.
 }
 
-You can inspect the class validity function by using
-\code{getValidity(getClassDef('predictModel'))}
-}
+\section{Related methods}{
 
-\section{Accessors}{
 
-All slots in the class have accessor and replacement methods defined that
-allow retrieving and substituting individual slots.
-
-The values passed for replacement need to be of the class of that slot.
-A numeric vector can also be used when replacing FLQuant slots, and the
-vector will be used to substitute the values in the slot, but not its other
-attributes.
-}
-
-\section{Constructor}{
-
-A construction method exists for this class that can take named arguments for
-any of its slots. All slots are then created to match the requirements of the
-class validity.
-}
-
-\section{Methods}{
-
-Methods exist for various calculations based on values stored in the class:
-
-\describe{
-\item{METHOD}{Neque porro quisquam est qui dolorem ipsum.}
-}
+\code{show()} displays the model inputs, formula and parameters.
+Other inherited operations include subsetting, \code{summary()},
+\code{iter()}, \code{propagate()}, \code{window()} and \code{trim()}. See the
+corresponding documentation for method-specific behaviour.
 }
 
 \examples{
-fec <- FLQuants(fec=FLQuant(rlnorm(10, 20, 5),
-  dimnames=list(year=2000:2009), units='1'))
-predictModel(fec, model=~fec)
-predictModel(fec)
-predictModel(fec, model="bevholt")
-predictModel(fec, model=bevholt)
-predictModel(fec, model=bevholt())
-predictModel(model=rec~a*ssb, params=FLPar(a=1.234))
-predictModel(model=bevholt, params=FLPar(a=1.234))
-predictModel(model="bevholtss3", params=FLPar(a=1.234))
+# A model with two parameters
+bh <- predictModel(model=~a*b*ssb/(b+ssb),
+  params=FLPar(a=0.5, b=1000))
+
+predict(bh, ssb=FLQuant(rlnorm(10, 12, 20)))
+
+params(bh)
+
+model(bh)
+
+# Replacement of parameters
+params(bh) <- FLPar(a=2, b=1200)
+predict(bh, ssb=FLQuant(rlnorm(10, 12, 20)))
+# predictModel, signature(object="FLQuants", model="formula")
+inp <- FLQuants(ssb=FLQuant(c(100, 200, 400), dimnames=list(year=2000:2002)))
+pm <- predictModel(inp, model=rec~a*ssb, params=FLPar(a=2))
+predict(pm)
+# predictModel, signature(object="FLQuants", model="missing")
+# Inputs only, the model is ~NA
+predictModel(inp)
+# predictModel, signature(object="FLQuants", model="character")
+pm <- predictModel(inp, model="bevholt", params=FLPar(a=500, b=100))
+predict(pm)
+# predictModel, signature(object="FLQuants", model="function")
+pm <- predictModel(inp, model=ricker, params=FLPar(a=2, b=0.001))
+predict(pm)
+# predictModel, signature(object="FLQuants", model="list")
+pm <- predictModel(inp, model=bevholt(), params=FLPar(a=500, b=100))
+model(pm)
+# predictModel, signature(object="missing", model="ANY")
+# Named FLQuant objects become the inputs
+pm <- predictModel(ssb=inp$ssb, model=rec~a*ssb, params=FLPar(a=2))
+names(pm)
+# No inputs at all
+predictModel(model=bevholt, params=FLPar(a=500, b=100))
 }
 \seealso{
-\code{\link{FLQuants}} \code{\link{FLPar}} \code{\link{FLBiol}}
+\code{\link[=FLQuants]{FLQuants()}}, \code{\link[=FLPar]{FLPar()}}, \code{\link[=FLBiol]{FLBiol()}}
 }
 \author{
 The FLR Team

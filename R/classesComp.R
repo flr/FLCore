@@ -214,64 +214,33 @@ invisible(createFLAccesors("FLS", exclude=c('name', 'desc', 'range', 'harvest'))
 #' See [FLQuant] for the general dimension conventions.
 #'
 #' @name FLStock
-#' @aliases FLStock-class catch,FLStock-method catch.n,FLStock-method
-#' catch.wt,FLStock-method desc,FLStock-method discards,FLStock-method
-#' discards.n,FLStock-method discards.wt,FLStock-method
-#' harvest,FLStock-method harvest.spwn,FLStock-method
-#' landings,FLStock-method landings.n,FLStock-method
-#' landings.wt,FLStock-method mat,FLStock-method m,FLStock-method
-#' m.spwn,FLStock-method name,FLStock-method range,FLStock-method
-#' stock,FLStock-method stock.n,FLStock-method stock.wt,FLStock-method
-#' catch<-,FLStock,FLQuant-method catch<-,FLStock,numeric-method
-#' catch<-,FLStock,FLQuants-method catch.n<-,FLStock,FLQuant-method
-#' catch.n<-,FLStock,numeric-method catch.wt<-,FLStock,FLQuant-method
-#' catch.wt<-,FLStock,numeric-method desc<-,FLStock,character-method
-#' discards<-,FLStock,FLQuant-method discards<-,FLStock,numeric-method
-#' discards.n<-,FLStock,FLQuant-method discards.n<-,FLStock,numeric-method
-#' discards.wt<-,FLStock,FLQuant-method
-#' discards.wt<-,FLStock,numeric-method harvest<-,FLStock,character-method
-#' harvest<-,FLStock,FLQuant-method harvest<-,FLStock,numeric-method
-#' harvest.spwn<-,FLStock,FLQuant-method
-#' harvest.spwn<-,FLStock,numeric-method landings<-,FLStock,FLQuant-method
-#' landings<-,FLStock,numeric-method landings.n<-,FLStock,FLQuant-method
-#' landings.n<-,FLStock,numeric-method
-#' landings.wt<-,FLStock,FLQuant-method
-#' landings.wt<-,FLStock,numeric-method mat<-,FLStock,FLQuant-method
-#' mat<-,FLStock,numeric-method m<-,FLStock,FLQuant-method
-#' m<-,FLStock,numeric-method m.spwn<-,FLStock,FLQuant-method
-#' m.spwn<-,FLStock,numeric-method name<-,FLStock,character-method
-#' range<-,FLStock,numeric-method stock<-,FLStock,FLQuant-method
-#' stock<-,FLStock,numeric-method stock.n<-,FLStock,FLQuant-method
-#' stock.n<-,FLStock,numeric-method stock.wt<-,FLStock,FLQuant-method
-#' stock.wt<-,FLStock,numeric-method
+#' @aliases FLStock-class
 #' @docType class
-#' @section Slots:
-#' \describe{
-#'  \item{catch}{Total catch weight (\code{FLQuant}).}
-#'  \item{catch.n}{Catch numbers (\code{FLQuant}).}
-#'  \item{catch.wt}{Mean catch weights (\code{FLQuant}).}
-#'  \item{discards}{Total discards weight (\code{FLQuant}).}
-#'  \item{discards.n}{Discard numbers (\code{FLQuant}).}
-#'  \item{discards.wt}{Mean discard weights (\code{FLQuant}).}
-#'  \item{landings}{Total landings weight (\code{FLQuant}).}
-#'  \item{landings.n}{Landing numbers (\code{FLQuant}).}
-#'  \item{landings.wt}{Landing weights (\code{FLQuant}).}
-#'  \item{stock}{Total stock weight (\code{FLQuant}).}
-#'  \item{stock.n}{Stock numbers (\code{FLQuant}).}
-#'  \item{stock.wt}{Mean stock weights (\code{FLQuant}).}
-#'  \item{m}{Natural mortality (\code{FLQuant}).}
-#'  \item{mat}{Proportion mature (\code{FLQuant}).}
-#'  \item{harvest}{Harvest rate or fishing mortality. The units of this slot
-#'   should be set to 'hr' or 'f' accordingly (\code{FLQuant}).}
-#'  \item{harvest.spwn}{Proportion of harvest/fishing mortality before
-#'   spawning (\code{FLQuant}).}
-#'  \item{m.spwn}{Proportion of natural mortality before spawning
-#'   (\code{FLQuant}).}
-#'  \item{name}{Name of the stock (\code{character}).}
-#'  \item{desc}{Description of the stock (\code{character}).}
-#'  \item{range}{Named numeric vector containing the quant and year ranges,
+#' @slot catch Total catch weight (\code{FLQuant}).
+#' @slot catch.n Catch numbers (\code{FLQuant}).
+#' @slot catch.wt Mean catch weights (\code{FLQuant}).
+#' @slot discards Total discards weight (\code{FLQuant}).
+#' @slot discards.n Discard numbers (\code{FLQuant}).
+#' @slot discards.wt Mean discard weights (\code{FLQuant}).
+#' @slot landings Total landings weight (\code{FLQuant}).
+#' @slot landings.n Landing numbers (\code{FLQuant}).
+#' @slot landings.wt Landing weights (\code{FLQuant}).
+#' @slot stock Total stock weight (\code{FLQuant}).
+#' @slot stock.n Stock numbers (\code{FLQuant}).
+#' @slot stock.wt Mean stock weights (\code{FLQuant}).
+#' @slot m Natural mortality (\code{FLQuant}).
+#' @slot mat Proportion mature (\code{FLQuant}).
+#' @slot harvest Harvest rate or fishing mortality. The units of this slot
+#'   should be set to 'hr' or 'f' accordingly (\code{FLQuant}).
+#' @slot harvest.spwn Proportion of harvest/fishing mortality before
+#'   spawning (\code{FLQuant}).
+#' @slot m.spwn Proportion of natural mortality before spawning
+#'   (\code{FLQuant}).
+#' @slot name Name of the stock (\code{character}).
+#' @slot desc Description of the stock (\code{character}).
+#' @slot range Named numeric vector containing the quant and year ranges,
 #'   the plusgroup and the quant range that the average fishing mortality should
-#'   be calculated over (\code{numeric}).} }
+#'   be calculated over (\code{numeric}).
 #' @template Accessors
 #' @template Constructors
 #' @param x An input object

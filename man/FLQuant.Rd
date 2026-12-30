@@ -4,14 +4,11 @@
 \name{FLQuant}
 \alias{FLQuant}
 \alias{FLQuant-methods}
-\alias{FLQuant-class}
-\alias{units,FLQuant-method}
-\alias{units<-,FLQuant,character-method}
-\alias{FLQuant,FLQuant-method}
 \alias{FLQuant,missing-method}
 \alias{FLQuant,vector-method}
 \alias{FLQuant,array-method}
 \alias{FLQuant,matrix-method}
+\alias{FLQuant,FLQuant-method}
 \alias{knit_print.FLQuant}
 \title{FLQuant class for numerical data}
 \usage{

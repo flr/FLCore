@@ -2260,15 +2260,33 @@ setMethod("adjust", signature(object="FLStock"),
 ) # }}}
 
 # qapply		{{{
+
+#' @rdname qapply
+#' @aliases qapply,FLStock,function-method
+#'
+#' @section FLStock:
+#' `FUN` is applied to the 17 `FLQuant` slots of an `FLStock`. If the output for
+#' the first one (`catch`) is an `FLQuant`, a copy of `X` is returned with the
+#' slots replaced, and with `min`, `max`, `plusgroup`, `minyear` and `maxyear`
+#' in `range` updated. `minfbar` and `maxfbar` are kept as they were. Otherwise
+#' a list named by slot is returned.
+#'
+#' @examples
+#' # FLstock
+#' data(ple4)
+#' # Subset years in all slots
+#' stk <- qapply(ple4, function(x) x[, ac(1990:2000)])
+#' range(stk)
+#' # One value per slot
+#' qapply(ple4, units, simplify=TRUE)
+
 setMethod('qapply', signature(X='FLStock', FUN='function'),
 	function(X, FUN, ..., exclude=missing, simplify=FALSE) {
 		
     FUN <- match.fun(FUN)
-  
-    slots <- c("catch", "catch.n", "catch.wt", "discards", "discards.n",
-      "discards.wt", "landings", "landings.n", "landings.wt", "stock",
-      "stock.n", "stock.wt", "m",  "mat", "harvest", "harvest.spwn", "m.spwn")
 
+    slots <- getSlotNamesClass(X, "FLQuant")
+  
 		if(!missing(exclude))
       slots <- slots[!slots %in% exclude]
 
@@ -2277,6 +2295,7 @@ setMethod('qapply', signature(X='FLStock', FUN='function'),
     for(i in seq(slots)) {
       res[[i]] <- do.call(FUN, list(slot(X, slots[i]), ...))
     }
+
     # RETURN object class if FLQuant elements
     if(is(res[[1]], "FLQuant")) {
     

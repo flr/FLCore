@@ -172,6 +172,29 @@ function(`_data`, ...)
 )	# }}}
 
 # qapply		{{{
+
+#' @rdname qapply
+#' @aliases qapply,FLComp,function-method
+#'
+#' @param exclude Character vector with the names of slots to be skipped.
+#' @param simplify Should a list output be passed through `unlist()`? Defaults
+#'   to `FALSE`. It has no effect when an object is returned.
+#'
+#' @section FLComp:
+#' `FUN` is applied to all slots of class `FLArray`. The class of the output of
+#' `FUN` on the first of those slots decides what is returned:
+#'
+#' * If it is an `FLArray`, a copy of `X` with each slot replaced by the output
+#'   of `FUN`. Excluded slots are left unchanged.
+#' * Otherwise, a list named by slot, without the excluded slots.
+#'
+#' The returned object is not checked for validity and its `range` is not
+#' updated, so take care when `FUN` changes dimensions.
+#'
+#' @examples
+#' data(ple4.index)
+#' qapply(ple4.index, dim)
+
 setMethod('qapply', signature(X='FLComp', FUN='function'),
 	function(X, FUN, ..., exclude=missing, simplify=FALSE) {
 		
@@ -479,6 +502,37 @@ setMethod("dims", signature(obj="FLComp"),
 ) # }}}
 
 # model.frame {{{
+ 
+#' @rdname model.frame-methods
+#' @aliases model.frame,FLComp-method
+#'
+#' @param mcf Should the `FLQuant` slots be expanded to common dimensions
+#'   before conversion? Defaults to `TRUE`.
+#'
+#' @section FLComp:
+#' All `FLQuant` slots are collected and converted using the `FLlst` method, to
+#' which `...` is passed, so `drop` can be used.
+#'
+#' With `mcf = TRUE`, each slot is expanded to the union of the dimnames of all
+#' slots, and cells with no data are filled with `NA`. Note that:
+#'
+#' * Totals with `"all"` as first dimension, such as `catch` in an `FLStock`,
+#'   occupy their own `"all"` rows and are `NA` for every age or length. The
+#'   first column is then of type character.
+#' * A slot with fewer iterations than others is not recycled: it is `NA` in
+#'   the missing iterations.
+#' * Units are not kept.
+#'
+#' With `mcf = FALSE` slots are bound by position, so they must all have
+#' identical dimensions and dimnames (see the `FLlst` section).
+#'
+#' @examples
+#' data(ple4)
+#' df <- model.frame(ple4, drop=TRUE)
+#' head(df)
+#' # Age-structured slots only
+#' subset(df, age != "all", select=c(age, year, stock.n, stock.wt))
+
 setMethod('model.frame', signature(formula='FLComp'),
 	function(formula, mcf=TRUE, ...)
   {
@@ -604,6 +658,7 @@ setMethod("vecage", "FLComp", function(object){
 
 #' @rdname metrics
 #' @examples
+#' # From an FLStock
 #' data(ple4)
 #' # missing
 #' metrics(ple4)
@@ -628,6 +683,7 @@ setMethod("metrics", signature(object="FLComp", metrics="list"),
   }
 )
 
+#' @rdname metrics
 setMethod("metrics", signature(object="FLComp", metrics="function"),
   function(object, metrics) {
     # CALL function
@@ -635,6 +691,7 @@ setMethod("metrics", signature(object="FLComp", metrics="function"),
   }
 )
 
+#' @rdname metrics
 setMethod("metrics", signature(object="FLComp", metrics="character"),
   function(object, metrics) {
     # CALL function
@@ -642,6 +699,7 @@ setMethod("metrics", signature(object="FLComp", metrics="character"),
   }
 )
 
+#' @rdname metrics
 setMethod("metrics", signature(object="FLComp", metrics="formula"),
   function(object, metrics, ...) {
     

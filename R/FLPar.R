@@ -948,6 +948,20 @@ setMethod("mvrnorm", signature(n="numeric", mu="FLPar", Sigma="matrix",
 ) # }}}
 
 # model.frame {{{
+
+#' @rdname model.frame-methods
+#' @aliases model.frame,FLPar-method
+#'
+#' @section FLPar:
+#' The output has one column per parameter (the first dimension), followed by
+#' one column for each of the other dimensions, such as `iter`. A `year`
+#' column, if present, is numeric; other dimension columns are factors. Units
+#' are not kept and arguments in `...` are ignored.
+#'
+#' @examples
+#' par <- FLPar(rnorm(20), dimnames=list(params=c("a", "b"), iter=1:10))
+#' model.frame(par)
+
 setMethod("model.frame", signature(formula="FLPar"),
   function(formula, ...) {
     

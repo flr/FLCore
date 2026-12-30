@@ -14,35 +14,16 @@
 #' This includes information on abundances, natural mortality and fecundity.
 #'
 #' @name FLBiol
-#' @aliases FLBiol-class n,FLBiol-method m,FLBiol-method wt,FLBiol-method fec,FLBiol-method spwn,FLBiol-method name,FLBiol-method desc,FLBiol-method range,FLBiol-method n<-,FLBiol,FLQuant-method m<-,FLBiol,FLQuant-method wt<-,FLBiol,FLQuant-method fec<-,FLBiol,FLQuant-method spwn<-,FLBiol,FLQuant-method name<-,FLBiol,character-method desc<-,FLBiol,character-method range<-,FLBiol,numeric-method FLBiol-class
-#' FLBiolcpp-class
-#' @aliases n,FLBiolcpp-method n<-,FLBiolcpp,FLQuant-method n<-,FLBiolcpp,numeric-method m,FLBiolcpp-method
-#' @aliases m<-,FLBiolcpp,FLQuant-method m<-,FLBiolcpp,numeric-method wt,FLBiolcpp-method wt<-,FLBiolcpp,FLQuant-method
-#' @aliases wt<-,FLBiolcpp,numeric-method mat,FLBiolcpp-method mat<-,FLBiolcpp,FLQuant-method mat<-,FLBiolcpp,numeric-method
-#' @aliases fec,FLBiolcpp-method fec<-,FLBiolcpp,FLQuant-method fec<-,FLBiolcpp,numeric-method
-#' @aliases spwn,FLBiolcpp-method spwn<-,FLBiolcpp,FLQuant-method spwn<-,FLBiolcpp,numeric-method
-#' @aliases srmodel,FLBiolcpp-method srmodel<-,FLBiolcpp,character-method srparams,FLBiolcpp-method
-#' @aliases srparams<-,FLBiolcpp,FLQuant-method srparams<-,FLBiolcpp,numeric-method
-#' @aliases name,FLBiolcpp-method name<-,FLBiolcpp,character-method desc,FLBiolcpp-method desc<-,FLBiolcpp,character-method
-#' @aliases range,FLBiolcpp-method
-#' @aliases n<-,FLBiol,numeric-method m<-,FLBiol,numeric-method wt<-,FLBiol,numeric-method spwn<-,FLBiol,numeric-method
-#' @aliases mat,FLBiol-method mat<-,FLBiol,FLPar-method mat<-,FLBiol,FLQuant-method mat<-,FLBiol,FLQuants-method mat<-,FLBiol,formula-method
-#' @aliases mat<-,FLBiol,list-method mat<-,FLBiol,predictModel-method
-#' @aliases fec<-,FLBiol,FLPar-method fec<-,FLBiol,FLQuants-method fec<-,FLBiol,formula-method fec<-,FLBiol,list-method
-#' @aliases fec<-,FLBiol,predictModel-method
-#' @aliases rec,FLBiol-method rec<-,FLBiol,FLPar-method rec<-,FLBiol,FLQuant-method rec<-,FLBiol,FLQuants-method
-#' @aliases rec<-,FLBiol,FLSR-method rec<-,FLBiol,formula-method rec<-,FLBiol,list-method rec<-,FLBiol,predictModel-method
-#' @section Slots: \describe{
-#'   \item{n}{Numbers in the population. \code{FLQuant}.}
-#'   \item{m}{Mortality rate of the population. \code{FLQuant}.}
-#'   \item{wt}{Mean weight of an individual. \code{FLQuant}.}
-#'   \item{mat}{\code{predictModel}.}
-#'   \item{fec}{\code{predictModel}.}
-#'   \item{rec}{\code{predictModel}.}
-#'   \item{spwn}{Proportion of time step at which spawning ocurrs. \code{FLQuant}.}
-#'   \item{name}{Name of the object. \code{character}.}
-#'   \item{desc}{Brief description of the object. \code{character}.}
-#'   \item{range}{Named numeric vector describing the range of the object. \code{numeric}.} }
+#' @slot name Name of the object. \code{character}.
+#' @slot desc Brief description of the object. \code{character}.
+#' @slot range Named numeric vector describing the range of the object. \code{numeric}.
+#' @slot n Numbers in the population. \code{FLQuant}.
+#' @slot m Mortality rate of the population. \code{FLQuant}.
+#' @slot wt Mean weight of an individual. \code{FLQuant}.
+#' @slot mat Maturity at age. \code{predictModel}.
+#' @slot fec Fecundity at age. \code{predictModel}.
+#' @slot rec Recruitment. \code{predictModel}.
+#' @slot spwn Proportion of time step at which spawning ocurrs. \code{FLQuant}.
 #' @template Accessors
 #' @template Constructors
 #' @param plusgroup Plusgroup age, to be stored in range
@@ -95,12 +76,37 @@ invisible(createFLAccesors("FLBiol", exclude=c('name', 'desc', 'range', 'fec', '
 
 # class FLBiolcpp {{{
 
-#' @rdname FLBiol
-#' @details The `FLBiolcpp` class is used internally to represent `FLBiol`
-#' objects when interacting with C++ code. It is used in the `FLasher` package
-#' but defined here so other code could employ it. `predictModel` slots are
-#' coerced into `FLQuant`, while `rec` is split into `srmodel`, of class
-#' character, and `srparams` or class FLQuant.
+#' Class FLBiolcpp
+#'
+#' A class for representing FLBiol objects for C++ interfacing.
+#'
+#' The \code{FLBiolcpp} class is used internally to represent
+#' \code{FLBiol} objects when interacting with C++ code. It is
+#' used in the \code{FLasher} package but defined here so that
+#' other packages can also employ it.
+#'
+#' Unlike \code{FLBiol}, which stores recruitment prediction as a
+#' \code{predictModel}, \code{FLBiolcpp} stores the recruitment
+#' model as two separate slots: \code{srmodel} and
+#' \code{srparams}.
+#'
+#' @name FLBiolcpp
+#' @slot name Name of the object. \code{character}.
+#' @slot desc Brief description of the object. \code{character}.
+#' @slot range Named numeric vector describing the range of the object. \code{numeric}.
+#' @slot n Numbers in the population. \code{FLQuant}.
+#' @slot m Mortality rate of the population. \code{FLQuant}.
+#' @slot wt Mean weight of an individual. \code{FLQuant}.
+#' @slot mat Maturity at age. \code{FLQuant}.
+#' @slot fec Fecundity at age. \code{FLQuant}.
+#' @slot spwn Proportion of time step at which spawning occurs. \code{FLQuant}.
+#' @slot srmodel Stock-recruitment model name. \code{character}.
+#' @slot srparams Stock-recruitment model parameters. \code{FLQuant}.
+#' @template Accessors
+#' @template Constructors
+#' @author The FLR Team
+#' @keywords classes
+#' @seealso [FLBiol], [FLComp]
 
 setClass("FLBiolcpp",
   representation(
@@ -669,8 +675,22 @@ setMethod("rec.obs", signature(object="FLBiol"),
 ) # }}}
 
 # qapply		{{{
+
+#' @rdname qapply
+#' @aliases qapply,FLBiol,function-method
+#'
+#' @section FLBiol:
+#' `FUN` is applied to the slots as for `FLComp`. If an `FLBiol` is returned,
+#' `FUN` is then also applied to the `predictModel` slots (`mat`, `fec` and
+#' `rec`), so it must work on objects of that class too.
+#'
+#' @examples
+#' #' FLbiol
+#' biol <- FLBiol(n=FLQuant(1, dimnames=list(age=1:3, year=2000:2005)))
+#' qapply(biol, dim)
+
 setMethod('qapply', signature(X='FLBiol', FUN='function'),
-	function(X, FUN, ..., exclude=missing) {
+function(X, FUN, ..., exclude=missing, simplify=FALSE) {
 
     res <- callNextMethod()
 		
@@ -684,7 +704,7 @@ setMethod('qapply', signature(X='FLBiol', FUN='function'),
     if(is(res, 'FLBiol'))
   		for (i in slots)
         res <- do.call(paste0(i, "<-"), list(object=res,
-          value=do.call(FUN, c(list(slot(X, i)), ...))))
+          value=do.call(FUN, list(slot(X, i), ...))))
 
 		return(res)
 	}

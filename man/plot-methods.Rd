@@ -4,16 +4,11 @@
 \name{plot-methods}
 \alias{plot-methods}
 \alias{plot,FLQuant,missing-method}
-\alias{plot,FLQuantPoint,missing-method}
-\alias{plot,FLPar,missing-method}
 \alias{plot,FLStock,missing-method}
-\alias{plot,FLStocks,missing-method}
-\alias{plot,FLStocks,FLPar-method}
 \alias{plot,FLBiol,missing-method}
-\alias{plot,FLCohort,missing-method}
 \alias{plot,FLIndex,missing-method}
-\alias{plot,FLIndices,missing-method}
 \alias{plot,FLSR,missing-method}
+\alias{plot,FLPar,missing-method}
 \title{Method plot}
 \usage{
 \S4method{plot}{FLQuant,missing}(

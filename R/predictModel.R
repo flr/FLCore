@@ -6,59 +6,130 @@
 
 # class predictModel: model + data + params {{{
 
-#' A class for model prediction
+#' A model and its inputs for prediction
 #'
-#' Object of the predictModel class are used in various FLR classes to allow
-#' flexible modelling of the dynamics of different biological and technological
-#' processes.
+#' A `predictModel` object stores a model formula, its parameters and optional
+#' input data. It can be used directly with [predict()] or stored in another
+#' FLR object to represent a process such as recruitment, maturity or
+#' fecundity.
 #'
-#' The dependency of life history processes, such as maturity and fecundity,
-#' to biological and environmental factors, can be represented in objects of this 
-#' class via a simple model (represented by a `formula`), and the corresponding 
-#' paramaters (`FLPar`) and additonal inputs (`FLQuants`).
+#' The class extends [FLQuants], with its elements representing named
+#' [FLQuant] model inputs. Model parameters are stored separately in an
+#' [FLPar]. The formula can refer to names from both the inputs and
+#' parameters. When evaluated in the context of another FLR object, it can
+#' also use values supplied by that object through [evalPredictModel()].
 #'
 #' @name predictModel
 #' @rdname predictModel
+#' @aliases predictModel-class predictModel-methods
 #' @docType class
-#' @section Slots:
-#'     \describe{
-#'     \item{.Data}{Inputs to the model not found in enclosing class (\code{FLQuants}).}
-#'     \item{model}{Model representation (\code{formula}).}
-#'     \item{params}{Model paramaters (\code{FLPar}).}
-#' }
+#'
+#' @param object For `predictModel()`, an [FLQuants] containing model inputs,
+#'   or missing. For accessors, replacement methods and `predict()`, a
+#'   `predictModel` object.
+#' @param model A formula defining the model; a character string naming a
+#'   model-generating function; a function returning a list with a `model`
+#'   element; or such a list. If `object` is supplied and `model` is missing,
+#'   the constructor uses `~NA`.
+#' @param params An [FLPar] containing model parameters. Defaults to
+#'   `FLPar()` in the constructor methods that accept this argument.
+#' @param ... Additional arguments. For construction without `object`,
+#'   named [FLQuant] objects are collected as model inputs and remaining
+#'   arguments are passed to the selected constructor method. For `predict()`,
+#'   additional model inputs and parameters can be supplied.
+#' @param value Replacement value. A formula for `model<-` or an [FLPar]
+#'   for `params<-`.
+#'
+#' @slot .Data A list of [FLQuant] model inputs, inherited from [FLQuants].
+#'   Elements are normally named to match variables used in the model formula.
+#' @slot model A formula defining the model expression. Its environment is
+#'   set to `emptyenv()` by the constructor and replacement method.
+#' @slot params An [FLPar] containing the parameters used by the model.
+#' @slot names Names associated with the elements of the inherited [FLQuants]
+#'   list.
+#' @slot desc Descriptions associated with the elements of the inherited
+#'   [FLQuants] list.
+#' @slot lock Lock information inherited from [FLQuants].
+#'
+#' @return `predictModel()` returns a `predictModel` object.
+#'   `model()` returns the stored formula and `params()` returns the stored
+#'   [FLPar]. `predict()` evaluates the model and normally returns an
+#'   [FLQuant]. Replacement methods return the modified object.
+#'
+#' @section Construction:
+#'
+#' Model inputs can be supplied as an [FLQuants] through `object`, or as
+#' named [FLQuant] arguments when `object` is missing.
+#'
+#' A formula can be supplied directly through `model`. Alternatively, a
+#' character string or function can identify a model-generating function.
+#' These are called without arguments and are expected to return a list
+#' containing a `model` element. A list with a `model` element can also be
+#' supplied directly.
+#'
+#' Other elements returned by a model-generating function or supplied in
+#' its list are not used to initialise `params`. Parameters must be
+#' supplied separately through `params`.
+#'
+#' The formula environment is set to `emptyenv()` during construction
+#' and when replacing the formula. Consequently, evaluation must rely on
+#' the model inputs, parameters and additional values supplied at
+#' evaluation time rather than variables captured in the original
+#' formula environment.
+#'
+#' @section Accessors and prediction:
+#'
+#' Use `model()` and `params()` to retrieve the stored formula and
+#' parameters. They can be replaced independently using
+#' `model(object) <- value` and `params(object) <- value`.
+#'
+#' Model inputs are stored as elements of the inherited [FLQuants] list
+#' and can be inspected using `names()` and `[[`.
+#'
+#' `predict()` evaluates the right-hand side of the stored formula using
+#' the model inputs, parameters and supported additional arguments.
+#' Evaluation is performed separately for each iteration, and the
+#' resulting [FLQuant] objects are combined.
+#'
+#' [evalPredictModel()] provides a separate mechanism for evaluating a
+#' `predictModel` in the context of an enclosing FLR object.
 #'
 #' @section Validity:
 #'
-#'   \describe{
-#'     \item{VALIDITY}{Neque porro quisquam est qui dolorem ipsum.}
-#' }
+#' `predictModel` inherits the validity checks of [FLQuants], which
+#' require its list elements to be valid [FLQuant] objects.
+#' The class additionally declares `model` as a formula and `params`
+#' as an [FLPar].
 #'
-#' You can inspect the class validity function by using
-#'    \code{getValidity(getClassDef('predictModel'))}
+#' No class-specific validity check ensures that every variable in
+#' the formula has a corresponding input or parameter. Therefore,
+#' an object can be structurally valid without necessarily being
+#' ready for prediction.
 #'
-#' @section Accessors:
-#' All slots in the class have accessor and replacement methods defined that
-#' allow retrieving and substituting individual slots.
+#' @section Related methods:
 #'
-#' The values passed for replacement need to be of the class of that slot.
-#' A numeric vector can also be used when replacing FLQuant slots, and the
-#' vector will be used to substitute the values in the slot, but not its other
-#' attributes.
+#' `show()` displays the model inputs, formula and parameters.
+#' Other inherited operations include subsetting, `summary()`,
+#' `iter()`, `propagate()`, `window()` and `trim()`. See the
+#' corresponding documentation for method-specific behaviour.
 #'
-#' @section Constructor:
-#' A construction method exists for this class that can take named arguments for
-#' any of its slots. All slots are then created to match the requirements of the
-#' class validity.
-#'
-#' @section Methods:
-#' Methods exist for various calculations based on values stored in the class:
-#'
-#' \describe{
-#'     \item{METHOD}{Neque porro quisquam est qui dolorem ipsum.}
-#' }
-#'
+#' @examples
+#' # A model with two parameters
+#' bh <- predictModel(model=~a*b*ssb/(b+ssb),
+#'   params=FLPar(a=0.5, b=1000))
+#' 
+#' predict(bh, ssb=FLQuant(rlnorm(10, 12, 0.2)))
+#' 
+#' params(bh)
+#' 
+#' model(bh)
+#' 
+#' # Replacement of parameters
+#' params(bh) <- FLPar(a=2, b=1200)
+#' predict(bh, ssb=FLQuant(rlnorm(10, 12, 20)))
+#' @seealso
+#' [FLQuants()], [FLPar()], [FLBiol()]
 #' @author The FLR Team
-#' @seealso \code{\link{FLQuants}} \code{\link{FLPar}} \code{\link{FLBiol}}
 #' @keywords classes
 
 setClass('predictModel',
@@ -70,15 +141,11 @@ setClass('predictModel',
 # predictModel() {{{
 
 #' @rdname predictModel
-#' @aliases predictModel,FLQuants,formula-method
-#' @param object An `FLQuants` object with the data used to evaluate the model.
-#' @param model The model, as a formula, function, character name or list of these.
-#' @param params An `FLPar` with the parameters of the model; defaults to an empty `FLPar()`.
-#' @param ... Further arguments passed to methods.
 #' @examples
-#' fec <- FLQuants(fec=FLQuant(rlnorm(10, 20, 5),
-#'   dimnames=list(year=2000:2009), units='1'))
-#' predictModel(fec, model=~fec)
+#' # predictModel, signature(object="FLQuants", model="formula")
+#' inp <- FLQuants(ssb=FLQuant(c(100, 200, 400), dimnames=list(year=2000:2002)))
+#' pm <- predictModel(inp, model=rec~a*ssb, params=FLPar(a=2))
+#' predict(pm)
 
 setMethod('predictModel', signature(object='FLQuants', model="formula"),
 	function(object, model, params=FLPar()) {
@@ -87,7 +154,7 @@ setMethod('predictModel', signature(object='FLQuants', model="formula"),
 	res <- new("predictModel", object, model=model, params=params)
 
   # DROP model environment
-  res@model <- as.formula(format(res@model), env=emptyenv())
+  environment(res@model) <- emptyenv()  # changed
 	
 	return(res)
 	}
@@ -95,7 +162,9 @@ setMethod('predictModel', signature(object='FLQuants', model="formula"),
 
 #' @rdname predictModel
 #' @examples
-#' predictModel(fec)
+#' # predictModel, signature(object="FLQuants", model="missing")
+#' # Inputs only, the model is ~NA
+#' predictModel(inp)
 
 setMethod('predictModel', signature(object='FLQuants', model="missing"),
 	function(object, params=FLPar()) {
@@ -107,7 +176,9 @@ setMethod('predictModel', signature(object='FLQuants', model="missing"),
 
 #' @rdname predictModel
 #' @examples
-#' predictModel(fec, model="bevholt")
+#' # predictModel, signature(object="FLQuants", model="character")
+#' pm <- predictModel(inp, model="bevholt", params=FLPar(a=500, b=100))
+#' predict(pm)
 
 setMethod('predictModel', signature(object='FLQuants', model="character"),
 	function(object, model, params=FLPar()) {
@@ -122,7 +193,9 @@ setMethod('predictModel', signature(object='FLQuants', model="character"),
 
 #' @rdname predictModel
 #' @examples
-#' predictModel(fec, model=bevholt)
+#' # predictModel, signature(object="FLQuants", model="function")
+#' pm <- predictModel(inp, model=ricker, params=FLPar(a=2, b=0.001))
+#' predict(pm)
 
 setMethod('predictModel', signature(object='FLQuants', model="function"),
 	function(object, model, params=FLPar()) {
@@ -137,7 +210,9 @@ setMethod('predictModel', signature(object='FLQuants', model="function"),
 
 #' @rdname predictModel
 #' @examples
-#' predictModel(fec, model=bevholt())
+#' # predictModel, signature(object="FLQuants", model="list")
+#' pm <- predictModel(inp, model=bevholt(), params=FLPar(a=500, b=100))
+#' model(pm)
 
 setMethod('predictModel', signature(object='FLQuants', model="list"),
 	function(object, model, params=FLPar()) {
@@ -150,65 +225,34 @@ setMethod('predictModel', signature(object='FLQuants', model="list"),
 
 #' @rdname predictModel
 #' @examples
-#' predictModel(model=rec~a*ssb, params=FLPar(a=1.234))
-#' predictModel(model=bevholt, params=FLPar(a=1.234))
-#' predictModel(model="bevholtss3", params=FLPar(a=1.234))
+#' # predictModel, signature(object="missing", model="ANY")
+#' # Named FLQuant objects become the inputs
+#' pm <- predictModel(ssb=inp$ssb, model=rec~a*ssb, params=FLPar(a=2))
+#' names(pm)
+#' # No inputs at all
+#' predictModel(model=bevholt, params=FLPar(a=500, b=100))
 
 setMethod('predictModel', signature(object="missing", model="ANY"),
-	function(object, model, ...) {
+  function(object, model, ...) {
 
-	args <- list(...)
+    args <- list(...)
 
-	# PARSE for named FLQuant(s)
-	if(length(args) > 0) {
-		cls <- unlist(lapply(args, is, 'FLQuant'))
-		fqs <- do.call('FLQuants', args[cls])
-		args <- c(list(object=fqs), args[!cls])
-	} else {
-		args <- list(object=FLQuants())
-	}
-	
-  # CREATE object
-	res <- do.call('predictModel', c(args, model=model))
-	
-	return(res)
-	}
-) # }}}
+    # PARSE for named FLQuant(s)
+    if(length(args) > 0) {
+      cls <- unlist(lapply(args, is, 'FLQuant'))
+      fqs <- do.call('FLQuants', args[cls])
+      args <- c(list(object=fqs), args[!cls])
+    } else {
+      args <- list(object=FLQuants())
+    }
 
-# model, model<- {{{
-#' @rdname predictModel
-setMethod('model', signature(object='predictModel'),
-	function(object) {
-		return(object@model)
-	}
-)
+    # CREATE object
+    res <- do.call('predictModel', c(args, list(model=model)))  # changed
 
-#' @rdname predictModel
-#' @param value Replacement value.
-setReplaceMethod('model', signature(object='predictModel', value='formula'),
-	function(object, value) {
-		object@model  <- as.formula(format(value), env=emptyenv())
-		return(object)
-	}
-) # }}}
+    return(res)
+  }
+) 
 
-# params, params<- {{{
-#' @rdname predictModel
-setMethod('params', signature(object='predictModel'),
-	function(object) {
-		return(object@params)
-	}
-)
-
-#' @rdname predictModel
-setReplaceMethod('params', signature(object='predictModel', value='FLPar'),
-	function(object, value) {
-		object@params  <- value
-		return(object)
-	}
-) # }}}
-
-# predict(predictModel) {{{
 #' @rdname predictModel
 setMethod('predict', signature(object='predictModel'),
 	function(object, ...) {
@@ -255,6 +299,40 @@ setMethod('predict', signature(object='predictModel'),
     return(Reduce(combine, lapply(seq(max(nits)), function(i)
       eval(object@model[[length(object@model)]], lapply(args, iter, i))))
     )
+	}
+)
+# }}}
+
+# model, model<- {{{
+#' @rdname predictModel
+setMethod('model', signature(object='predictModel'),
+	function(object) {
+		return(object@model)
+	}
+)
+
+#' @rdname predictModel
+setReplaceMethod('model', signature(object='predictModel', value='formula'),
+	function(object, value) {
+    environment(value) <- emptyenv()
+    object@model <- value
+		return(object)
+	}
+) # }}}
+
+# params, params<- {{{
+#' @rdname predictModel
+setMethod('params', signature(object='predictModel'),
+	function(object) {
+		return(object@params)
+	}
+)
+
+#' @rdname predictModel
+setReplaceMethod('params', signature(object='predictModel', value='FLPar'),
+	function(object, value) {
+		object@params  <- value
+		return(object)
 	}
 ) # }}}
 
@@ -458,10 +536,10 @@ evalPredictModel <- function(object, slot, ...) {
         return(slot(slot(object, slot), what))
       # FLQuants elements
       else if(length(what) == 1)
-        return(slot(object, slot)@.Data[[names(object@mat) == what]])
+        return(slot(object, slot)@.Data[[names(slot(object, slot)) == what]])
       # FLQuants element
       else {
-        res <- slot(object, slot)@.Data[names(object@mat) == what]
+        res <- slot(object, slot)@.Data[names(slot(object, slot)) == what]
         names(res) <- what
         return(res)
       }
@@ -568,7 +646,7 @@ setMethod("iter<-", signature(object="predictModel", value="predictModel"),
 
 #' @rdname combine-methods
 setMethod('combine', signature(x='predictModel', y='predictModel'),
-  function(x, y, ..., check=FALSE) {
+  function(x, y, ...) {
 
     args <- c(list(x=x, y=y), list(...))
 

@@ -210,8 +210,6 @@ setMethod("trim", signature(x="FLS"), function(x, ...){
 #' # Defines metrics to be computed
 #' metrics(ple4, metrics=list(PG=function(x) stock.n(x)[10,]))
 
-#' @rdname metrics
-
 setMethod("metrics", signature(object="FLS", metrics="missing"),
   function(object, ...) {
 

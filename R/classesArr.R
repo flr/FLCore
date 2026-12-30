@@ -4,19 +4,19 @@
 # Copyright 2003-2015 FLR Team. Distributed under the GPL 2 or later
 # Maintainer: Iago Mosqueira, EC JRC G03
 
+
 # FLArray {{{
 
 #' Class FLArray
 #' 
 #' A basic 6D array class. No objects of this class are created in
-#' FLCore, as it is used only for method inheritance.
+#' FLCore but forms the basis for [FLPar] and [FLQuant]. Common methods
+#' for those classes are defined for `FLArray` and inherited.
 #' 
 #' @name FLArray
-#' @aliases FLArray FLArray-class
+#' @rdname FLArray
 #' @docType class
-#' @section Slots: \describe{
-#'   \item{.Data}{Internal S4 data representation, of class \code{array}.}
-#' }
+#' @slot .Data Internal S4 data representation, of class \code{array}.
 #' @section Validity: \describe{
 #' \item{Dimensions:}{Array must have 6 dimensions}
 #' \item{Content:}{Array must be of class \code{numeric}}
@@ -66,9 +66,7 @@ setClass("FLArray",	representation("array"),
 #' measurement relevant to the data.
 #' 
 #' @name FLQuant
-#' @aliases FLQuant-class FLQuant FLQuant-methods
-#' @aliases units,FLQuant-method units<-,FLQuant,character-method
-#' FLQuant,FLQuant-method
+#' @rdname FLQuant
 #' @family FLCoreClasses
 #' @docType class
 #'
@@ -184,15 +182,7 @@ setClass("FLQuant",
 #' original \code{FLQuant} using \code{\link[base]{apply}}.
 #' 
 #' @name FLQuantPoint
-#' @aliases FLQuantPoint-class FLQuantPoint FLQuantPoint-methods
-#' @aliases n<-,FLQuantPoint,ANY-method units,FLQuantPoint-method units<-,FLQuantPoint,character-method
-#' FLQuantPoint,FLQuant-method
-#' mean,FLQuantPoint-method mean<-,FLQuantPoint,FLQuant-method
-#' median,FLQuantPoint-method median<-,FLQuantPoint,FLQuant-method
-#' var,FLQuantPoint-method var<-,FLQuantPoint,FLQuant-method
-#' lowq,FLQuantPoint-method lowq<-,FLQuantPoint,FLQuant-method
-#' uppq,FLQuantPoint-method uppq<-,FLQuantPoint,FLQuant-method
-#' quantile,FLQuantPoint-method
+#' @rdname FLQuantPoint
 #' @docType class
 #' @section Slots: \describe{
 #'  \item{.Data}{The main array holding the computed statistics. \code{array}.}

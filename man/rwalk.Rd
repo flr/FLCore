@@ -39,7 +39,7 @@ rwalk(rec(ple4), end=5)
 rwalk(rec(ple4), end=2020)
 }
 \seealso{
-\link[=FLQuant-class]{FLQuant} \code{\link[stats:rnorm]{stats::rnorm()}}
+\link{FLQuant} \code{\link[stats:rnorm]{stats::rnorm()}}
 }
 \author{
 Iago Mosqueira, WMR (2023)

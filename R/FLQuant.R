@@ -726,7 +726,7 @@ setMethod('iterProb', signature(x='FLQuant'), function(x, na.rm=TRUE) {
 #' @return RETURN Description, class
 #'
 #' @author Iago Mosqueira (WMR)
-#' @seealso [FLQuant-class] [sample()]
+#' @seealso [FLQuant] [sample()]
 #' @keywords classes
 #' @examples
 #' data(ple4)
@@ -2282,7 +2282,7 @@ rho <- function(x) {
 #' @return An 'FLQuant' object.
 #'
 #' @author Iago Mosqueira, WMR (2023)
-#' @seealso [FLQuant-class] [stats::rnorm()]
+#' @seealso [FLQuant] [stats::rnorm()]
 #' @keywords classes
 #' @examples
 #' data(ple4)

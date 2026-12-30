@@ -42,9 +42,6 @@ gompertz
 richards
 }
 \examples{
-data(ple4)
-vonbert
-
 vonbert(linf=35, k=0.352, t0=-0.26, age=1:14)
 ivonbert(35, 0.352, -0.26, 1:34)
 gompertz(linf=179.13, k=0.4088, a=1.7268, age=1:12)

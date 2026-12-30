@@ -5,23 +5,8 @@
 \name{FLQuantPoint}
 \alias{FLQuantPoint}
 \alias{FLQuantPoint-methods}
-\alias{FLQuantPoint-class}
-\alias{n<-,FLQuantPoint,ANY-method}
-\alias{units,FLQuantPoint-method}
-\alias{units<-,FLQuantPoint,character-method}
-\alias{FLQuantPoint,FLQuant-method}
-\alias{mean,FLQuantPoint-method}
-\alias{mean<-,FLQuantPoint,FLQuant-method}
-\alias{median,FLQuantPoint-method}
-\alias{median<-,FLQuantPoint,FLQuant-method}
-\alias{var,FLQuantPoint-method}
-\alias{var<-,FLQuantPoint,FLQuant-method}
-\alias{lowq,FLQuantPoint-method}
-\alias{lowq<-,FLQuantPoint,FLQuant-method}
-\alias{uppq,FLQuantPoint-method}
-\alias{uppq<-,FLQuantPoint,FLQuant-method}
-\alias{quantile,FLQuantPoint-method}
 \alias{FLQuantPoint,missing-method}
+\alias{FLQuantPoint,FLQuant-method}
 \alias{n,FLQuantPoint-method}
 \title{Class FLQuantPoint}
 \usage{
@@ -103,6 +88,7 @@ summary(flqp)
 mean(flqp)
 var(flqp)
 rnorm(200, flqp)
+n(flqp)
 }
 \seealso{
 \link{FLQuant}

@@ -56,6 +56,9 @@ setGeneric("cov", useAsDefault = cov)
 setGeneric("densityplot", useAsDefault = densityplot)
 setGeneric("drop", useAsDefault = drop)
 setGeneric("dotplot", useAsDefault = dotplot)
+
+# expand {{{
+
 #' Expand an FLR object along its dimensions
 #'
 #' Expands an object along one or more of its dimensions, by giving the new
@@ -64,7 +67,7 @@ setGeneric("dotplot", useAsDefault = dotplot)
 #' @name expand
 #' @rdname expand
 #' @param x An object of an FLR class, such as `FLArray`, `FLComp`, `FLIndex`,
-#'   `FLPar` or `FLStock`.
+# #'   `FLPar` or `FLStock`.
 #' @param ... Named arguments giving the new dimension names to expand along,
 #'   each named after a dimension of `x`.
 #' @param fill Logical, for `FLArray` objects; if `TRUE` (default), the existing
@@ -78,6 +81,8 @@ setGeneric("dotplot", useAsDefault = dotplot)
 #' expand(ple4, season=1:4)
 #' @md
 setGeneric("expand", useAsDefault=Matrix::expand)
+# }}}
+
 setGeneric("head", useAsDefault = utils::head)
 setGeneric("histogram", useAsDefault = histogram)
 setGeneric("ifelse", useAsDefault = ifelse)
@@ -88,7 +93,36 @@ setGeneric("lowess", useAsDefault = lowess)
 setGeneric("mean", useAsDefault = mean)
 setGeneric("median", useAsDefault = median)
 setGeneric("merge", useAsDefault = merge)
+
+# model.frame {{{
+
+#' Convert FLR objects to a model data.frame
+#'
+#' Methods that turn FLR objects into a `data.frame` in wide format, with one
+#' column per variable or parameter, for use in modelling and plotting. For any
+#' other class, [stats::model.frame()] is called.
+#'
+#' The first argument is called `formula` because the generic takes its
+#' arguments from [stats::model.frame()]. For the FLR methods it is the object
+#' to be converted, not a formula.
+#'
+#' @param formula An object of class `FLComp`, `FLlst` or `FLPar`.
+#' @param ... Further arguments, used as described for each method.
+#'
+#' @return A `data.frame`.
+#'
+#' @name model.frame-methods
+#' @rdname model.frame-methods
+#' @aliases model.frame
+#' @seealso [stats::model.frame()], [FLQuants()], [FLPar()]
+#' @keywords methods
+#' @md
 setGeneric("model.frame", useAsDefault = model.frame)
+
+# }}}
+
+# mvrnorm {{{
+
 #' Multivariate normal random deviates
 #'
 #' Generates samples from a multivariate normal distribution, as
@@ -111,6 +145,8 @@ setGeneric("model.frame", useAsDefault = model.frame)
 #' @keywords distribution
 #' @md
 setGeneric("mvrnorm", useAsDefault = mvrnorm)
+# }}}
+
 setGeneric("names")
 setGeneric("names<-")
 setGeneric("nls", useAsDefault = nls)
@@ -120,6 +156,8 @@ setGeneric("print", useAsDefault = print)
 setGeneric("profile", useAsDefault = profile)
 setGeneric("quantile", useAsDefault = quantile)
 setGeneric('residuals', useAsDefault = stats::residuals)
+
+# rgamma {{{
 setGeneric("rgamma", useAsDefault = rgamma)
 #' Random log-normal deviates
 #'
@@ -143,6 +181,7 @@ setGeneric("rgamma", useAsDefault = rgamma)
 #' @seealso [rlnormar1()]
 #' @keywords distribution
 #' @md
+
 setGeneric("rlnorm", useAsDefault=rlnorm)
 #' Random normal deviates
 #'
@@ -165,6 +204,8 @@ setGeneric("rlnorm", useAsDefault=rlnorm)
 #' @author The FLR Team
 #' @keywords distribution
 #' @md
+# }}}
+
 setGeneric("rnorm", useAsDefault=rnorm)
 #' Random deviates with mean lambda
 #'
@@ -1091,7 +1132,7 @@ setGeneric("computeHarvest", function(object, catch, ...)
 #'   largest age in the object (`range(object, "max")`) is used instead.
 #'
 #' @param ... Further arguments passed to methods.
-#' @return An [FLCore::FLQuant-class] with the `quant` dimension collapsed to
+#' @return An [FLCore::FLQuant] with the `quant` dimension collapsed to
 #'   one, containing the arithmetic mean of [FLCore::harvest()] over ages
 #'   `min` to `max` inclusive, as computed by [FLCore::quantMeans()].
 #'
@@ -1252,8 +1293,29 @@ setGeneric('catch.sel', function(object, ...)
 setGeneric("ccplot", function(x, data, ...)
 	standardGeneric("ccplot"))
 
-# qapply
+# qapply {{{
+
+#' Apply a function over the data slots of an FLR object
+#'
+#' Calls a function on each of the data slots, mostly `FLQuant`, of an object of
+#' class `FLComp` or one of its subclasses, such as `FLStock`, `FLIndex` or
+#' `FLBiol`.
+#'
+#' @param X An object of class `FLComp` or one of its subclasses.
+#' @param FUN A function, whose first argument receives the contents of a slot.
+#'   It must be given as a function, not as a character string.
+#' @param ... Further arguments passed to `FUN`.
+#'
+#' @return Depends on the output of `FUN`. See the section for each class.
+#'
+#' @name qapply
+#' @rdname qapply
+#' @aliases qapply
+#' @keywords methods
+#' @md
+
 setGeneric("qapply", function(X, FUN, ...) standardGeneric("qapply"))
+# }}}
 
 # mcf
 setGeneric("mcf", function(object, ...)
@@ -1500,16 +1562,17 @@ setGeneric("distribution<-", function(object, ..., value)
 #' @return An object of the same class as `x` and `y`, combining both.
 #' @author The FLR Team
 #' @keywords methods
-NULL
 
 setGeneric('combine', function(x, y, ...)
   standardGeneric('combine'))
 
+#' @rdname combine-methods
 setMethod('combine', signature(x='NULL', y='NULL'),
   function(x, y, ...) {
     return(NULL)
   })
 
+#' @rdname combine-methods
 setMethod('combine', signature(x='list', y='list'),
   function(x, y, ...) 
     c(x, y, list(...))
@@ -2008,7 +2071,7 @@ setGeneric("rlnoise", function(n, len, ...) standardGeneric("rlnoise"))
 #' Drop unnecesary 'iters'
 #'
 #' Objects of FLR classes can vary in the length along the sixth dimension
-#' in any slot of class [FLQuant-class]. This reduces object size and memory
+#' in any slot of class [FLQuant]. This reduces object size and memory
 #' usage. If an object has been extended fully, for example by using 
 #' \code{\link[=propagate]{propagate}}, we can slim down the object by reducing
 #' any slot where all iters are identical and keeping only yhe first *iter*.
@@ -2026,7 +2089,7 @@ setGeneric("rlnoise", function(n, len, ...) standardGeneric("rlnoise"))
 #' @aliases slim slim-methods
 #'
 #' @author The FLR Team
-#' @seealso [FLQuant-class] \code{\link[=propagate]{propagate}}
+#' @seealso [FLQuant] \code{\link[=propagate]{propagate}}
 #' @keywords methods
 #' @md
 

@@ -119,11 +119,7 @@
 #' }
 #'
 #' @name SRModels
-#' @aliases SRModels ab2sv bevholt bevholt.ar1 bevholt.c.a bevholt.c.b
-#' bevholt.d bevholt.ndc bevholt.sv Bevholt.SV geomean logl.ar1 ricker
-#' ricker.ar1 ricker.c.a ricker.c.b ricker.d ricker.sv Ricker.SV segreg
-#' shepherd shepherd.ar1 shepherd.d shepherd.d.ar1 shepherd.ndc
-#' shepherd.ndc.ar1 sv2ab
+#' @rdname SRModels
 #' @param ssf Spawning stock input, a numeric vector or matrix; `SF0` defaults to its first column.
 #' @param R0 Virgin recruitment.
 #' @param Sfrac Fraction defining the maximum survival relative to the unfished level.
@@ -169,7 +165,7 @@ NULL
 
 # ricker {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases ricker
 ricker <- function(){
   logl <- function(a, b, rec, ssb)
@@ -191,7 +187,7 @@ ricker <- function(){
 
 # bevholt {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholt
 bevholt <- function()
   {
@@ -218,7 +214,7 @@ bevholt <- function()
 
 # bevholtDa {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholtDa
 bevholtDa <- function()
   {
@@ -244,7 +240,7 @@ bevholtDa <- function()
 
 # bevholtss3 {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholtss3
 bevholtss3 <- function() {
 
@@ -271,7 +267,7 @@ bevholtss3 <- function() {
 
 # segreg  {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases segreg
 segreg <- function(){
 	logl <- function(a, b, rec, ssb){
@@ -290,7 +286,7 @@ segreg <- function(){
 
 # segregDa  {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases segregDa
 segregDa <- function(){
 	logl <- function(a, b, d, rec, ssb){
@@ -310,7 +306,7 @@ segregDa <- function(){
 
 # geomean {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases geomean
 geomean <- function() {
   
@@ -330,7 +326,7 @@ geomean <- function() {
 
 # shepherd  {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases shepherd
 shepherd <- function()
 {
@@ -359,7 +355,7 @@ shepherd <- function()
 
 # cushing {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases cushing
 cushing<-function()
 {
@@ -384,7 +380,7 @@ cushing<-function()
 
 # rickerSV  {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases rickerSV
 rickerSV <- function()
 {
@@ -412,7 +408,7 @@ rickerSV <- function()
 
 # bevholtSV {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholtSV
 bevholtSV <- function()
   {
@@ -442,7 +438,7 @@ bevholtSV <- function()
 
 # shepherdSV {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases shepherdSV
 shepherdSV <- function()
   {
@@ -473,7 +469,7 @@ shepherdSV <- function()
 
 # bevholtAR1 {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholtAR1
 bevholtAR1 <- function()
   {
@@ -500,7 +496,7 @@ bevholtAR1 <- function()
 
 # rickerAR1 {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases rickerAR1
 rickerAR1 <- function()
   {
@@ -527,7 +523,7 @@ rickerAR1 <- function()
 
 #segregAR1 {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases segregAR1
 segregAR1 <- function(){
     logl <- function(a, b, rho, rec, ssb){
@@ -545,7 +541,7 @@ return(list(logl=logl, model=model, initial=initial))
 
 # Ricker with covariate  {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases rickerCa
 rickerCa <- function() {
   logl <- function(a, b, c, rec, ssb, covar)
@@ -566,7 +562,7 @@ rickerCa <- function() {
 
 # survSRR {{{
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases survSRR
 
 survRec <- function(ssf, R0, Sfrac, beta, SF0=ssf[,1]) {
@@ -610,7 +606,7 @@ survSRR <- function() {
 # bevholtsig {{{
 # rec = a / ((b / srp) ^c + 1)
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases bevholtsig
 bevholtsig <- function() {
   ## log likelihood, assuming normal log.
@@ -661,7 +657,7 @@ mixed <- function(a, b, m=c(1, 2, 3), ssb) {
   return(rec)
 }
 
-#' @name SRModels
+#' @rdname SRModels
 #' @aliases mixedsrr
 
 mixedsrr <- function() {

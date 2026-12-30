@@ -3,7 +3,6 @@
 \docType{class}
 \name{FLArray}
 \alias{FLArray}
-\alias{FLArray-class}
 \alias{dim,FLArray-method}
 \title{Class FLArray}
 \usage{
@@ -14,13 +13,14 @@
 }
 \description{
 A basic 6D array class. No objects of this class are created in
-FLCore, as it is used only for method inheritance.
+FLCore but forms the basis for \link{FLPar} and \link{FLQuant}. Common methods
+for those classes are defined for \code{FLArray} and inherited.
 }
 \section{Slots}{
- \describe{
-\item{.Data}{Internal S4 data representation, of class \code{array}.}
-}
-}
+
+\describe{
+\item{\code{.Data}}{Internal S4 data representation, of class \code{array}.}
+}}
 
 \section{Validity}{
  \describe{
