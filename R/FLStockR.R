@@ -154,8 +154,6 @@ setMethod("FLStockR", signature(object="missing"),
 
 #' @rdname FLStockR
 #' @aliases refpts,FLStockR-method
-#' @examples
-#'
 
 setMethod("refpts", signature(object="FLStockR"),
   function(object) {
@@ -165,8 +163,6 @@ setMethod("refpts", signature(object="FLStockR"),
 
 #' @rdname FLStockR
 #' @aliases refpts<-,FLStockR,FLPar-method
-#' @examples
-#'
 
 setReplaceMethod("refpts", signature(object="FLStockR", value="FLPar"),
   function(object, value) {
@@ -188,8 +184,6 @@ setReplaceMethod("refpts", signature(object="FLStock", value="FLPar"),
 )
 #' @rdname FLStockR
 #' @aliases sr,FLStockR-method
-#' @examples
-#'
 
 setMethod("sr", signature(object="FLStockR"),
   function(object, slot="missing") {
@@ -202,8 +196,6 @@ setMethod("sr", signature(object="FLStockR"),
 
 #' @rdname FLStockR
 #' @aliases sr<-,FLStockR,predictModel-method
-#' @examples
-#'
 
 setReplaceMethod("sr", signature(object="FLStockR", value="predictModel"),
   function(object, value) {
@@ -221,8 +213,6 @@ setReplaceMethod("sr", signature(object="FLStock", value="predictModel"),
 
 #' @rdname FLStockR
 #' @aliases sr<-,FLStockR,FLPar-method
-#' @examples
-#'
 
 setReplaceMethod("sr", signature(object="FLStockR", value="FLPar"),
   function(object, value) {

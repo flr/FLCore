@@ -95,6 +95,12 @@ A class for modelling age / length or biomass structured populations.
 \details{
 The \code{FLBiol} class is a representation of a biological fish population.
 This includes information on abundances, natural mortality and fecundity.
+
+The \code{FLBiolcpp} class is used internally to represent \code{FLBiol}
+objects when interacting with C++ code. It is used in the \code{FLasher} package
+but defined here so other code could employ it. \code{predictModel} slots are
+coerced into \code{FLQuant}, while \code{rec} is split into \code{srmodel}, of class
+character, and \code{srparams} or class FLQuant.
 }
 \section{Slots}{
  \describe{

@@ -1473,10 +1473,13 @@ setGeneric("distribution<-", function(object, ..., value)
 #' Combine objects of the same class
 #'
 #' Combines two objects of the same class, or a list of objects, into a single
-#' object. Methods are defined for the FLCore classes and basic R types on this
-#' page. Missing second arguments are handled by the methods where indicated.
+#' object along the `iter` dimension. Methods are defined for the FLCore classes
+#' and basic R types. Two objects with dimension 10 over the last (`iter`) 
+#' dimensions will be merged into a single one with length 20. All other
+#' dimensions must match. Dimensions names are taken from the first object, if
+#' they differ.
 #'
-#' @name combine-methods
+#' @rdname combine-methods
 #' @aliases combine combine-methods
 #' @aliases combine,FLBiol,FLBiol-method
 #' @aliases combine,FLComp,FLComp-method

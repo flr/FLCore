@@ -218,9 +218,16 @@ setMethod("metrics", signature(object="FLS", metrics="missing"),
     # HACK for some method dispatch problem
     foo <- selectMethod("metrics", c(object="FLS", metrics="list"))
 
+    # CHOOSE metrics by dimensions
+    if(dim(object)[1] == 1) {
+      mets <- list(C=catch, F=fbar, B=stock)
+    } else {
+      mets=list(Rec=rec, SSB=ssb, Catch=catch, Landings=landings,
+        Discards=discards, F=fbar, HR=hr)
+    }
+
     # COMPUTE rec, ssb, catch, landings, discards, fbar, hr
-    res <- foo(object=object, metrics=c(list(Rec=rec, SSB=ssb, Catch=catch,
-      Landings=landings, Discards=discards, F=fbar, HR=hr), list(...)))
+    res <- foo(object=object, metrics=c(mets, list(...)))
 
     # DROP F if units(harvest)) == 'hr'
     if(tolower(units(harvest(object))) == "hr")
@@ -349,7 +356,11 @@ setMethod("dbind", signature(x="FLS", y="FLS"),
 
 # catches {{{
 setMethod("catches", signature(object="FLS"), function(object) {
-  ubind(metrics(object, list(Catch=catch, Landings=landings,
-    Discards=discards)))
+  
+  if(max(catch(object) - landings(object)) < 1)
+    return(catch(object))
+  else
+    return(ubind(metrics(object, list(Catch=catch, Landings=landings,
+    Discards=discards))))
 })
 # }}}

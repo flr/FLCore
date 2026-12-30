@@ -94,6 +94,14 @@ setClass("FLBiol",
 invisible(createFLAccesors("FLBiol", exclude=c('name', 'desc', 'range', 'fec', 'rec', 'mat')))  # }}}
 
 # class FLBiolcpp {{{
+
+#' @rdname FLBiol
+#' @details The `FLBiolcpp` class is used internally to represent `FLBiol`
+#' objects when interacting with C++ code. It is used in the `FLasher` package
+#' but defined here so other code could employ it. `predictModel` slots are
+#' coerced into `FLQuant`, while `rec` is split into `srmodel`, of class
+#' character, and `srparams` or class FLQuant.
+
 setClass("FLBiolcpp",
   representation(
     "FLComp",
@@ -133,7 +141,7 @@ setMethod('rec.hat', signature('FLBiol'),
 
     rec.age <- as.numeric(dimnames(n(object))[["age"]])[1]
     
-    rec <- returnPredictModelSlot(object, what=what, slot="rec", ...)
+    rec <- .returnPredictModelSlot(object, what=what, slot="rec", ...)
     
     # CORRECT dimnames if computed rec
     if(isTRUE(what)) {
@@ -304,7 +312,7 @@ setReplaceMethod('sr', signature(object='FLBiol', value='list'),
 # fec {{{
 setMethod('fec', signature('FLBiol'),
   function(object, what=TRUE, ...) {
-    return(returnPredictModelSlot(object, what=what, slot="fec", ...))
+    return(.returnPredictModelSlot(object, what=what, slot="fec", ...))
   })
 # }}}
 
@@ -379,7 +387,7 @@ setReplaceMethod('fec', signature(object='FLBiol', value='list'),
 # mat {{{
 setMethod('mat', signature('FLBiol'),
   function(object, what=TRUE, ...) {
-    return(returnPredictModelSlot(object, what=what, slot="mat", ...))
+    return(.returnPredictModelSlot(object, what=what, slot="mat", ...))
   })
 # }}}
 

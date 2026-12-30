@@ -99,6 +99,15 @@ information on removals (i.e. catches, landings and discards), maturity,
 natural mortality and the results of an analytical assessment (i.e. estimates
 of abundance and removal rates) .
 }
+\section{Dimensions}{
+
+
+Most stock quantities are stored as \link{FLQuant} objects with dimensions for
+age, year, unit, season, area and iteration. Quantities aggregated over age,
+such as catch biomass, use a single value in the first dimension.
+See \link{FLQuant} for the general dimension conventions.
+}
+
 \section{Slots}{
 
 \describe{
@@ -149,36 +158,34 @@ for sizing but not stored in any slot.
 }
 
 \examples{
-
 data(ple4)
 summary(ple4)
 
 # get the landings slot and assign values to it
-  landings(ple4)
-  landings(ple4) <- apply(landings.n(ple4)*landings.wt(ple4),2,sum)
+landings(ple4)
+landings(ple4) <- apply(landings.n(ple4)*landings.wt(ple4),2,sum)
 
 # perform similar calculation as the preceding apply function
-  discards(ple4) <- computeDiscards(ple4)
-  catch(ple4) <- computeCatch(ple4)
-  catch(ple4) <- computeCatch(ple4, slot="all")
+discards(ple4) <- computeDiscards(ple4)
+catch(ple4) <- computeCatch(ple4)
+catch(ple4) <- computeCatch(ple4, slot="all")
 
 # set the units of the harvest slot of an FLStock object
-  harvest(ple4) <- 'f'
+units(harvest(ple4)) <- 'f'
 
 # subset and trim the FLStock
-  ple4[,1]
-  trim(ple4, age=2:6, year=1980:1990)
+ple4[,1]
+trim(ple4, age=2:6, year=1980:1990)
 
 # Calculate SSB, and SSB per recruit at zero fishing mortality
-  ssb(ple4)
-  ssbpurec(ple4)
+ssb(ple4)
+ssbpurec(ple4)
 
 # Coerce an FLStock to an FLBiol
-  biol <- as(ple4, "FLBiol")
+biol <- as(ple4, "FLBiol")
 
 # Initialise an FLSR object from an FLStock
-  flsr <- as.FLSR(ple4)
-
+flsr <- as.FLSR(ple4)
 }
 \seealso{
 \link[base]{[}, \link[base]{[<-}, \code{as.FLBiol}, \code{as.FLSR},

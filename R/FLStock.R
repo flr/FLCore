@@ -1,13 +1,14 @@
 # FLStock.R - FLStock class and methods
 # FLCore/R/FLStock.R
 
-# Copyright 2003-2023 FLR Team. Distributed under the GPL 2 or later.
+# Copyright 2003-2026 FLR Team. Distributed under the GPL 2 or later.
 # Maintainer: Iago Mosqueira, WMR.
 
 # FLStock()   {{{
 
 #' @rdname FLStock
 #' @aliases FLStock,FLQuant-method
+
 setMethod('FLStock', signature(object='FLQuant'),
   function(object, plusgroup=dims(object)$max, ...) {
 
@@ -45,6 +46,7 @@ setMethod('FLStock', signature(object='FLQuant'),
 
 #' @rdname FLStock
 #' @aliases FLStock,missing-method
+
 setMethod('FLStock', signature(object='missing'),
   function(...)
   {
@@ -79,6 +81,7 @@ setMethod('FLStock', signature(object='missing'),
 
 #' @rdname FLStock
 #' @aliases FLStock,FLQuants-method
+
 setMethod('FLStock', signature(object='FLQuants'),
   function(object, ...)
   {

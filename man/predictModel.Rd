@@ -3,20 +3,18 @@
 \docType{class}
 \name{predictModel}
 \alias{predictModel}
-\alias{predictModel-methods}
-\alias{predictModel-class}
-\alias{params,predictModel-method}
-\alias{params<-,predictModel,FLPar-method}
-\alias{model,predictModel-method}
-\alias{model<-,predictModel,formula-method}
-\alias{names,predictModel-method}
-\alias{lock,predictModel-method}
 \alias{predictModel,FLQuants,formula-method}
 \alias{predictModel,FLQuants,missing-method}
 \alias{predictModel,FLQuants,character-method}
 \alias{predictModel,FLQuants,function-method}
 \alias{predictModel,FLQuants,list-method}
 \alias{predictModel,missing,ANY-method}
+\alias{model,predictModel-method}
+\alias{model<-,predictModel,formula-method}
+\alias{params,predictModel-method}
+\alias{params<-,predictModel,FLPar-method}
+\alias{predict,predictModel-method}
+\alias{show,predictModel-method}
 \title{A class for model prediction}
 \usage{
 \S4method{predictModel}{FLQuants,formula}(object, model, params = FLPar())
@@ -30,6 +28,18 @@
 \S4method{predictModel}{FLQuants,list}(object, model, params = FLPar())
 
 \S4method{predictModel}{missing,ANY}(object, model, ...)
+
+\S4method{model}{predictModel}(object)
+
+\S4method{model}{predictModel,formula}(object) <- value
+
+\S4method{params}{predictModel}(object)
+
+\S4method{params}{predictModel,FLPar}(object) <- value
+
+\S4method{predict}{predictModel}(object, ...)
+
+\S4method{show}{predictModel}(object)
 }
 \arguments{
 \item{object}{An \code{FLQuants} object with the data used to evaluate the model.}
@@ -46,10 +56,10 @@ flexible modelling of the dynamics of different biological and technological
 processes.
 }
 \details{
-The dependency of life history processes, such as maturity and fecundity, to biological
-and environmental factors, can be represented in objects of this class via a simple model
-(represented by a \code{formula}) and the corresponding paramaters (\code{FLPar}) and inputs
-(\code{FLQuants}).
+The dependency of life history processes, such as maturity and fecundity,
+to biological and environmental factors, can be represented in objects of this
+class via a simple model (represented by a \code{formula}), and the corresponding
+paramaters (\code{FLPar}) and additonal inputs (\code{FLQuants}).
 }
 \section{Slots}{
 

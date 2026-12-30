@@ -26,6 +26,7 @@
 \alias{[<-,FLStock,ANY,ANY,FLStock-method}
 \alias{[,FLI,ANY,ANY,ANY-method}
 \alias{[,predictModel,ANY,missing,ANY-method}
+\alias{[,predictModel,ANY,ANY,ANY-method}
 \alias{[[<-,FLlst,ANY,missing-method}
 \alias{[[<-,FLlst,ANY,missing,ANY-method}
 \alias{$<-,FLlst-method}
@@ -69,6 +70,8 @@
 \S4method{[}{FLI,ANY,ANY,ANY}(x, i, j, k, l, m, n, ..., drop = FALSE)
 
 \S4method{[}{predictModel,ANY,missing,ANY}(x, i, k, l, m, n, ..., drop = FALSE)
+
+\S4method{[}{predictModel,ANY,ANY,ANY}(x, i, j, k, l, m, n, ..., drop = FALSE)
 
 \S4method{[[}{FLlst,ANY,missing}(x, i, j) <- value
 
