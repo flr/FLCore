@@ -2,9 +2,12 @@
 % Please edit documentation in R/FLStock.R
 \name{Funwanted}
 \alias{Funwanted}
+\alias{Fwanted}
 \title{Calculate the discards and landings-associated fishing mortalities}
 \usage{
 Funwanted(x, ages = dimnames(x)$age)
+
+Fwanted(x, ages = dimnames(x)$age)
 }
 \arguments{
 \item{x}{An FLStock object, with harvest}
@@ -23,4 +26,5 @@ ICES.
 \examples{
 data(ple4)
 Funwanted(ple4, ages=1:3)
+Fwanted(ple4, ages=2:6)
 }

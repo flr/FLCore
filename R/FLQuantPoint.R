@@ -117,10 +117,13 @@ setMethod("rgamma", signature(n='numeric', shape="FLQuantPoint", rate="missing",
 # }}}
 
 # accesors	{{{
+
+#' @rdname FLQuantPoint
 setMethod("mean", signature(x="FLQuantPoint"),
 	function(x, ...)
 		return(FLQuant(x[,,,,,'mean']))
 )
+#' @rdname FLQuantPoint
 setMethod("mean<-", signature(x="FLQuantPoint"),
 	function(x, value) {
 		x[,,,,,'mean'] <- value
@@ -128,10 +131,12 @@ setMethod("mean<-", signature(x="FLQuantPoint"),
 	}
 )
 
+#' @rdname FLQuantPoint
 setMethod("median", signature(x="FLQuantPoint"),
 	function(x, na.rm=FALSE)
 		return(FLQuant(x[,,,,,'median']))
 )
+#' @rdname FLQuantPoint
 setMethod("median<-", signature(x="FLQuantPoint", value="ANY"),
 	function(x, value) {
 		x[,,,,,'median'] <- value
@@ -139,11 +144,13 @@ setMethod("median<-", signature(x="FLQuantPoint", value="ANY"),
 	}
 )
 
+#' @rdname FLQuantPoint
 setMethod("var", signature(x="FLQuantPoint"),
 	function(x, y=NULL, na.rm=FALSE, use)
 		return(FLQuant(x[,,,,,'var']))
 )
 
+#' @rdname FLQuantPoint
 setMethod("var<-", signature(x="FLQuantPoint", value="ANY"),
 	function(x, value) {
 		x[,,,,,'var'] <- value
@@ -151,11 +158,13 @@ setMethod("var<-", signature(x="FLQuantPoint", value="ANY"),
 	}
 )
 
+#' @rdname FLQuantPoint
 setMethod("uppq", signature(x="FLQuantPoint"),
 	function(x, ...)
 		return(FLQuant(x[,,,,,'uppq']))
 )
 
+#' @rdname FLQuantPoint
 setMethod("uppq<-", signature(x="FLQuantPoint", value="ANY"),
 	function(x, value) {
 		x[,,,,,'uppq'] <- value
@@ -163,11 +172,13 @@ setMethod("uppq<-", signature(x="FLQuantPoint", value="ANY"),
 	}
 )
 
+#' @rdname FLQuantPoint
 setMethod("lowq", signature(x="FLQuantPoint"),
 	function(x, ...)
 		return(FLQuant(x[,,,,,'lowq']))
 )
 
+#' @rdname FLQuantPoint
 setMethod("lowq<-", signature(x="FLQuantPoint", value="ANY"),
 	function(x, value) {
 		x[,,,,,'lowq'] <- value
@@ -183,6 +194,8 @@ setMethod("n", signature(object="FLQuantPoint"),
 	function(object, ...)
 		return(object@n)
 )
+
+#' @rdname FLQuantPoint
 setMethod("n<-", signature(object="FLQuantPoint"),
 	function(object, value) {
 		object@n <- value
@@ -193,18 +206,45 @@ setMethod("n<-", signature(object="FLQuantPoint"),
 # }}}
 
 # cv {{{
+
+#' Coefficient of variation and standard error of an FLQuantPoint
+#'
+#' `cv()` computes the coefficient of variation, `sqrt(var(x)) / mean(x)`.
+#' `se()` computes the standard error of the mean, `sqrt(var(x)) / sqrt(n(x))`.
+#' Both work element by element on the statistics stored in the object.
+#'
+#' `cv()` gives `Inf` or `NaN` for a zero mean, and a negative value for a
+#' negative mean.
+#'
+#' `se()` relies on the `n` slot, which defaults to 1. If `n` has not been set,
+#' the result is the standard deviation rather than the standard error.
+#'
+#' @rdname FLQuantPoint-stats
+#' @name FLQuantPoint-stats
+#' @aliases cv,FLQuantPoint-method
+#' @param x An [FLQuantPoint] object.
+#' @param ... Currently ignored.
+#' @return An [FLQuant].
+
 setMethod("cv", signature(x="FLQuantPoint"),
-	function(x, ...)
-		return(sqrt(var(x)) / mean(x))
-) # }}}
+  function(x, ...)
+    return(sqrt(var(x)) / mean(x))
+)
+# }}}
 
 # se {{{
+#' @rdname FLQuantPoint-stats
 setMethod("se", signature(x="FLQuantPoint"),
 	function(x, ...)
 		return(sqrt(var(x)) / sqrt(n(x)))
-) # }}}
+)
+# }}}
 
 # quantile   {{{
+
+#' @rdname FLQuantPoint
+#' @details The `quantile` method for `FLQuantPoint` objects returns the `lowq` and `uppq` elements for the 0.25 and 0.75 quantiles, respectively. Other quantiles are not available.
+#' @param probs Quantile probabilities for the `lowq` and `uppq` elements.
 setMethod("quantile", signature(x="FLQuantPoint"),
 	function(x, probs=0.25, na.rm=FALSE, dim=1:5, ...) {
 		if(probs==0.25)

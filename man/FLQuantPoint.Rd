@@ -8,7 +8,19 @@
 \alias{FLQuantPoint-class}
 \alias{FLQuantPoint,missing-method}
 \alias{FLQuantPoint,FLQuant-method}
+\alias{mean,FLQuantPoint-method}
+\alias{mean<-,FLQuantPoint-method}
+\alias{median,FLQuantPoint-method}
+\alias{median<-,FLQuantPoint-method}
+\alias{var,FLQuantPoint-method}
+\alias{var<-,FLQuantPoint,ANY-method}
+\alias{uppq,FLQuantPoint-method}
+\alias{uppq<-,FLQuantPoint-method}
+\alias{lowq,FLQuantPoint-method}
+\alias{lowq<-,FLQuantPoint-method}
 \alias{n,FLQuantPoint-method}
+\alias{n<-,FLQuantPoint,ANY-method}
+\alias{quantile,FLQuantPoint-method}
 \title{Class FLQuantPoint}
 \usage{
 FLQuantPoint(object, ...)
@@ -17,7 +29,31 @@ FLQuantPoint(object, ...)
 
 \S4method{FLQuantPoint}{FLQuant}(object, ..., probs = c(0.25, 0.75))
 
+\S4method{mean}{FLQuantPoint}(x, ...)
+
+\S4method{mean}{FLQuantPoint}(x) <- value
+
+\S4method{median}{FLQuantPoint}(x, na.rm = FALSE)
+
+\S4method{median}{FLQuantPoint}(x) <- value
+
+\S4method{var}{FLQuantPoint}(x, y = NULL, na.rm = FALSE, use)
+
+\S4method{var}{FLQuantPoint,ANY}(x) <- value
+
+\S4method{uppq}{FLQuantPoint}(x, ...)
+
+\S4method{uppq}{FLQuantPoint}(x) <- value
+
+\S4method{lowq}{FLQuantPoint}(x, ...)
+
+\S4method{lowq}{FLQuantPoint}(x) <- value
+
 \S4method{n}{FLQuantPoint}(object, ...)
+
+\S4method{n}{FLQuantPoint,ANY}(object) <- value
+
+\S4method{quantile}{FLQuantPoint}(x, probs = 0.25, na.rm = FALSE, dim = 1:5, ...)
 }
 \arguments{
 \item{object}{Input numeric object}
@@ -45,6 +81,8 @@ refer, respectively, to the sample mean, sample median, variance, and lower
 Objects of this class wil be typically created from an \code{FLQuant}. The
 various statistics are calculated along the \emph{iter} dimension of the
 original \code{FLQuant} using \code{\link[base]{apply}}.
+
+The \code{quantile} method for \code{FLQuantPoint} objects returns the \code{lowq} and \code{uppq} elements for the 0.25 and 0.75 quantiles, respectively. Other quantiles are not available.
 }
 \section{Slots}{
  \describe{

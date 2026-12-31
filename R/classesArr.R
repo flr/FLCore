@@ -226,7 +226,8 @@ setClass("FLQuantPoint",
     representation("FLQuant", n="numeric"),
 	prototype(new('FLQuant', array(as.numeric(NA), dim=c(1,1,1,1,1,5),
 		dimnames=list(quant="all", year="1", unit="unique", season="all",
-		area="unique", iter=c('mean', 'median', 'var', 'uppq', 'lowq'))), units="NA"), n=1),
+		area="unique", iter=c('mean', 'median', 'var', 'uppq', 'lowq'))),
+    units="NA"), n=NA_real_),
 	# VALIDITY
     validity=function(object) {
     

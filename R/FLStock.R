@@ -1995,7 +1995,7 @@ Funwanted <- function(x, ages=dimnames(x)$age) {
     harvest(x)[ac(ages)])
 }
 
-#' @rdnmame Funwanted
+#' @rdname Funwanted
 #' @examples
 #' Fwanted(ple4, ages=2:6)
 
@@ -2357,9 +2357,8 @@ setMethod("summary", signature(object="FLStock"),
       met <- try(iterMedians(do.call(i, list(object))), silent=TRUE)
       if(is(met, "FLQuant"))
         cat(" ", paste0(i, ":"),
-          paste(format(range(met), trim=TRUE, digits=2), collapse=' - '),
-          paste0(" (", units(met), ")"),
-          "\n")
+          paste(format(range(met, na.rm=TRUE), trim=TRUE, digits=2), 
+          collapse=' - '), paste0(" (", units(met), ")"), "\n")
       else
         cat(" ", paste0(i, ": NA - NA (NA)\n"))
     }
