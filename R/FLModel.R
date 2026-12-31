@@ -122,7 +122,7 @@ setMethod('coef', signature(object='FLModel'),
   }
 )  # }}}
 
-#mle()    {{{
+# fmle()    {{{
 
 
 #' Fit an FLModel by maximum likelihood
@@ -139,10 +139,7 @@ setMethod('coef', signature(object='FLModel'),
 #' \code{start} and a more general one accepting lists or named vectors.
 #'
 #' @name fmle
-#' @rdname fmle-methods
-#' @aliases fmle fmle,FLModel,FLPar-method fmle,FLModel,ANY-method
-#' @exportMethod fmle
-#'
+#' @rdname fmle
 #' @param object An object of class \code{FLModel}.
 #' @param start Initial parameter values. Can be an \link{FLPar} (handled by the
 #'   \code{FLPar} method) or a named list / numeric vector of starting values.
@@ -191,7 +188,7 @@ setMethod('coef', signature(object='FLModel'),
 #'   \code{fitted} and \code{residuals}.
 #'
 #' @seealso \link[stats]{optim}, \link[stats]{logLik}, \link[stats]{predict}, \link{FLPar}
-#'
+#' @author The FLR Team
 #' @examples
 #' # Load the NS herring SRR dataset
 #' data(nsher)
@@ -200,11 +197,11 @@ setMethod('coef', signature(object='FLModel'),
 #'
 #' # Fixing a parameter
 #' fmle(nsher, fixed=list(b=8e-3))
-#'
-#' @author The FLR Team
+NULL
 
-setMethod('fmle',
-  signature(object='FLModel', start='FLPar'),
+#' @rdname fmle
+
+setMethod('fmle', signature(object='FLModel', start='FLPar'),
   function(object, start, method='Nelder-Mead', fixed=list(),
     control=list(trace=1), lower=rep(-Inf, dim(params(object))[2]),
     upper=rep(Inf, dim(params(object))[2]), ...)
@@ -215,8 +212,13 @@ setMethod('fmle',
     fmle(object, values, method, fixed, control, lower, upper, ...)
   }
 )
-setMethod('fmle',
-  signature(object='FLModel', start='ANY'),
+
+#' @rdname fmle
+#' @param seq.iter Logical; if \code{TRUE} and the model contains an \code{iter}
+#' @param preconvert Logical; if \code{TRUE}, input data objects are converted to
+#' @param model A character string or function defining the model to be used. If provided,
+
+setMethod('fmle', signature(object='FLModel', start='ANY'),
   function(object, start, method='Nelder-Mead', fixed=list(),
     control=list(trace=1), lower=rep(-Inf, dim(params(object))[1]),
     upper=rep(Inf, dim(params(object))[1]), seq.iter=TRUE, preconvert = FALSE,

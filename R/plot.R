@@ -1,7 +1,7 @@
-# plot.R - DESC
-# /plot.R
+# plot.R - lattice-based plots for FLCore classes
+# FLCore/R/plot.R
 
-# Copyright 2003-2016 FLR Team. Distributed under the GPL 2 or later
+# Copyright 2003-2026 FLR Team. Distributed under the GPL 2 or later
 # Maintainer: Iago Mosqueira, EC JRC
 
 # plot {{{
@@ -517,6 +517,10 @@ setMethod("plot", signature(x="FLPar", y="missing"),
 
 
 # histogram
+
+#' @rdname plot-methods
+#' @param data An `FLPar` object with the parameter samples.
+
 setMethod("histogram", signature("formula", "FLPar"), function(x, data, ...){
   lst <- substitute(list(...))
   lst <- as.list(lst)[-1]

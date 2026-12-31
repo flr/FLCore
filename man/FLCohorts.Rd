@@ -6,14 +6,20 @@
 \alias{FLCohorts-methods}
 \alias{FLCohorts-class}
 \alias{FLCohorts,ANY-method}
-\alias{names,FLCohorts-method}
-\alias{lock,FLCohorts-method}
 \alias{FLCohorts,missing-method}
 \alias{FLCohorts,list-method}
 \alias{FLCohorts,FLCohorts-method}
 \title{Class FLCohorts}
 \usage{
 FLCohorts(object, ...)
+
+\S4method{FLCohorts}{ANY}(object, ...)
+
+\S4method{FLCohorts}{missing}(object, ...)
+
+\S4method{FLCohorts}{list}(object)
+
+\S4method{FLCohorts}{FLCohorts}(object)
 }
 \arguments{
 \item{object}{unnamed object to be added to the list}

@@ -116,6 +116,8 @@ setAs('FLPar', 'data.frame',
   }
 )
 
+#' @rdname coerce-methods
+
 setAs('FLPars', 'data.frame',
   function(from)
   {
@@ -257,7 +259,7 @@ setAs('data.frame', 'FLStock',
 )
 
 #' @rdname as.FLStock
-#' @aliases as.FLStock,data.frame-method
+
 setMethod('as.FLStock', signature(object='data.frame'),
   function(object, units=missing, ...) {
 
@@ -279,7 +281,6 @@ setMethod('as.FLStock', signature(object='data.frame'),
 )
 
 #' @rdname coerce-methods
-#' @aliases coerce,FLStockLen,FLStock-method
 #' @section *FLStockLen* to *FLStock*:
 #'  - Changes quant from 'len' to 'age'
 

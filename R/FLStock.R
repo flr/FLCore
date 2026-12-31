@@ -690,29 +690,41 @@ setMethod("zbar", signature(object="FLStock"),
 )	# }}}
 
 # hr {{{
-setMethod("hr", signature(object="FLStock"),
- function(object, ...) {
-	 
-   rng <- range(object)
 
-	 if (is.na(rng["minfbar"]))
-		 rng["minfbar"] <- rng["min"]
+#' @rdname hr
+#' @param cap Numeric. Maximum HR value (default 0.99). Values exceeding this
+#'   are capped to reflect the biological bound that removal cannot exceed
+#'   availability. Set to 1.0 to disable capping.
+#' @details
+#' Harvest rate for FLStock is computed as:
+#'
+#' \deqn{HR = catch / (stock.n * catch.sel * stock.wt)}{HR = \frac{catch}{stock.n \times catch.sel \times stock.wt}}
+#'
+#' The denominator represents the biomass available to be caught (selectivity-
+#' weighted stock biomass). Capping prevents HR from exceeding the specified
+#' limit, which can happen when catch.wt differs from stock.wt.
+#'
+#' @examples
+#' data(ple4)
+#' hr(ple4)
+#' # Disable capping for values > 0.99
+#' hr(ple4, cap = NULL)
 
-	 if (is.na(rng["maxfbar"]))
-		 rng["maxfbar"] <- rng["max"]
+setMethod("hr", signature(object = "FLStock"),
+  function(object, cap = 0.99) {
 
-	 rng["minfbar"] <- max(rng["min"], min(rng["max"], rng["minfbar"]))
-	 rng["maxfbar"] <- max(rng["min"], min(rng["max"], rng["maxfbar"]))
+    # COMPUTE
+    out <- catch(object) / quantSums(stock.n(object) * catch.sel(object) *
+        stock.wt(object))
 
-   rages <- as.character(seq(rng["minfbar"], rng["maxfbar"]))
-
-   out <- (catch.n(object) * catch.wt(object)) /
-      (stock.n(object) * stock.wt(object))
+    # CAP
+    if(!is.null(cap))
+      out[out >= cap] <- cap
 
     units(out) <- "hr"
 
-  return(quantMeans(out[rages, ]))
- }
+    return(out)
+  }
 )
 # }}}
 

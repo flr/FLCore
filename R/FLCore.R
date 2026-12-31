@@ -189,13 +189,13 @@
 #' examples. See [datasets].
 #'
 #' @section Related packages:
-#' FLCore is the base of the FLR project (<https://flr-project.org>). Packages
+#' FLCore is the base of the FLR project (<https://flrproject.org>). Packages
 #' for fishery operating models, stock assessment methods and management
 #' strategy evaluation, among others, build on the classes defined here.
 #'
 #' @seealso
 #' Useful starting points are [FLQuant], [FLStock], [accessors], [dimSummaries]
-#' and [datasets]. [FLCore DeepWiki](https://deepwiki.com/flr/FLCore)
+#' and [datasets]. [FLCore DeepWiki](https://deepwiki.com/flr/FLCore). [FLCore tutorials](https://flrproject.org/#tutorials).
 #'
 #' @examples
 #' data(ple4)

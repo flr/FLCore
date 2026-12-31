@@ -15,9 +15,8 @@
 #' or decrease the object length.
 #' 
 #' @name FLlst
-#' @aliases FLlst-class FLlst FLlst-methods FLlst,ANY-method
-#' FLlst,missing-method FLlst,list-method
-#' @aliases names,FLlst-method lock,FLlst-method
+#' @rdname FLlst
+#' @aliases FLlst-class
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{The data. \code{list}.}
@@ -71,7 +70,6 @@ setClass("FLlst", contains="list",
 #' @name FLQuants
 #' @docType class
 #' @aliases FLQuants-class
-#' @aliases names,FLQuants-method lock,FLQuants-method
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
 #' \item{desc}{Description of the object. \code{character}.} \item{lock}{Lock
@@ -104,7 +102,6 @@ setClass("FLQuants", contains="FLlst",
 )
 
 #' @rdname FLQuants
-#' @aliases FLQuants,ANY-method
 setMethod("FLQuants", signature(object="ANY"), function(object, ...){
 	lst1 <- list(...)
 	nlst <- length(lst1)
@@ -116,7 +113,6 @@ setMethod("FLQuants", signature(object="ANY"), function(object, ...){
 })
 
 #' @rdname FLQuants
-#' @aliases FLQuants,FLComp-method
 setMethod("FLQuants", signature(object="FLComp"),
 	function(object, ...) {
 
@@ -151,7 +147,6 @@ setMethod("FLQuants", signature(object="FLComp"),
 })
 
 #' @rdname FLQuants
-#' @aliases FLQuants,missing-method
 setMethod("FLQuants", "missing", function(...){
 	if(missing(...)){
 		new("FLQuants")
@@ -162,13 +157,11 @@ setMethod("FLQuants", "missing", function(...){
 })
 
 #' @rdname FLQuants
-#' @aliases FLQuants,list-method
 setMethod("FLQuants", "list", function(object, ...){
 	new("FLQuants", c(object, list(...)))
 })
 
 #' @rdname FLQuants
-#' @aliases FLQuants,FLQuants-method
 setMethod("FLQuants", "FLQuants", function(object, ...){
   return(FLQuants(c(object, list(...))))
 }) # }}}
@@ -184,9 +177,8 @@ setMethod("FLQuants", "FLQuants", function(object, ...){
 #' not allow the user to increase or decrease the object length.
 #'
 #' @name FLCohorts
-#' @aliases FLCohorts-class FLCohorts FLCohorts-methods FLCohorts,ANY-method
-#' @aliases names,FLCohorts-method lock,FLCohorts-method
-#' FLCohorts,missing-method FLCohorts,list-method FLCohorts,FLCohorts-method
+#' @rdname FLCohorts
+#' @aliases FLCohorts-class
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}}
 #' \item{names}{Names of the list elements. \code{character}}
@@ -213,6 +205,7 @@ setClass("FLCohorts", contains="FLlst",
 }
 )
 
+#' @rdname FLCohorts
 setMethod("FLCohorts", signature(object="ANY"), function(object, ...){
 	lst1 <- list(...)
 	nlst <- length(lst1)
@@ -223,6 +216,7 @@ setMethod("FLCohorts", signature(object="ANY"), function(object, ...){
 	new("FLCohorts", lst)
 })
 
+#' @rdname FLCohorts
 setMethod("FLCohorts", "missing", function(...){
 	if(missing(...)){
 		new("FLCohorts")
@@ -232,10 +226,12 @@ setMethod("FLCohorts", "missing", function(...){
 	}
 })
 
+#' @rdname FLCohorts
 setMethod("FLCohorts", "list", function(object){
 	new("FLCohorts", object)
 })
 
+#' @rdname FLCohorts
 setMethod("FLCohorts", "FLCohorts", function(object){
 	return(object)
 }) # }}}
@@ -248,8 +244,8 @@ setMethod("FLCohorts", "FLCohorts", function(object){
 #' of this class can be constructed.
 #'
 #' @name FLComps
-#' @aliases FLComps FLComps-class
-#' @aliases names,FLComps-method lock,FLComps-method
+#' @rdname FLComps
+#' @aliases FLComps-class
 #' @docType class
 #' @section Validity: \describe{
 #'     \item{Elements}{All elements must be of a class that inherits from FLComp}
@@ -287,9 +283,8 @@ setClass("FLComps", contains=c("FLlst"),
 #' not allow the user to increase or decrease the object length.
 #'
 #' @name FLStocks
-#' @aliases FLStocks-class FLStocks FLStocks-methods FLStocks,ANY-method
-#' @aliases names,FLStocks-method lock,FLStocks-method
-#' FLStocks,missing-method FLStocks,list-method
+#' @rdname FLStocks
+#' @aliases FLStocks-class
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
@@ -319,7 +314,6 @@ setClass("FLStocks", contains="FLComps",
 )
 
 #' @rdname FLStocks
-#' @aliases FLStocks,FLStock-method
 setMethod("FLStocks", signature(object="FLStock"), function(object, ...) {
     args <- list(...)
     lst <- c(list(object), args)
@@ -327,7 +321,6 @@ setMethod("FLStocks", signature(object="FLStock"), function(object, ...) {
 })
 
 #' @rdname FLStocks
-#' @aliases FLStocks,missing-method
 setMethod("FLStocks", signature(object="missing"),
   function(...) {
     # empty
@@ -344,7 +337,6 @@ setMethod("FLStocks", signature(object="missing"),
 )
 
 #' @rdname FLStocks
-#' @aliases FLStocks,list-method
 setMethod("FLStocks", signature(object="list"),
   function(object, ...) {
 
@@ -389,7 +381,6 @@ setMethod("FLStocks", signature(object="list"),
 #'
 #' @name FLIndices
 #' @aliases FLIndices-class
-#' @aliases names,FLIndices-method lock,FLIndices-method
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{The data. \code{list}.}
 #' \item{names}{Names of the list elements. \code{character}.}
@@ -417,14 +408,12 @@ setClass("FLIndices", contains="FLComps",
 )
 
 #' @rdname FLIndices
-#' @aliases FLIndices,FLI-method
 setMethod("FLIndices", signature(object="FLI"), function(object, ...) {
     lst <- c(object, list(...))
     FLIndices(lst)
 })
 
 #' @rdname FLIndices
-#' @aliases FLIndices,missing-method
 setMethod("FLIndices", signature(object="missing"),
   function(...) {
     # empty
@@ -441,7 +430,6 @@ setMethod("FLIndices", signature(object="missing"),
 )
 
 #' @rdname FLIndices
-#' @aliases FLIndices,list-method
 setMethod("FLIndices", signature(object="list"),
   function(object, ...) {
 
@@ -481,8 +469,7 @@ setMethod("FLIndices", signature(object="list"),
 #' A list of \code{FLPar} objects.
 #'
 #' @name FLPars
-#' @aliases FLPars-class FLPars FLPars-methods
-#' @aliases names,FLPars-method lock,FLPars-method
+#' @aliases FLPars-class
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{Internal S4 data representation, of class \code{list}.}
@@ -506,7 +493,6 @@ setClass("FLPars", contains="FLlst",
 )
 
 #' @rdname FLPars
-#' @aliases FLPars,ANY-method
 setMethod("FLPars", signature(object="ANY"), function(object, ...){
 	lst1 <- list(...)
 	nlst <- length(lst1)
@@ -518,7 +504,6 @@ setMethod("FLPars", signature(object="ANY"), function(object, ...){
 })
 
 #' @rdname FLPars
-#' @aliases FLPars,missing-method
 setMethod("FLPars", "missing", function(...){
 	if(missing(...)){
 		new("FLPars")
@@ -529,13 +514,11 @@ setMethod("FLPars", "missing", function(...){
 })
 
 #' @rdname FLPars
-#' @aliases FLPars,list-method
 setMethod("FLPars", "list", function(object){
 	new("FLPars", object)
 })
 
 #' @rdname FLPars
-#' @aliases FLPars,FLPars-method
 setMethod("FLPars", "FLPars", function(object){
 	return(object)
 }) # }}}
@@ -547,8 +530,7 @@ setMethod("FLPars", "FLPars", function(object){
 #' A list of \code{\linkS4class{FLModelSim}} objects.
 #'
 #' @name FLModelSims
-#' @aliases FLModelSims-class FLModelSims FLModelSims-methods
-#' @aliases names,FLModelSims-method lock,FLModelSims-method
+#' @aliases FLModelSims-class
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{.Data}{The data. \code{list}.}
@@ -574,14 +556,12 @@ setClass("FLModelSims", contains="FLlst",
 )
 
 #' @rdname FLModelSims
-#' @aliases FLModelSims
 setGeneric("FLModelSims", function(object, ...){
 	standardGeneric("FLModelSims")
 	}
 )
 
 #' @rdname FLModelSims
-#' @aliases FLModelSims,ANY-method
 setMethod("FLModelSims", signature(object="ANY"), function(object, ...){
 	lst1 <- list(...)
 	nlst <- length(lst1)
@@ -593,7 +573,6 @@ setMethod("FLModelSims", signature(object="ANY"), function(object, ...){
 })
 
 #' @rdname FLModelSims
-#' @aliases FLModelSims,missing-method
 setMethod("FLModelSims", "missing", function(...){
 	if(missing(...)){
 		new("FLModelSims")
@@ -604,13 +583,11 @@ setMethod("FLModelSims", "missing", function(...){
 })
 
 #' @rdname FLModelSims
-#' @aliases FLModelSims,list-method
 setMethod("FLModelSims", "list", function(object){
 	new("FLModelSims", object)
 })
 
 #' @rdname FLModelSims
-#' @aliases FLModelSims,FLModelSims-method
 setMethod("FLModelSims", "FLModelSims", function(object){
 	return(object)
 }) # }}}

@@ -6,6 +6,8 @@
 # $Id: FLlst-class.R 1778 2012-11-23 08:43:57Z imosqueira $
 
 # FLlst() {{{
+
+#' @rdname FLlst
 setMethod("FLlst", signature(object="ANY"), function(object, ...){
 	lst1 <- list(...)
 	nlst <- length(lst1)
@@ -16,6 +18,7 @@ setMethod("FLlst", signature(object="ANY"), function(object, ...){
 	new("FLlst", lst)
 })
 
+#' @rdname FLlst
 setMethod("FLlst", signature(object="missing"), function(...){
 	if(missing(...)){
 		new("FLlst")
@@ -25,6 +28,7 @@ setMethod("FLlst", signature(object="missing"), function(...){
 	}
 })
 
+#' @rdname FLlst
 setMethod("FLlst", "list", function(object){
 	new("FLlst", object)
 }) # }}}

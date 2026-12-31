@@ -200,7 +200,7 @@ examples. See \link{datasets}.
 
 \section{Related packages}{
 
-FLCore is the base of the FLR project (\url{https://flr-project.org}). Packages
+FLCore is the base of the FLR project (\url{https://flrproject.org}). Packages
 for fishery operating models, stock assessment methods and management
 strategy evaluation, among others, build on the classes defined here.
 }
@@ -232,7 +232,7 @@ names(getClass("FLlst")@subclasses)
 }
 \seealso{
 Useful starting points are \link{FLQuant}, \link{FLStock}, \link{accessors}, \link{dimSummaries}
-and \link{datasets}. \href{https://deepwiki.com/flr/FLCore}{FLCore DeepWiki}
+and \link{datasets}. \href{https://deepwiki.com/flr/FLCore}{FLCore DeepWiki}. \href{https://flrproject.org/#tutorials}{FLCore tutorials}.
 }
 \author{
 \strong{Maintainer}: Iago Mosqueira \email{iago.mosqueira@wur.nl} (\href{https://orcid.org/0000-0002-3252-0591}{ORCID})

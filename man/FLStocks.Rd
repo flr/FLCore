@@ -5,12 +5,9 @@
 \alias{FLStocks}
 \alias{FLStocks-methods}
 \alias{FLStocks-class}
-\alias{FLStocks,ANY-method}
-\alias{names,FLStocks-method}
-\alias{lock,FLStocks-method}
+\alias{FLStocks,FLStock-method}
 \alias{FLStocks,missing-method}
 \alias{FLStocks,list-method}
-\alias{FLStocks,FLStock-method}
 \title{Class FLStocks}
 \usage{
 FLStocks(object, ...)

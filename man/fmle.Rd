@@ -16,6 +16,20 @@
   upper = rep(Inf, dim(params(object))[2]),
   ...
 )
+
+\S4method{fmle}{FLModel,ANY}(
+  object,
+  start,
+  method = "Nelder-Mead",
+  fixed = list(),
+  control = list(trace = 1),
+  lower = rep(-Inf, dim(params(object))[1]),
+  upper = rep(Inf, dim(params(object))[1]),
+  seq.iter = TRUE,
+  preconvert = FALSE,
+  model = NULL,
+  ...
+)
 }
 \arguments{
 \item{object}{An object of class \code{FLModel}.}
@@ -43,6 +57,12 @@ If missing and the model provides bounds, \code{lower(object)} or
 
 \item{...}{Additional arguments passed to internal calls (for example to
 \code{fmle} when invoked programmatically).}
+
+\item{seq.iter}{Logical; if \code{TRUE} and the model contains an \code{iter}}
+
+\item{preconvert}{Logical; if \code{TRUE}, input data objects are converted to}
+
+\item{model}{A character string or function defining the model to be used. If provided,}
 }
 \value{
 The input \code{FLModel} object with updated slots:
@@ -94,7 +114,6 @@ fmle(nsher)
 
 # Fixing a parameter
 fmle(nsher, fixed=list(b=8e-3))
-
 }
 \seealso{
 \link[stats]{optim}, \link[stats]{logLik}, \link[stats]{predict}, \link{FLPar}

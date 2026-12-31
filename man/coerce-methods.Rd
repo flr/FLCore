@@ -46,6 +46,8 @@
 
 \S4method{coerce}{FLPar,data.frame}(from, to = "data.frame", strict = TRUE)
 
+\S4method{coerce}{FLPars,data.frame}(from, to = "data.frame", strict = TRUE)
+
 \S4method{coerce}{data.frame,FLQuant}(from, to = "FLQuant", strict = TRUE)
 
 \S4method{coerce}{FLBiol,FLStock}(from, to = "FLStock", strict = TRUE)

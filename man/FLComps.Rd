@@ -4,8 +4,6 @@
 \name{FLComps}
 \alias{FLComps}
 \alias{FLComps-class}
-\alias{names,FLComps-method}
-\alias{lock,FLComps-method}
 \title{Class FLComps}
 \arguments{
 \item{object}{unnamed object to be added to the list}

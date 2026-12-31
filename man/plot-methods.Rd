@@ -9,6 +9,7 @@
 \alias{plot,FLIndex,missing-method}
 \alias{plot,FLSR,missing-method}
 \alias{plot,FLPar,missing-method}
+\alias{histogram,formula,FLPar-method}
 \title{Method plot}
 \usage{
 \S4method{plot}{FLQuant,missing}(
@@ -28,6 +29,8 @@
 \S4method{plot}{FLSR,missing}(x, main = "Functional form", log.resid = FALSE, cex = 0.8)
 
 \S4method{plot}{FLPar,missing}(x, y = "missing", ...)
+
+\S4method{histogram}{formula,FLPar}(x, data, ...)
 }
 \arguments{
 \item{x}{An object to plot, of class \code{FLQuant}, \code{FLStock}, \code{FLBiol}, \code{FLIndex}, \code{FLSR} or \code{FLPar}.}
@@ -49,6 +52,8 @@
 \item{log.resid}{Logical; if \code{TRUE}, residuals are plotted on the log scale (\code{FLSR}).}
 
 \item{cex}{Character expansion factor for the text; defaults to 0.8 (\code{FLSR}).}
+
+\item{data}{An \code{FLPar} object with the parameter samples.}
 }
 \description{
 Standard plot methods for every FLCore class. FLR plot methods are based on

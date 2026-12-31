@@ -1168,9 +1168,29 @@ setGeneric("computeHarvest", function(object, catch, ...)
 setGeneric("meanLifespan", function(x, ...)
 	standardGeneric("meanLifespan"))
 
-# hr
+# hr {{{
+
+#' Harvest Rate
+#'
+#' Computes the harvest rate (HR) as the ratio of catch to selectively-available
+#' biomass, capped at a maximum value to handle cases where catch composition
+#' exceeds population composition.
+#'
+#' @param object The object to compute the harvest rate from.
+#' @param ... Further arguments, defined by each method.
+#'
+#' @return An [FLQuant] with units "hr" containing the overall harvest rate by
+#' year, season and/or unit.
+#'
+#' @name hr
+#' @rdname hr
+#' @author The FLR Team
+#' @seealso [fbar()]
+#' @keywords methods
+
 	setGeneric("hr", function(object, ...)
 		standardGeneric("hr"))
+# }}}
 
 # ssbpurec
 	setGeneric("ssbpurec", function(object, ...)
@@ -1958,9 +1978,40 @@ setGeneric("price<-", function(object, ..., value)
 setGeneric("revenue", function(object, ...)
   standardGeneric("revenue"))
 
-# fwd
+# fwd {{{
+
+#' Project an FLR object forward in time
+#'
+#' `fwd()` is the FLR generic for projection: moving a population forward in
+#' time, usually under some assumption or target about recruitment and fishing.
+#' `FLCore` defines the generic only; methods are provided by other packages.
+#'
+#' Other packages, such as FLasher, define their own methods, for example to
+#' project stocks or fleets so that management targets are met. Any package can
+#' extend `fwd()` by calling [methods::setMethod()] on its own combination of
+#' classes for `object`, `fishery` and `control`. What a method needs, does and
+#' returns is described in the documentation of the package that defines it.
+#'
+#' @param object The object to be projected.
+#' @param fishery Description of the fishery or fisheries, if the method needs
+#'   one.
+#' @param control Targets or other instructions for the projection, if the
+#'   method needs them.
+#' @param ... Further arguments, defined by each method.
+#'
+#' @return Depends on the method.
+#'
+#' @name fwd
+#' @rdname fwd
+#' @aliases fwd fwd-methods
+#' @author The FLR Team
+#' @seealso [ffwd()], [fwdWindow()]
+#' @keywords methods
+
 setGeneric("fwd", function(object, fishery, control, ...)
   standardGeneric("fwd"))
+
+# }}}
 
 # metrics {{{
 

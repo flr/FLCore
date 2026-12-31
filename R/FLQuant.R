@@ -2136,30 +2136,6 @@ setMethod("rstudent", signature(model="FLQuant"),
 
 # }}}
 
-# fwd(FLQuant) {{{
-
-setMethod("fwd", signature(object="FLQuant", fishery="missing", control="missing"),
-  function(object, rec=NA) {
-
-    # TODO ADD z, m, f
-
-    # ADD plusgroup
-    dms <- dims(object)
-    object[dms$max,] <- quantSums(object[seq(dms$max - 1, dms$max),])
-    
-    # MOVE other ages
-    object[seq(dms$min + 1, dms$max - 1), ] <- object[seq(dms$min, dms$max - 2), ]
-
-    # SET rec to rec
-    object[1, ] <- rec
-
-    # CHANGE dimnames
-    dimnames(object)$year <- as.numeric(dimnames(object)$year) + 1
-
-    return(object)
-  })
-# }}}
-
 # iav {{{
 
 #' Compute the inter-annual variability of a time series

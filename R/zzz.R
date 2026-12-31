@@ -27,23 +27,43 @@ ac <- function(x, ...)
 an <- function(x, ...)
   as.numeric(x, ...)
 
-run.info <- function(pkgs) {
-
-  info <- as.matrix(c(unlist(setNames(lapply(pkgs, function(x)
-    # pkgs Version
-    packageDescription(x)$Version), pkgs)),
-    # R.version and .platform
-    setNames(unlist(R.version[c("version.string", "platform")]),
-    c("R", "platform")),
-    # date
-    date=format(Sys.time(), usetz=TRUE)))
-
-  colnames(info) <- "Version"
-
-  return(info)
-}
-
 # find_original_name(s) {{{
+
+#' Find Original Function Names
+#'
+#' Locates the original name and package of a function by matching its body
+#' and formals across loaded namespaces and environments.
+#'
+#' @param fun A function object.
+#' @param funs A list or vector of function objects.
+#'
+#' @return Character string (or vector) with the function name in the format
+#'   `"package::name"` or `".GlobalEnv::name"`. Returns `"NULL"` if the
+#'   function is a null function or cannot be matched.
+#'
+#' @details
+#' `find_original_name()` searches for a matching function by:
+#'
+#' 1. Checking for a cached `.name` attribute (persists across save/load)
+#' 2. Matching both body and formals (strict match)
+#' 3. Matching body only (loose match)
+#'
+#' Search order: `.GlobalEnv` → current namespace → guessed namespace →
+#' all loaded namespaces.
+#'
+#' `find_original_names()` applies `find_original_name()` to a list of
+#' functions and returns a character vector.
+#'
+#' @examples
+#' find_original_name(mean)
+#' find_original_name(function(x) x + 1)
+#'
+#' funs <- list(mean, sum, sd)
+#' find_original_names(funs)
+#'
+#' @seealso [environment()], [body()], [formals()]
+#' @rdname find_original_name
+#' @keywords internal
 
 find_original_name <- function(fun) {
 
@@ -131,6 +151,8 @@ find_original_name <- function(fun) {
 
   return("NULL")
 }
+
+#' @rdname find_original_name
 
 find_original_names <- function(funs) {
   unlist(lapply(funs, find_original_name))
