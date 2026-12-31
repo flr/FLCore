@@ -2319,6 +2319,30 @@ setMethod('qapply', signature(X='FLStock', FUN='function'),
 )   # }}}
 
 # summary {{{
+
+#' Summary of an FLStock object
+#'
+#' Prints the inherited summary of an [FLStock] object, followed by the range
+#' of four metrics: recruitment (`rec`), spawning stock biomass (`ssb`),
+#' total catch (`catch`) and mean fishing mortality (`fbar`).
+#'
+#' Each metric is first reduced to its median across iterations. The range
+#' shown is taken over all remaining dimensions (e.g. years, seasons, areas),
+#' so it says nothing about uncertainty among iterations.
+#'
+#' A metric that cannot be computed is shown as `NA - NA (NA)`, without the
+#' underlying error. A metric containing any missing value is shown as
+#' `NA - NA`, followed by its units.
+#'
+#' @param object An [FLStock] object.
+#' @param ... Additional arguments, passed on to the inherited method.
+#'
+#' @return `NULL`, invisibly. Called for its printed output.
+#'
+#' @examples
+#' data(ple4)
+#' summary(ple4)
+
 setMethod("summary", signature(object="FLStock"),
 	function(object, ...){
 
