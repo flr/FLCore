@@ -74,7 +74,6 @@ Collate:
   'io.FLIndices.R'
   'SRmodels.R'
   'coerce.R'
-  'PlotDiagnostics.R'
   'jackknife.R'
   'zzz.R'
   'io.Adapt.R'

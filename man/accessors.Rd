@@ -98,6 +98,8 @@
 \alias{landings.sel<-}
 \alias{params}
 \alias{params<-}
+\alias{covar}
+\alias{covar<-}
 \alias{catch<-,FLS,FLQuants-method}
 \title{accessor and replacement methods for FLCore classes}
 \usage{
@@ -304,6 +306,10 @@ landings.sel(object, ...) <- value
 params(object, ...)
 
 params(object) <- value
+
+covar(object, ...)
+
+covar(object, ...) <- value
 
 \S4method{catch}{FLS,FLQuants}(object) <- value
 }
