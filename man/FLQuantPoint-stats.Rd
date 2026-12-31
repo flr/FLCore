@@ -27,6 +27,5 @@ Both work element by element on the statistics stored in the object.
 \code{cv()} gives \code{Inf} or \code{NaN} for a zero mean, and a negative value for a
 negative mean.
 
-\code{se()} relies on the \code{n} slot, which defaults to 1. If \code{n} has not been set,
-the result is the standard deviation rather than the standard error.
+\code{se()} relies on the \code{n} slot. If \code{n} has not been set,the result is NA.
 }

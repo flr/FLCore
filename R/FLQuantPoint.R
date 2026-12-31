@@ -216,8 +216,7 @@ setMethod("n<-", signature(object="FLQuantPoint"),
 #' `cv()` gives `Inf` or `NaN` for a zero mean, and a negative value for a
 #' negative mean.
 #'
-#' `se()` relies on the `n` slot, which defaults to 1. If `n` has not been set,
-#' the result is the standard deviation rather than the standard error.
+#' `se()` relies on the `n` slot. If `n` has not been set,the result is NA.
 #'
 #' @rdname FLQuantPoint-stats
 #' @name FLQuantPoint-stats
