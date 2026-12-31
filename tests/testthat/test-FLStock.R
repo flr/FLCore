@@ -465,13 +465,6 @@ test_that("dimnames<-: renames age dimension and updates range", {
   expect_equal(dims(y)$max, 11)
 })
 
-test_that("wt<-: is defunct and warns, recycling a single year over years", {
-  x <- ple4
-  w <- stock.wt(ple4)[, 1]
-  expect_warning(wt(x) <- w, "defunct")
-  expect_equal(c(stock.wt(x)), rep(c(w), 61))
-})
-
 test_that("dim: age, year, unit, season, area and iter", {
   expect_equal(dim(ple4), c(10, 61, 1, 1, 1, 1))
   expect_equal(dim(ple4_iters)[6], 10)

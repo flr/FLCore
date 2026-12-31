@@ -1,9 +1,10 @@
 # FLS.R - Parent FLStock* class methods
-# FLS.R
+# FLCore/R/FLS.R
 
-# Copyright 2003-2013 FLR Team. Distributed under the GPL 2 or later
-# Maintainer: Iago Mosqueira, JRC
-# Notes:
+# Copyright 2003-2026 FLR Team. Distributed under the GPL 2 or later
+# Maintainer: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
+#
+# Distributed under the terms of the EUPL-1.2
 
 # computeLandings  {{{
 #' @rdname compute

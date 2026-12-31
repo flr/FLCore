@@ -800,6 +800,7 @@ meanwtCatch <- function(object) {
 
   res <- quantSums(catch.n(object) * stock.wt(object)) /
     quantSums(catch.n(object))
+
   return(res)
 }
 # }}}
@@ -1373,24 +1374,6 @@ setMethod('sp', signature(stock='FLStock', catch='missing', harvest='missing'),
     return(sp(stock(stock), catch(stock), rel=rel))
   }
 ) # }}}
-
-# wt<- {{{
-setMethod("wt<-", signature(object="FLStock", value="FLQuant"),
-  function(object, ..., value) {
-    warning("wt<-(FLStock) is defunct, please use individual methods")
-    recycleFLQuantOverYrs<-function(object,flq){
-      # if averaged over years then expand years
-      if (dim(flq)[2]==1 & dim(object)[2]>=1){
-         object[]<-rep(c(flq),dim(object)[2])
-         return(object)} else
-         return(flq)}
-
-		stock.wt(   object)<-recycleFLQuantOverYrs(stock.wt(   object),value)
-		catch.wt(   object)<-recycleFLQuantOverYrs(catch.wt(   object),value)
-		landings.wt(object)<-recycleFLQuantOverYrs(landings.wt(object),value)
-		discards.wt(object)<-recycleFLQuantOverYrs(discards.wt(object),value)
-
-		return(object)}) # }}}
 
 # sr {{{
 setMethod("sr", signature(object="FLStock"),

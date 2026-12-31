@@ -1,8 +1,8 @@
 # FLStockR.R - DESC
-# /home/mosqu003/Projects/FLR/pkgs/mine/FLCore/R/FLStockR.R
+# FLCore/R/FLStockR.R
 
-# Copyright (c) WUR, 2022.
-# Author: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
+# Copyright 2003-2026 FLR Team. Distributed under the GPL 2 or later
+# Maintainer: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
 #
 # Distributed under the terms of the EUPL-1.2
 
@@ -171,6 +171,8 @@ setReplaceMethod("refpts", signature(object="FLStockR", value="FLPar"),
   }
 )
 
+#' @rdname FLStockR
+#' @details If `refpts<-` is called on an `FLStock` object, it will be coerced to an `FLStockR` object with the specified reference points.
 #' @examples
 #' refpts(ple4) <- FLPar(FMSY=0.275, SBMSY=7.33e05)
 #' is(ple4, "FLStockR")
@@ -203,6 +205,9 @@ setReplaceMethod("sr", signature(object="FLStockR", value="predictModel"),
     return(object)
   }
 )
+
+#' @rdname FLStockR
+#' @details If `sr<-` is called on an `FLStock` object with a `predictModel`, it will be coerced to an `FLStockR` object with the specified `sr` slot.
 
 setReplaceMethod("sr", signature(object="FLStock", value="predictModel"),
   function(object, value) {
@@ -241,12 +246,7 @@ setReplaceMethod("sr", signature(object="FLStockR", value="FLQuants"),
     return(object)
   }
 )
-
 # }}}
-
-# predict
-
-# ffwd
 
 # coerce {{{
 setAs('FLStockR', 'FLStock',

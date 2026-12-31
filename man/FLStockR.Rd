@@ -67,8 +67,10 @@
 \alias{FLStockR,missing-method}
 \alias{refpts,FLStockR-method}
 \alias{refpts<-,FLStockR,FLPar-method}
+\alias{refpts<-,FLStock,FLPar-method}
 \alias{sr,FLStockR-method}
 \alias{sr<-,FLStockR,predictModel-method}
+\alias{sr<-,FLStock,predictModel-method}
 \alias{sr<-,FLStockR,FLPar-method}
 \alias{sr<-,FLStockR,formula-method}
 \alias{sr<-,FLStockR,FLQuants-method}
@@ -86,9 +88,13 @@ FLStockR(object, ...)
 
 \S4method{refpts}{FLStockR,FLPar}(object) <- value
 
+\S4method{refpts}{FLStock,FLPar}(object) <- value
+
 \S4method{sr}{FLStockR}(object, slot = "missing")
 
 \S4method{sr}{FLStockR,predictModel}(object) <- value
+
+\S4method{sr}{FLStock,predictModel}(object) <- value
 
 \S4method{sr}{FLStockR,FLPar}(object) <- value
 
@@ -109,6 +115,11 @@ FLStockR(object, ...)
 An \code{FLStock} extended with reference points and a stock-recruitment
 relationship, allowing the computation of biological reference points and
 stock depletion directly from the stock object.
+}
+\details{
+If \verb{refpts<-} is called on an \code{FLStock} object, it will be coerced to an \code{FLStockR} object with the specified reference points.
+
+If \verb{sr<-} is called on an \code{FLStock} object with a \code{predictModel}, it will be coerced to an \code{FLStockR} object with the specified \code{sr} slot.
 }
 \section{Slots}{
  \describe{
@@ -148,6 +159,9 @@ refpts(stk)
 # Objects can be constructed from individual slots
 stkc <- FLStockR(catch.n(ple4), refpts=FLPar(FMSY=0.275, SBMSY=7.33e05))
 FLStockR(catch.n=catch.n(ple4), refpts=FLPar(FMSY=0.21))
+refpts(ple4) <- FLPar(FMSY=0.275, SBMSY=7.33e05)
+is(ple4, "FLStockR")
+refpts(ple4)
 }
 \seealso{
 \code{\link{FLStock}}, \code{\link{FLPar}}, \code{\link{predictModel}}

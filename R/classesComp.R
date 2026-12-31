@@ -1,8 +1,10 @@
-# classesComp.R -
+# classesComp.R - complex FLR classes
 # FLCore/R/classesComp.R
 
-# Copyright 2003-2016 FLR Team. Distributed under the GPL 2 or later
-# Maintainer: Iago Mosqueira, EC JRC
+# Copyright 2003-2026 FLR Team. Distributed under the GPL 2 or later
+# Maintainer: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
+#
+# Distributed under the terms of the EUPL-1.2
 
 # FLComp   {{{
 
@@ -289,9 +291,7 @@ invisible(createFLAccesors("FLS", exclude=c('name', 'desc', 'range', 'harvest'))
 #' flsr <- as.FLSR(ple4)
 
 setClass("FLStock",
-	representation(
-	"FLS"
-	),
+	representation("FLS"),
 	prototype=prototype(
 		range	= unlist(list(min=0, max=0, plusgroup=NA, minyear=1, maxyear=1, minfbar=0, maxfbar=0)),
 		catch	= FLQuant(),
@@ -300,18 +300,17 @@ setClass("FLStock",
 		discards= FLQuant(),
 		discards.n = FLQuant(),
 		discards.wt= FLQuant(),
-		landings   = FLQuant(),
+		landings = FLQuant(),
 		landings.n = FLQuant(),
-		landings.wt= FLQuant(),
-		stock	   = FLQuant(),
-		stock.n	 = FLQuant(),
+		landings.wt = FLQuant(),
+		stock	= FLQuant(),
+		stock.n	= FLQuant(),
 		stock.wt = FLQuant(),
-		m		 = FLQuant(),
-		mat		 = FLQuant(),
-		harvest	 = FLQuant(units="f"),
+		m = FLQuant(),
+		mat	= FLQuant(),
+		harvest = FLQuant(units="f"),
 		harvest.spwn = FLQuant(),
-		m.spwn	 = FLQuant()
-	),
+		m.spwn = FLQuant()),
   validity=function(object) {
 
 	names <- names(getSlots('FLStock')[getSlots('FLStock')=="FLQuant"])
