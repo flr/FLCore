@@ -22,6 +22,5 @@ ICES.
 }
 \examples{
 data(ple4)
-Fwanted(ple4, ages=2:6)
 Funwanted(ple4, ages=1:3)
 }

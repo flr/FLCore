@@ -2005,7 +2005,6 @@ survivors <- function(object, rec=NA) {
 #'
 #' @examples
 #' data(ple4)
-#' Fwanted(ple4, ages=2:6)
 #' Funwanted(ple4, ages=1:3)
 
 Funwanted <- function(x, ages=dimnames(x)$age) {
@@ -2013,7 +2012,9 @@ Funwanted <- function(x, ages=dimnames(x)$age) {
     harvest(x)[ac(ages)])
 }
 
-#' @rdname Fwanted
+#' @rdnmame Funwanted
+#' @examples
+#' Fwanted(ple4, ages=2:6)
 
 Fwanted <- function(x, ages=dimnames(x)$age) {
 quantMeans((landings.n(x)[ac(ages),] / catch.n(x)[ac(ages),]) *

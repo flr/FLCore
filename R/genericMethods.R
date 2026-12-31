@@ -464,354 +464,359 @@ NULL
 
 # name, name<-
 #' @rdname accessors
-#' @aliases name, name<- name, name<-<-
 setGeneric('name', function(object, ...) standardGeneric('name'))
+#' @rdname accessors
 setGeneric('name<-', function(object, ..., value) standardGeneric('name<-'))
 
 # desc
 #' @rdname accessors
-#' @aliases desc desc<-
 setGeneric('desc', function(object, ...) standardGeneric('desc'))
+#' @rdname accessors
 setGeneric('desc<-', function(object, ..., value) standardGeneric('desc<-'))
 
 # range<-
 #' @rdname accessors
-#' @aliases range<-
 setGeneric("range<-", function(x, i, value) standardGeneric("range<-"))
 
 # catch
 #' @rdname accessors
-#' @aliases catch catch<-
 setGeneric('catch', function(object, ...) standardGeneric('catch'))
+#' @rdname accessors
 setGeneric('catch<-', function(object, ..., value) standardGeneric('catch<-'))
 
 # catch.n
+#' @rdname accessors
 setGeneric('catch.n', function(object, ...) standardGeneric('catch.n'))
 #' @rdname accessors
-#' @aliases catch.n<-
 setGeneric('catch.n<-', function(object, ..., value) standardGeneric('catch.n<-'))
 
 # catch.wt
 #' @rdname accessors
-#' @aliases catch.wt catch.wt<-
 setGeneric('catch.wt', function(object, ...) standardGeneric('catch.wt'))
+#' @rdname accessors
 setGeneric('catch.wt<-', function(object, ..., value) standardGeneric('catch.wt<-'))
 
 # discards
 #' @rdname accessors
-#' @aliases discards discards<-
 setGeneric('discards', function(object, ...) standardGeneric('discards'))
+#' @rdname accessors
 setGeneric('discards<-', function(object, ..., value) standardGeneric('discards<-'))
 
 # discards.n
 #' @rdname accessors
-#' @aliases discards.n discards.n<-
+#' @rdname accessors
 setGeneric('discards.n', function(object, ...) standardGeneric('discards.n'))
+#' @rdname accessors
 setGeneric('discards.n<-', function(object, ..., value) standardGeneric('discards.n<-'))
 
 # discards.wt
 #' @rdname accessors
-#' @aliases discards.wt discards.wt<-
 setGeneric('discards.wt', function(object, ...) standardGeneric('discards.wt'))
+#' @rdname accessors
 setGeneric('discards.wt<-', function(object, ..., value) standardGeneric('discards.wt<-'))
 
 # landings
 #' @rdname accessors
-#' @aliases landings landings<-
 setGeneric('landings', function(object, ...) standardGeneric('landings'))
+#' @rdname accessors
 setGeneric('landings<-', function(object, ..., value) standardGeneric('landings<-'))
 
 # landings.n
 #' @rdname accessors
-#' @aliases landings.n landings.n<-
 setGeneric('landings.n', function(object, ...) standardGeneric('landings.n'))
+#' @rdname accessors
 setGeneric('landings.n<-', function(object, ..., value) standardGeneric('landings.n<-'))
 
 # landings.wt
 #' @rdname accessors
-#' @aliases landings.wt landings.wt<-
 setGeneric('landings.wt', function(object, ...) standardGeneric('landings.wt'))
+#' @rdname accessors
 setGeneric('landings.wt<-', function(object, ..., value) standardGeneric('landings.wt<-'))
 
 # m
 #' @rdname accessors
-#' @aliases m m<-
 setGeneric('m', function(object, ...) standardGeneric('m'))
+#' @rdname accessors
 setGeneric('m<-', function(object, ..., value) standardGeneric('m<-'))
+
+#' @rdname accessors
+setGeneric("refpts", function(object, ...)
+		standardGeneric("refpts"))
+
+#' @rdname accessors
+setGeneric("refpts<-", function(object, ..., value)
+		standardGeneric("refpts<-"))
 
 # stock
 #' @rdname accessors
-#' @aliases stock stock<-
 setGeneric('stock', function(object, ...) standardGeneric('stock'))
+#' @rdname accessors
 setGeneric('stock<-', function(object, ..., value) standardGeneric('stock<-'))
 
 # stock.n
 #' @rdname accessors
-#' @aliases stock.n stock.n<-
 setGeneric('stock.n', function(object, ...) standardGeneric('stock.n'))
+#' @rdname accessors
 setGeneric('stock.n<-', function(object, ..., value) standardGeneric('stock.n<-'))
 
 # stock.wt
 #' @rdname accessors
-#' @aliases stock.wt stock.wt<-
 setGeneric('stock.wt', function(object, ...) standardGeneric('stock.wt'))
+#' @rdname accessors
 setGeneric('stock.wt<-', function(object, ..., value) standardGeneric('stock.wt<-'))
 
 # m.spwn
 #' @rdname accessors
-#' @aliases m.spwn m.spwn<-
 setGeneric('m.spwn', function(object, ...) standardGeneric('m.spwn'))
+#' @rdname accessors
 setGeneric('m.spwn<-', function(object, ..., value) standardGeneric('m.spwn<-'))
 
 # harvest
 #' @rdname accessors
-#' @aliases harvest harvest<-
 setGeneric('harvest', function(object, catch, ...) standardGeneric('harvest'))
+#' @rdname accessors
 setGeneric('harvest<-', function(object, ..., value) standardGeneric('harvest<-'))
 
 # harvest.spwn
 #' @rdname accessors
-#' @aliases harvest.spwn harvest.spwn<-
 setGeneric('harvest.spwn', function(object, ...) standardGeneric('harvest.spwn'))
+#' @rdname accessors
 setGeneric('harvest.spwn<-', function(object, ..., value) standardGeneric('harvest.spwn<-'))
 
 # mat
 #' @rdname accessors
-#' @aliases mat mat<-
 setGeneric('mat', function(object, ...) standardGeneric('mat'))
+#' @rdname accessors
 setGeneric('mat<-', function(object, ..., value) standardGeneric('mat<-'))
 
 # n
 #' @rdname accessors
-#' @aliases n n<-
 setGeneric('n', function(object, ...) standardGeneric('n'))
+#' @rdname accessors
 setGeneric('n<-', function(object, ..., value) standardGeneric('n<-'))
 
 # m
 #' @rdname accessors
-#' @aliases m m<-
 setGeneric('m', function(object, ...) standardGeneric('m'))
+#' @rdname accessors
 setGeneric('m<-', function(object, ..., value) standardGeneric('m<-'))
 
 # wt
 #' @rdname accessors
-#' @aliases wt wt<-
 setGeneric('wt', function(object, ...) standardGeneric('wt'))
+#' @rdname accessors
 setGeneric('wt<-', function(object, ..., value) standardGeneric('wt<-'))
 
 # fec
 #' @rdname accessors
-#' @aliases fec fec<-
 setGeneric('fec', function(object, ...) standardGeneric('fec'))
+#' @rdname accessors
 setGeneric('fec<-', function(object, ..., value) standardGeneric('fec<-'))
 
 # spwn
 #' @rdname accessors
-#' @aliases spwn spwn<-
 setGeneric('spwn', function(object, ...) standardGeneric('spwn'))
+#' @rdname accessors
 setGeneric('spwn<-', function(object, ..., value) standardGeneric('spwn<-'))
 
 # effort
 #' @rdname accessors
-#' @aliases effort effort<-
 setGeneric("effort", function(object, metier, ...) standardGeneric("effort"))
+#' @rdname accessors
 setGeneric("effort<-", function(object, ..., value) standardGeneric("effort<-"))
 
 # type
 #' @rdname accessors
-#' @aliases type type<-
 setGeneric('type', function(object, ...) standardGeneric('type'))
+#' @rdname accessors
 setGeneric('type<-', function(object, ..., value) standardGeneric('type<-'))
 
 # distr
 #' @rdname accessors
-#' @aliases distr distr<-
 setGeneric('distr', function(object, ...) standardGeneric('distr'))
+#' @rdname accessors
 setGeneric('distr<-', function(object, ..., value) standardGeneric('distr<-'))
 
 # distribution
 #' @rdname accessors
-#' @aliases distribution distribution<-
 setGeneric('distribution', function(object, ...)
 		standardGeneric('distribution'))
+#' @rdname accessors
 setGeneric('distribution<-', function(object, ..., value)
 		standardGeneric('distribution<-'))
 
 # index
 #' @rdname accessors
-#' @aliases index index<-
 setGeneric('index', function(object, ...)
 		standardGeneric('index'))
+#' @rdname accessors
 setGeneric('index<-', function(object, ..., value)
 		standardGeneric('index<-'))
 
 # index.var
 #' @rdname accessors
-#' @aliases index.var index.var<-
 setGeneric('index.var', function(object, ...)
 		standardGeneric('index.var'))
+#' @rdname accessors
 setGeneric('index.var<-', function(object, ..., value)
 		standardGeneric('index.var<-'))
 
 # catch.n
 #' @rdname accessors
-#' @aliases catch.n catch.n<-
 setGeneric('catch.n', function(object, ...)
 		standardGeneric('catch.n'))
+#' @rdname accessors
 setGeneric('catch.n<-', function(object, ..., value)
 		standardGeneric('catch.n<-'))
 
 # catch.wt
 #' @rdname accessors
-#' @aliases catch.wt catch.wt<-
 setGeneric('catch.wt', function(object, ...)
 		standardGeneric('catch.wt'))
+#' @rdname accessors
 setGeneric('catch.wt<-', function(object, ..., value)
 		standardGeneric('catch.wt<-'))
 
 # sel.pattern
 #' @rdname accessors
-#' @aliases sel.pattern sel.pattern<-
 setGeneric('sel.pattern', function(object, ...)
 		standardGeneric('sel.pattern'))
+#' @rdname accessors
 setGeneric('sel.pattern<-', function(object, ..., value)
 		standardGeneric('sel.pattern<-'))
 
 # index.q
 #' @rdname accessors
-#' @aliases index.q index.q<-
 setGeneric('index.q', function(object, ...)
 		standardGeneric('index.q'))
+#' @rdname accessors
 setGeneric('index.q<-', function(object, ..., value)
 		standardGeneric('index.q<-'))
 
 # model
 #' @rdname accessors
-#' @aliases model model<-
 setGeneric('model', function(object, ...)
 		standardGeneric('model'))
+#' @rdname accessors
 setGeneric('model<-', function(object, ..., value)
 		standardGeneric('model<-'))
 
 # logl
 #' @rdname accessors
-#' @aliases logl logl<-
 setGeneric('logl', function(object, ...)
 		standardGeneric('logl'))
+#' @rdname accessors
 setGeneric('logl<-', function(object, ..., value)
 		standardGeneric('logl<-'))
 
 # gr
 #' @rdname accessors
-#' @aliases gr gr<-
 setGeneric('gr', function(object, ...)
 		standardGeneric('gr'))
+#' @rdname accessors
 setGeneric('gr<-', function(object, ..., value)
 		standardGeneric('gr<-'))
 
 # initial
 #' @rdname accessors
-#' @aliases initial initial<-
 setGeneric('initial', function(object, ...)
 		standardGeneric('initial'))
+#' @rdname accessors
 setGeneric('initial<-', function(object, ..., value)
 		standardGeneric('initial<-'))
 
 # logLik
+#' @rdname accessors
 setGeneric('logLik', function(object, ...)
 		standardGeneric('logLik'))
 #' @rdname accessors
-#' @aliases logLik<-
 setGeneric('logLik<-', function(object, ..., value)
 		standardGeneric('logLik<-'))
 
 # vcov
 #' @rdname accessors
-#' @aliases vcov<-
 setGeneric('vcov<-', function(object, ..., value)
 		standardGeneric('vcov<-'))
 
 # hessian
 #' @rdname accessors
-#' @aliases hessian hessian<-
 setGeneric('hessian', function(object, ...)
 		standardGeneric('hessian'))
+#' @rdname accessors
 setGeneric('hessian<-', function(object, ..., value)
 		standardGeneric('hessian<-'))
 
 # logerror
 #' @rdname accessors
-#' @aliases logerror logerror<-
 setGeneric('logerror', function(object, ...)
 		standardGeneric('logerror'))
+#' @rdname accessors
 setGeneric('logerror<-', function(object, ..., value)
 		standardGeneric('logerror<-'))
 
 # details
 #' @rdname accessors
-#' @aliases details details<-
 setGeneric('details', function(object, ...)
 		standardGeneric('details'))
+#' @rdname accessors
 setGeneric('details<-', function(object, ..., value)
 		standardGeneric('details<-'))
 
 # residuals
 #' @rdname accessors
-#' @aliases residuals<-
 setGeneric('residuals<-', function(object, ..., value)
 		standardGeneric('residuals<-'))
 
 # fitted
+#' @rdname accessors
 setGeneric('fitted', function(object, ...)
 		standardGeneric('fitted'))
 #' @rdname accessors
-#' @aliases fitted<-
 setGeneric('fitted<-', function(object, ..., value)
 		standardGeneric('fitted<-'))
 
 # rec
 #' @rdname accessors
-#' @aliases rec rec<-
 setGeneric('rec', function(object, ...)
 		standardGeneric('rec'))
+#' @rdname accessors
 setGeneric('rec<-', function(object, ..., value)
 		standardGeneric('rec<-'))
 
 # rec.obs
 #' @rdname accessors
-#' @aliases rec.obs rec.obs<-
 setGeneric('rec.obs', function(object, ...)
 		standardGeneric('rec.obs'))
 
 # catch.q
 #' @rdname accessors
-#' @aliases catch.q catch.q<-
 setGeneric('catch.q', function(object, ...)
 		standardGeneric('catch.q'))
+#' @rdname accessors
 setGeneric('catch.q<-', function(object, ..., value)
 		standardGeneric('catch.q<-'))
 
 # discards.sel
 #' @rdname accessors
-#' @aliases discards.sel discards.sel<-
 setGeneric('discards.sel', function(object, ...)
 		standardGeneric('discards.sel'))
+#' @rdname accessors
 setGeneric('discards.sel<-', function(object, ..., value)
 		standardGeneric('discards.sel<-'))
 
 # landings.sel
 #' @rdname accessors
-#' @aliases landings.sel landings.sel<-
 setGeneric('landings.sel', function(object, ...)
 		standardGeneric('landings.sel'))
+#' @rdname accessors
 setGeneric('landings.sel<-', function(object, ..., value)
 		standardGeneric('landings.sel<-'))
 
 # params, params<-
 #' @rdname accessors
-#' @aliases params, params<- params, params<-<-
 setGeneric("params", function(object, ...)
   standardGeneric("params"))
+#' @rdname accessors
 setGeneric("params<-", function(object, value)
   standardGeneric("params<-"))
 
@@ -1204,6 +1209,8 @@ setGeneric("meanLifespan", function(x, ...)
 setGeneric("ssn", function(object, ...)
   standardGeneric("ssn"))
 
+# leslie {{{
+
 #' Build a Leslie projection matrix
 #'
 #' Constructs a Leslie matrix from survival and fecundity-at-age. The first row
@@ -1221,9 +1228,9 @@ setGeneric("ssn", function(object, ...)
 #'   year and iteration.
 #' @author The FLR Team
 #' @keywords methods
-#' @md
 setGeneric("leslie", function(object, fec, ...)
 	standardGeneric("leslie"))
+# }}}
 
 # r
 setGeneric("r", function(m, fec, ...)
@@ -1233,9 +1240,10 @@ setGeneric("r", function(m, fec, ...)
 setGeneric("survprob", function(object, ...)
   standardGeneric("survprob"))
 
-# covar
+#' @rdname accessors
 setGeneric('covar', function(object, ...)
 		standardGeneric('covar'))
+#' @rdname accessors
 setGeneric('covar<-', function(object, ..., value)
 		standardGeneric('covar<-'))
 
@@ -2264,13 +2272,6 @@ setGeneric("ruleset", function(object, ...) standardGeneric("ruleset"))
 #' @md
 setGeneric("fwdWindow", function(x, y, ...) standardGeneric("fwdWindow"))
 # }}}
-
-# refpts
-setGeneric("refpts", function(object, ...)
-		standardGeneric("refpts"))
-
-setGeneric("refpts<-", function(object, ..., value)
-		standardGeneric("refpts<-"))
 
 # dbind {{{
 

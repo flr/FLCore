@@ -3,14 +3,13 @@
 \name{accessors}
 \alias{accessors}
 \alias{name}
-\alias{name,}
 \alias{name<-}
-\alias{name<-<-}
 \alias{desc}
 \alias{desc<-}
 \alias{range<-}
 \alias{catch}
 \alias{catch<-}
+\alias{catch.n}
 \alias{catch.n<-}
 \alias{catch.wt}
 \alias{catch.wt<-}
@@ -28,6 +27,8 @@
 \alias{landings.wt<-}
 \alias{m}
 \alias{m<-}
+\alias{refpts}
+\alias{refpts<-}
 \alias{stock}
 \alias{stock<-}
 \alias{stock.n}
@@ -62,7 +63,6 @@
 \alias{index<-}
 \alias{index.var}
 \alias{index.var<-}
-\alias{catch.n}
 \alias{sel.pattern}
 \alias{sel.pattern<-}
 \alias{index.q}
@@ -75,6 +75,7 @@
 \alias{gr<-}
 \alias{initial}
 \alias{initial<-}
+\alias{logLik}
 \alias{logLik<-}
 \alias{vcov<-}
 \alias{hessian}
@@ -84,11 +85,11 @@
 \alias{details}
 \alias{details<-}
 \alias{residuals<-}
+\alias{fitted}
 \alias{fitted<-}
 \alias{rec}
 \alias{rec<-}
 \alias{rec.obs}
-\alias{rec.obs<-}
 \alias{catch.q}
 \alias{catch.q<-}
 \alias{discards.sel}
@@ -96,89 +97,169 @@
 \alias{landings.sel}
 \alias{landings.sel<-}
 \alias{params}
-\alias{params,}
 \alias{params<-}
-\alias{params<-<-}
 \alias{catch<-,FLS,FLQuants-method}
 \title{accessor and replacement methods for FLCore classes}
 \usage{
 name(object, ...)
 
+name(object, ...) <- value
+
 desc(object, ...)
+
+desc(object, ...) <- value
 
 range(x, i) <- value
 
 catch(object, ...)
 
+catch(object, ...) <- value
+
+catch.n(object, ...)
+
 catch.n(object, ...) <- value
 
 catch.wt(object, ...)
 
+catch.wt(object, ...) <- value
+
 discards(object, ...)
+
+discards(object, ...) <- value
 
 discards.n(object, ...)
 
+discards.n(object, ...) <- value
+
 discards.wt(object, ...)
+
+discards.wt(object, ...) <- value
 
 landings(object, ...)
 
+landings(object, ...) <- value
+
 landings.n(object, ...)
+
+landings.n(object, ...) <- value
 
 landings.wt(object, ...)
 
+landings.wt(object, ...) <- value
+
 m(object, ...)
+
+m(object, ...) <- value
+
+refpts(object, ...)
+
+refpts(object, ...) <- value
 
 stock(object, ...)
 
+stock(object, ...) <- value
+
 stock.n(object, ...)
+
+stock.n(object, ...) <- value
 
 stock.wt(object, ...)
 
+stock.wt(object, ...) <- value
+
 m.spwn(object, ...)
+
+m.spwn(object, ...) <- value
 
 harvest(object, catch, ...)
 
+harvest(object, ...) <- value
+
 harvest.spwn(object, ...)
+
+harvest.spwn(object, ...) <- value
 
 mat(object, ...)
 
+mat(object, ...) <- value
+
 n(object, ...)
+
+n(object, ...) <- value
 
 m(object, ...)
 
+m(object, ...) <- value
+
 wt(object, ...)
+
+wt(object, ...) <- value
 
 fec(object, ...)
 
+fec(object, ...) <- value
+
 spwn(object, ...)
+
+spwn(object, ...) <- value
 
 effort(object, metier, ...)
 
+effort(object, ...) <- value
+
 type(object, ...)
+
+type(object, ...) <- value
 
 distr(object, ...)
 
+distr(object, ...) <- value
+
 distribution(object, ...)
+
+distribution(object, ...) <- value
 
 index(object, ...)
 
+index(object, ...) <- value
+
 index.var(object, ...)
+
+index.var(object, ...) <- value
 
 catch.n(object, ...)
 
+catch.n(object, ...) <- value
+
 catch.wt(object, ...)
+
+catch.wt(object, ...) <- value
 
 sel.pattern(object, ...)
 
+sel.pattern(object, ...) <- value
+
 index.q(object, ...)
+
+index.q(object, ...) <- value
 
 model(object, ...)
 
+model(object, ...) <- value
+
 logl(object, ...)
+
+logl(object, ...) <- value
 
 gr(object, ...)
 
+gr(object, ...) <- value
+
 initial(object, ...)
+
+initial(object, ...) <- value
+
+logLik(object, ...)
 
 logLik(object, ...) <- value
 
@@ -186,25 +267,43 @@ vcov(object, ...) <- value
 
 hessian(object, ...)
 
+hessian(object, ...) <- value
+
 logerror(object, ...)
+
+logerror(object, ...) <- value
 
 details(object, ...)
 
+details(object, ...) <- value
+
 residuals(object, ...) <- value
+
+fitted(object, ...)
 
 fitted(object, ...) <- value
 
 rec(object, ...)
 
+rec(object, ...) <- value
+
 rec.obs(object, ...)
 
 catch.q(object, ...)
 
+catch.q(object, ...) <- value
+
 discards.sel(object, ...)
+
+discards.sel(object, ...) <- value
 
 landings.sel(object, ...)
 
+landings.sel(object, ...) <- value
+
 params(object, ...)
+
+params(object) <- value
 
 \S4method{catch}{FLS,FLQuants}(object) <- value
 }
@@ -213,11 +312,11 @@ params(object, ...)
 
 \item{...}{Further arguments passed to methods.}
 
+\item{value}{Object to be inserted into the relevant slot}
+
 \item{x}{An object of class FLComp, or with a \code{range} slot.}
 
 \item{i}{Name or names of the range elements to replace, e.g. \code{"min"}.}
-
-\item{value}{Object to be inserted into the relevant slot}
 
 \item{catch}{Catch numbers, as an FLQuant, from which the harvest is computed.}
 
