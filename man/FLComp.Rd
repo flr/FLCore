@@ -3,13 +3,7 @@
 \docType{class}
 \name{FLComp}
 \alias{FLComp}
-\alias{FLComp-class}
-\alias{name,FLComp-method}
-\alias{name<-,FLComp,character-method}
-\alias{desc,FLComp-method}
-\alias{desc<-,FLComp,character-method}
-\alias{range,FLComp-method}
-\alias{range<-,FLComp,numeric-method}
+\alias{Comp-class}
 \alias{dim,FLComp-method}
 \title{Class FLComp}
 \usage{

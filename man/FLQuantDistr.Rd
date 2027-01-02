@@ -6,19 +6,6 @@
 \alias{FLQuantDistr}
 \alias{FLQuantDistr-methods}
 \alias{FLQuantDistr-class}
-\alias{var,FLQuantDistr-method}
-\alias{var<-,FLQuantDistr,FLArray-method}
-\alias{distr,FLQuantDistr-method}
-\alias{distr<-,FLQuantDistr,character-method}
-\alias{units,FLQuantDistr-method}
-\alias{units<-,FLQuantDistr,character-method}
-\alias{+,FLQuantDistr,FLArray-method}
-\alias{-,FLQuantDistr,FLArray-method}
-\alias{*,FLQuantDistr,FLArray-method}
-\alias{/,FLQuantDistr,FLArray-method}
-\alias{+,FLQuantDistr,FLQuantDistr-method}
-\alias{-,FLQuantDistr,FLQuantDistr-method}
-\alias{*,FLQuantDistr,FLQuantDistr-method}
 \alias{FLQuantDistr,FLQuant,FLQuant-method}
 \alias{FLQuantDistr,ANY,ANY-method}
 \title{A class for samples of a probability distribution}
@@ -48,13 +35,12 @@ for example, random numbers with those mean and variances.
 \section{Slots}{
 
 \describe{
-\item{.Data}{Unnamed slot for storing the mean (or other measure of
-expectation) (\code{FLQuant}).}
-\item{var}{Variance, or other measure of dispersion, (\code{FLQuant}).}
-\item{distr}{Name of the probability distribution, see Details
-(\code{character}).}
-}
-}
+\item{\code{.Data}}{Unnamed slot for storing the mean (or other measure of expectation) (\code{FLQuant}).}
+
+\item{\code{var}}{Variance, or other measure of dispersion, (\code{FLQuant}).}
+
+\item{\code{distr}}{Name of the probability distribution, see Details (\code{character}).}
+}}
 
 \section{Validity}{
 

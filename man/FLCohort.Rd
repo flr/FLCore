@@ -5,8 +5,6 @@
 \alias{FLCohort}
 \alias{FLCohort-methods}
 \alias{FLCohort-class}
-\alias{units,FLCohort-method}
-\alias{units<-,FLCohort,character-method}
 \alias{FLCohort,FLQuant-method}
 \alias{FLCohort,FLCohort-method}
 \alias{FLCohort,array-method}

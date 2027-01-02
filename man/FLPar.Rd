@@ -5,10 +5,6 @@
 \alias{FLPar}
 \alias{FLPar-methods}
 \alias{FLPar-class}
-\alias{FLPar,array-method}
-\alias{FLPar,missing-method}
-\alias{FLPar,vector-method}
-\alias{FLPar,FLPar-method}
 \alias{units,FLPar-method}
 \alias{units<-,FLPar,character-method}
 \title{Class FLPar}

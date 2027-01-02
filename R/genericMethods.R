@@ -504,7 +504,6 @@ setGeneric('discards<-', function(object, ..., value) standardGeneric('discards<
 
 # discards.n
 #' @rdname accessors
-#' @rdname accessors
 setGeneric('discards.n', function(object, ...) standardGeneric('discards.n'))
 #' @rdname accessors
 setGeneric('discards.n<-', function(object, ..., value) standardGeneric('discards.n<-'))

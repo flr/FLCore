@@ -4,8 +4,6 @@
 \name{FLQuantJK}
 \alias{FLQuantJK}
 \alias{FLQuantJK-class}
-\alias{units,FLQuantJK-method}
-\alias{units<-,FLQuantJK,character-method}
 \alias{FLQuantJK,ANY-method}
 \alias{orig,FLQuantJK-method}
 \alias{orig,FLQuants-method}

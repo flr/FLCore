@@ -458,7 +458,7 @@ setMethod('show', signature(object='predictModel'),
 #' be used by methods wishing to evaluate a single `predictModel` slot in the
 #' context of the class it is part of.
 #'
-#' @param object The FLR S4 over whicvh the predictModel evaluation should take place
+#' @param object The FLR S4 over which the predictModel evaluation should take place
 #' @param slot The predictModel object to be evaluated
 #' @param ... Additional named values used when evaluating the model expression.
 #'
@@ -471,6 +471,8 @@ setMethod('show', signature(object='predictModel'),
 #' @author The FLR Team
 #' @seealso \link{predictModel}
 #' @keywords utilities
+# data(ple4.biol)
+# evalPredictModel(ple4.biol, slot="rec", ssb=ssb(ple4.biol))
 
 evalPredictModel <- function(object, slot, ...) {
 

@@ -21,10 +21,7 @@
 #' }
 #'
 #' @name FLComp
-#' @aliases FLComp FLComp-class
-#' @aliases name,FLComp-method name<-,FLComp,character-method
-#' @aliases desc,FLComp-method desc<-,FLComp,character-method
-#' @aliases range,FLComp-method range<-,FLComp,numeric-method
+#' @aliases Comp-class
 #' @docType class
 #' @section Slots: \describe{
 #'    \item{name}{A character vector for the object name.}
@@ -105,7 +102,7 @@ invisible(createFLAccesors('FLComp', include=c('name', 'desc')))
 #' }
 #'
 #' @name FLS
-#' @aliases FLS FLS-class
+#' @aliases FLS-class
 #' @docType class
 #' @section Slots:
 #' \describe{
@@ -363,45 +360,7 @@ setClass("FLStock",
 #' @name FLStockLen
 #' @docType class
 #' @rdname FLStockLen
-#' @aliases FLStockLen-class catch,FLStockLen-method catch.n,FLStockLen-method
-#' @aliases catch<-,FLStockLen,FLQuants-method halfwidth<-,FLStockLen,numeric-method
-#' catch.wt,FLStockLen-method desc,FLStockLen-method
-#' discards,FLStockLen-method discards.n,FLStockLen-method
-#' discards.wt,FLStockLen-method halfwidth,FLStockLen-method
-#' harvest,FLStockLen-method harvest.spwn,FLStockLen-method
-#' landings,FLStockLen-method landings.n,FLStockLen-method
-#' landings.wt,FLStockLen-method mat,FLStockLen-method m,FLStockLen-method
-#' m.spwn,FLStockLen-method name,FLStockLen-method range,FLStockLen-method
-#' stock,FLStockLen-method stock.n,FLStockLen-method
-#' stock.wt,FLStockLen-method
-#' catch<-,FLStockLen,FLQuant-method catch<-,FLStockLen,numeric-method
-#' catch.n<-,FLStockLen,FLQuant-method catch.n<-,FLStockLen,numeric-method
-#' catch.wt<-,FLStockLen,FLQuant-method
-#' catch.wt<-,FLStockLen,numeric-method desc<-,FLStockLen,character-method
-#' discards<-,FLStockLen,FLQuant-method
-#' discards<-,FLStockLen,numeric-method
-#' discards.n<-,FLStockLen,FLQuant-method
-#' discards.n<-,FLStockLen,numeric-method
-#' discards.wt<-,FLStockLen,FLQuant-method
-#' discards.wt<-,FLStockLen,numeric-method halfwidth<-,FLStockLen,-method
-#' harvest<-,FLStockLen,character-method
-#' harvest<-,FLStockLen,FLQuant-method harvest<-,FLStockLen,numeric-method
-#' harvest.spwn<-,FLStockLen,FLQuant-method
-#' harvest.spwn<-,FLStockLen,numeric-method
-#' landings<-,FLStockLen,FLQuant-method
-#' landings<-,FLStockLen,numeric-method
-#' landings.n<-,FLStockLen,FLQuant-method
-#' landings.n<-,FLStockLen,numeric-method
-#' landings.wt<-,FLStockLen,FLQuant-method
-#' landings.wt<-,FLStockLen,numeric-method mat<-,FLStockLen,FLQuant-method
-#' mat<-,FLStockLen,numeric-method m<-,FLStockLen,FLQuant-method
-#' m<-,FLStockLen,numeric-method m.spwn<-,FLStockLen,FLQuant-method
-#' m.spwn<-,FLStockLen,numeric-method name<-,FLStockLen,character-method
-#' range<-,FLStockLen,numeric-method stock<-,FLStockLen,FLQuant-method
-#' stock<-,FLStockLen,numeric-method stock.n<-,FLStockLen,FLQuant-method
-#' stock.n<-,FLStockLen,numeric-method
-#' stock.wt<-,FLStockLen,FLQuant-method
-#' stock.wt<-,FLStockLen,numeric-method
+#' @aliases FLStockLen-class
 #' @section Slots:
 #' \describe{
 #'  \item{halfwidth}{The middle of the length bins (\code{numeric}).}
@@ -507,7 +466,7 @@ setClass("FLStockLen",
 #'
 #' @name FLI
 #' @docType class
-#' @aliases FLI FLI-class
+#' @aliases FLI-class
 #' @section Slots: \describe{
 #'     \item{distribution}{Statistical distribution of the index values (\code{character}).}
 #'     \item{index}{Index values (\code{FLQuant}).}
@@ -619,20 +578,7 @@ setClass("FLI",
 #'
 #' @name FLIndex
 #' @docType class
-#' @aliases FLIndex-class catch.n,FLIndex-method catch.wt,FLIndex-method
-#' desc,FLIndex-method distribution,FLIndex-method effort,FLIndex-method
-#' index,FLIndex-method index.q,FLIndex-method index.var,FLIndex-method
-#' name,FLIndex-method range,FLIndex-method sel.pattern,FLIndex-method
-#' type,FLIndex-method
-#' catch.n<-,FLIndex,FLQuant-method catch.n<-,FLIndex,numeric-method
-#' catch.wt<-,FLIndex,FLQuant-method catch.wt<-,FLIndex,numeric-method
-#' desc<-,FLIndex,character-method distribution<-,FLIndex,character-method
-#' effort<-,FLIndex,FLQuant-method index<-,FLIndex,FLQuant-method
-#' index<-,FLIndex,numeric-method index.q<-,FLIndex,FLQuant-method
-#' index.q<-,FLIndex,numeric-method index.var<-,FLIndex,FLQuant-method
-#' index.var<-,FLIndex,numeric-method name<-,FLIndex,character-method
-#' range<-,FLIndex,numeric-method sel.pattern<-,FLIndex,FLQuant-method
-#' sel.pattern<-,FLIndex,numeric-method type<-,FLIndex,character-method
+#' @aliases FLIndex-class
 #' @section Slots: \describe{ \item{type}{Type of index (\code{character}).}
 #' \item{distribution}{Statistical distribution of the index values
 #' (\code{character}).} \item{index}{Index values (\code{FLQuant}).}
@@ -704,29 +650,7 @@ setClass("FLIndex",
 #'
 #' @name FLIndexBiomass
 #' @docType class
-#' @aliases FLIndexBiomass-class catch.n,FLIndexBiomass-method catch.wt,FLIndexBiomass-method
-#' desc,FLIndexBiomass-method distribution,FLIndexBiomass-method
-#' effort,FLIndexBiomass-method index,FLIndexBiomass-method
-#' index.q,FLIndexBiomass-method index.var,FLIndexBiomass-method
-#' name,FLIndexBiomass-method range,FLIndexBiomass-method
-#' sel.pattern,FLIndexBiomass-method
-#' catch.n<-,FLIndexBiomass,FLQuant-method
-#' catch.n<-,FLIndexBiomass,numeric-method
-#' catch.wt<-,FLIndexBiomass,FLQuant-method
-#' catch.wt<-,FLIndexBiomass,numeric-method
-#' desc<-,FLIndexBiomass,character-method
-#' distribution<-,FLIndexBiomass,character-method
-#' effort<-,FLIndexBiomass,FLQuant-method
-#' index<-,FLIndexBiomass,FLQuant-method
-#' index<-,FLIndexBiomass,numeric-method
-#' index.q<-,FLIndexBiomass,FLQuant-method
-#' index.q<-,FLIndexBiomass,numeric-method
-#' index.var<-,FLIndexBiomass,FLQuant-method
-#' index.var<-,FLIndexBiomass,numeric-method
-#' name<-,FLIndexBiomass,character-method
-#' range<-,FLIndexBiomass,numeric-method
-#' sel.pattern<-,FLIndexBiomass,FLQuant-method
-#' sel.pattern<-,FLIndexBiomass,numeric-method
+#' @aliases FLIndexBiomass-class
 #' @section Slots: \describe{ \item{distribution}{Statistical distribution of
 #' the index values (\code{character}).} \item{index}{Index values
 #' (\code{FLQuant}).} \item{index.var}{Variance of the index (\code{FLQuant}).}
@@ -828,17 +752,7 @@ newlogLik <- function(value=as.numeric(NA), nall=as.numeric(NA),
 #' \code{\link[stats]{nls}} and \code{\link[stats]{glm}}.
 #'
 #' @name FLModel
-#' @aliases FLModel-class FLModel FLModel-methods FLModel,formula-method
-#' @aliases model,FLModel-method model<-,FLModel,character-method model<-,FLModel,formula-method model<-,FLModel,function-method
-#' @aliases model<-,FLModel,list-method logl,FLModel-method logl<-,FLModel,function-method gr,FLModel-method gr<-,FLModel,function-method
-#' @aliases distribution,FLModel-method distribution<-,FLModel,character-method distribution<-,FLModel,factor-method
-#' @aliases initial,FLModel-method initial<-,FLModel,function-method params,FLModel-method params<-,FLModel,FLPar-method
-#' @aliases logLik,FLModel-method logLik<-,FLModel,logLik-method logLik<-,FLModel,numeric-method
-#' @aliases vcov,FLModel-method vcov<-,FLModel,array-method hessian,FLModel-method hessian<-,FLModel,array-method
-#' @aliases details,FLModel-method details<-,FLModel,list-method residuals,FLModel-method residuals<-,FLModel,FLArray-method
-#' @aliases residuals<-,FLModel,numeric-method fitted,FLModel-method fitted<-,FLModel,FLArray-method fitted<-,FLModel,numeric-method
-#' @aliases name,FLModel-method name<-,FLModel,character-method desc,FLModel-method desc<-,FLModel,character-method range,FLModel-method
-#' FLModel,missing-method FLModel,character-method FLModel,function-method
+#' @aliases FLModel-clasa
 #' @docType class
 #' @section Slots: \describe{
 #'   \item{name}{Name of the object, \code{character}.}

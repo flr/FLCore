@@ -260,19 +260,9 @@ setClass("FLQuantPoint",
 #' @docType class
 #' @rdname FLQuantDistr
 #' @aliases FLQuantDistr-class
-#' @aliases var,FLQuantDistr-method var<-,FLQuantDistr,FLArray-method distr,FLQuantDistr-method
-#' @aliases distr<-,FLQuantDistr,character-method units,FLQuantDistr-method units<-,FLQuantDistr,character-method
-#' @aliases +,FLQuantDistr,FLArray-method -,FLQuantDistr,FLArray-method *,FLQuantDistr,FLArray-method /,FLQuantDistr,FLArray-method
-#' @aliases +,FLQuantDistr,FLQuantDistr-method -,FLQuantDistr,FLQuantDistr-method *,FLQuantDistr,FLQuantDistr-method
-#' @section Slots:
-#'     \describe{
-#'     \item{.Data}{Unnamed slot for storing the mean (or other measure of
-#'       expectation) (\code{FLQuant}).}
-#'     \item{var}{Variance, or other measure of dispersion, (\code{FLQuant}).}
-#'     \item{distr}{Name of the probability distribution, see Details
-#'       (\code{character}).}
-#' }
-#'
+#' @slot .Data Unnamed slot for storing the mean (or other measure of expectation) (\code{FLQuant}).
+#' @slot var Variance, or other measure of dispersion, (\code{FLQuant}).
+#' @slot distr Name of the probability distribution, see Details (\code{character}).
 #' @section Validity:
 #'
 #'   \describe{
@@ -361,7 +351,6 @@ setClass("FLQuantDistr",
 #' @name FLQuantJK
 #' @docType class
 #' @aliases FLQuantJK-class
-#' @aliases units,FLQuantJK-method units<-,FLQuantJK,character-method
 #'
 #' @section Slots:
 #'     \describe{
@@ -433,8 +422,7 @@ setClass("FLQuantJK",
 #' analysis that want to make use of cohorts instead of years.
 #' 
 #' @name FLCohort
-#' @aliases FLCohort FLCohort-class FLCohort-methods
-#' @aliases units,FLCohort-method units<-,FLCohort,character-method
+#' @aliases FLCohort-class
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{Internal S4 data representation.
 #' \code{array}.} \item{units}{The data units in some understandable metric.
@@ -485,8 +473,7 @@ setClass("FLCohort",
 #' samples.
 #'
 #' @name FLPar
-#' @aliases FLPar-class FLPar FLPar-methods FLPar,array-method
-#' FLPar,missing-method FLPar,vector-method FLPar,FLPar-method
+#' @aliases FLPar-class
 #' @docType class
 #' @section Slots: \describe{ \item{.Data}{Describe slot. \code{array}.}
 #' \item{units}{Units of measurement. \code{character}.} }
@@ -536,8 +523,7 @@ setClass('FLPar', representation('array', units='character'),
 #' A class for storing parameters of a jackknifed model fit.
 #'
 #' @name FLParJK
-#' @aliases FLParJK-class FLParJK
-#' @aliases units,FLParJK-method units<-,FLParJK,character-method
+#' @aliases FLParJK-class
 #' @docType class
 #' @md
 #' @slot .Data Jackknifed object, `FLPar`.

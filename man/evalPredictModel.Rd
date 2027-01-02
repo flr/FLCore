@@ -7,7 +7,7 @@
 evalPredictModel(object, slot, ...)
 }
 \arguments{
-\item{object}{The FLR S4 over whicvh the predictModel evaluation should take place}
+\item{object}{The FLR S4 over which the predictModel evaluation should take place}
 
 \item{slot}{The predictModel object to be evaluated}
 

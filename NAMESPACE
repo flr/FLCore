@@ -163,7 +163,6 @@ export(
   "ivonbert",
   "find_original_name",
   "find_original_names",
-  "FLParPoint",
   "geomean",
   "getPlural",
   "getSlotNamesClass",
